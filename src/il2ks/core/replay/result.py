@@ -260,6 +260,9 @@ class SortieResult:
     # Side balance (OQ-134, `core.replay.balance`): the pilot's side had strictly fewer pilots spawned in than
     # the other, averaged over this sortie's own time; a gunner takes its pilot's verdict.
     underdog: bool = False
+    # Nothing happened in it (`core.replay.uneventful`): spawned, never left the ground, left again. `ingest` does not
+    # store such a sortie (maintainer 2026-11-30); the result keeps it, so the live view still knows the player.
+    uneventful: bool = False
 
 
 @dataclass(frozen=True, slots=True)

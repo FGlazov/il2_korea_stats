@@ -190,18 +190,20 @@ class Scenario:
         self.add(WheelsOnEvent(tick=tick(t - 1), object_id=ObjectId(aircraft), pos=pos))
         self.add(LandingEvent(tick=tick(t), object_id=ObjectId(aircraft), pos=pos))
 
-    def end(self, t: float, aircraft: int, bot: int, pos: Pos = GROUND) -> None:
-        """AType 4 (`aircraft=0` is the PLID:0 shape, with a zero position) and the pilot bot removal."""
+    def end(self, t: float, aircraft: int, bot: int, pos: Pos = GROUND, *, ammo_used: bool = True) -> None:
+        """AType 4 (`aircraft=0` is the PLID:0 shape: a zero position and zero ammunition, as the game writes it).
+        `ammo_used` False: every round `player()` loaded is still there."""
+        out = aircraft == 0
         self.add(
             SortieEndEvent(
                 tick=tick(t),
                 aircraft_id=ObjectId(aircraft),
                 bot_id=ObjectId(bot),
-                bullets=40,
-                shells=20,
+                bullets=0 if out else 40 if ammo_used else 100,
+                shells=0 if out else 20 if ammo_used else 50,
                 bombs=0,
-                rockets=0,
-                pos=Pos(0.0, 0.0, 0.0) if aircraft == 0 else pos,
+                rockets=0 if out or ammo_used else 4,
+                pos=Pos(0.0, 0.0, 0.0) if out else pos,
             )
         )
 

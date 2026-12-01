@@ -489,8 +489,23 @@ def suspected_early_bailout(
     return not (mission_end is not None and end >= mission_end - ticks(rules.mission_end_window_s))
 
 
+def on_ground_at_end(sortie: SortieState, end_tick: int) -> bool:
+    """The aircraft had landed or crash-landed when the sortie ended at `end_tick`: on the ground by AType 5/6 (also a
+    landing logged after its AType 3: the wreck came to rest), wheels down by the live flag (a rollout that has no
+    AType 6 yet), or the wreck's wheels touched the ground after its AType 3. Airfield or open field makes no
+    difference. A belly landing that logs none of these reads as still in the air: the log has no terrain (OQ-39)."""
+    airframe = sortie.airframe
+    contact = airframe.ground_contact_after_destroyed_tick
+    return (
+        not airframe.airborne_at(end_tick)
+        or not sortie.airborne_at_end
+        or (contact is not None and contact <= end_tick)
+    )
+
+
 def disconnect_death(sortie: SortieState, disconnect_tick: int, rules: ReplayRules) -> bool:
-    """FR-ING-21: aircraft or pilot took damage from any source in the window before the disconnect."""
+    """FR-ING-21: aircraft or pilot took damage from any source in the window before the disconnect. The caller checks
+    that the aircraft was still in the air (`on_ground_at_end`)."""
     start = disconnect_tick - ticks(rules.disconnect_damage_window_s)
     return any(
         start <= record.tick <= disconnect_tick for obj in unit_objects(sortie.airframe) for record in obj.damage_log

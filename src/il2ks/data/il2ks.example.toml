@@ -89,9 +89,9 @@
 #mission_end_window_s = 60.0
 # Seconds after the mission end (AType 7) in which a normal sortie end (AType 4) still counts as "mission ended".
 #mission_end_sortie_window_s = 5.0
-# A disconnect while still in the aircraft counts as a death only if the aircraft or pilot took damage within this
-# many seconds before it (FR-ING-21).
-#disconnect_damage_window_s = 120.0
+# Leaving the server from an aircraft still in the air counts as a death only if the aircraft or pilot took damage
+# within this many seconds before it (FR-ING-21). After a landing or crash landing it never does.
+#disconnect_damage_window_s = 60.0
 # Suspected structural failure (FR-ING-17): the self-inflicted damage began less than this many seconds before the
 # aircraft was destroyed ...
 #structural_sudden_s = 1.0

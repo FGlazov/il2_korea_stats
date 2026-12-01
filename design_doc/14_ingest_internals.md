@@ -124,6 +124,15 @@ How iteration 1 actually parses, catalogs, discovers, archives and stores missio
 A second writer exits with code 3 naming the holder, or waits with `--wait`. `watch` takes the lock per tick, so `reprocess` can run while
 `watch` is up.
 
+**Sorties that are not stored** (2026-11-30, `[PROPOSED]` mechanics for the maintainer's rule in doc 13 "Sorties without anything in them"):
+`persist.save_level1` drops the sorties the replay marked `uneventful` before it does anything else, so they get no `PlayerSortie`, create
+no `Player`, and are in no count (`Mission.sorties_total`, `players_total`, the level-2 tables). The replay keeps them in its result
+(`LiveReplay` shows who is on the server from it), and no kill, damage row or gunner row can point at one: the rule keeps every sortie
+another record names. A re-save of a mission deletes sortie rows that are no longer in the result, so `il2ks reprocess --all` removes the
+ones an older version stored. A `Player` row that an earlier save created stays, with empty totals, as for every player whose sorties
+vanish on a re-ingest (FR-WEB-13: the URL stays; lists need at least one sortie). That also covers a running mission: the provisional save
+of a pilot still on the parking creates the player, and the sortie goes when it turns out empty.
+
 **Runner, reprocess, CLI**
 - One `IngestRun` per attempt that did work; the OK run commits in the same transaction as the mission. Parse reads the archive, not the originals.
 - Every writer command applies pending migrations first (FR-OPS-3).

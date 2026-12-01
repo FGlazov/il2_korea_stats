@@ -165,6 +165,7 @@ LenientManifestStorage  # STORAGES["staticfiles"] in il2ks.settings (dotted path
 _.manifest_strict  # Django ManifestFilesMixin option
 make_file_handler  # logging dictConfig "()" factory, referenced by dotted path (logsetup.dict_config)
 make_json_formatter  # logging dictConfig "()" factory, referenced by dotted path (logsetup.dict_config)
+make_not_found_filter  # logging dictConfig "()" factory, referenced by dotted path (logsetup.dict_config)
 signum  # signal handler signature (serving.procutil)
 frame  # signal handler signature (serving.procutil)
 

@@ -22,6 +22,7 @@ from il2ks.core.replay.fate import (
     ground_loss,
     killer_of,
     left_before,
+    on_ground_at_end,
     pilot_death_tick,
     pilot_fate_of,
     pilot_final_pos,
@@ -116,21 +117,29 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
         # Live snapshot between AType 4 `PLID:0` and the pilot's AType 16: the fate waits for the position, so it reads
         # like an open sortie (the pilot is still assumed to be in the aircraft) instead of a final `unknown`.
         fate, source = "in_aircraft", "inferred"
+    # A pilot is dead when the log says so: the pilot bot's own AType 3 (`died`, maintainer 2026-11-30). A destroyed
+    # aircraft the pilot sits in at the sortie end is not a death on its own: after a crash landing, or a strafing after
+    # the landing, only the aircraft has an AType 3 and the pilot walks away. The pilot goes down with the aircraft only
+    # when it was still in the air at the end, where the log can never say what became of the pilot.
+    in_air = not on_ground_at_end(sortie, end)
     # FR-ING-21/22: a disconnect doesn't hide an attacker's kill. The fate says `disconnected` (maintainer), but the
-    # aircraft destroyed by an attacker stays a loss and the pilot died with it, exactly as for any plain sortie end.
+    # aircraft destroyed by an attacker stays a loss, exactly as for any plain sortie end.
     attacker_destroyed = fate == "disconnected" and shot_down_directly
     # OQ-36: an aircraft destroyed before the player's exit is a normal loss, however long before it was (the player
-    # pressed "exit server" instead of "end sortie"); the pilot died with it unless they had already left it.
+    # pressed "exit server" instead of "end sortie"); the pilot died with it if still aboard and it never came down.
     destroyed_before_exit = fate == "disconnected" and loss is not None and loss.tick <= end
-    pilot_aboard = destroyed_before_exit and loss is not None and not left_before(sortie, loss.tick)
-    if (fate == "in_aircraft" or attacker_destroyed or pilot_aboard) and loss is not None and not forced:
+    aboard = fate == "in_aircraft" or (
+        destroyed_before_exit and loss is not None and not left_before(sortie, loss.tick)
+    )
+    if aboard and loss is not None and not forced and in_air:
         died = died if died is not None else loss.tick  # the pilot went down with the aircraft
 
     disconnected = disc_tick is not None or sortie.ended_by_removal
+    # FR-ING-21: leaving the server from the air after recent damage is a death. Not after a landing or crash landing.
     disc_death = (
         fate == "disconnected"
-        and not attacker_destroyed
-        and not destroyed_before_exit
+        and died is None
+        and in_air
         and disconnect_death(sortie, disc_tick if disc_tick is not None else end, rules)
     )
     if fate == "disconnected" and not disc_death and not attacker_destroyed and not destroyed_before_exit:

@@ -75,6 +75,34 @@ class _DailyFileHandler(logging.FileHandler, _Il2ksHandler):
         super().emit(record)
 
 
+REQUEST_LOGGER = "django.request"
+
+
+class NotFoundIsRoutine(logging.Filter):
+    """A request for a page that does not exist is no warning. Django logs every 404 on `django.request` as a WARNING;
+    on a public site crawlers ask for thousands of addresses it never had, which buries the warnings that matter. The
+    record becomes a DEBUG one: gone at the default level, still there with `log_level = "DEBUG"`."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if getattr(record, "status_code", None) != 404:
+            return True
+        record.levelno, record.levelname = logging.DEBUG, logging.getLevelName(logging.DEBUG)
+        # The root's level is il2ks' `log_level`. Django pins its own `django` logger at INFO, so asking the record's
+        # logger would never show these.
+        return logging.getLogger().isEnabledFor(logging.DEBUG)
+
+
+def make_not_found_filter() -> logging.Filter:
+    """`dictConfig` factory for `NotFoundIsRoutine`."""
+    return NotFoundIsRoutine()
+
+
+def _quiet_not_found() -> None:
+    requests = logging.getLogger(REQUEST_LOGGER)
+    if not any(isinstance(f, NotFoundIsRoutine) for f in requests.filters):
+        requests.addFilter(NotFoundIsRoutine())
+
+
 class LiveDisplay(Protocol):
     """What takes over the console while a long run shows its progress in place (`il2ks.progress`)."""
 
@@ -165,6 +193,7 @@ def configure_logging(
     root.addHandler(file_handler)
     root.addHandler(stdout_handler)
     root.setLevel(numeric)
+    _quiet_not_found()
 
 
 @contextmanager
@@ -224,5 +253,7 @@ def dict_config(
             },
             "console": {"class": "logging.StreamHandler", "stream": "ext://sys.stdout", "formatter": "console"},
         },
+        "filters": {"not_found": {"()": "il2ks.logsetup.make_not_found_filter"}},
+        "loggers": {REQUEST_LOGGER: {"filters": ["not_found"]}},
         "root": {"handlers": ["file", "console"], "level": level.upper()},
     }

@@ -263,7 +263,7 @@ To keep "switch SQLite ↔ Postgres" cheap and *proven*:
   the suspected early bailout heuristic (FR-ING-14), AType 12 re-declaration, and 2D area polygons.
 - **Abandoned aircraft and disconnects** `[DECIDED]` (2026-10-02): an aircraft destroyed by the environment after its pilot bailed out or
   disconnected is credited to the attacker who damaged it, using the same damage-based credit (FR-ING-22). Disconnecting while still in the
-  aircraft counts as a death only with damage (any source, including self) in the last 2 minutes (FR-ING-21). In the samples, 1,038 of 1,456 bailouts came after being attacked, so this affects many kills.
+  aircraft counts as a death only from the air and with damage (any source, including self) in the last 60 s (FR-ING-21, revised 2026-11-30). In the samples, 1,038 of 1,456 bailouts came after being attacked, so this affects many kills.
 - Every ported rule gets a scenario test that documents it (an executable rulebook).
 
 ### TD-22 Views only do simple reads — `[DECIDED]` (2026-10-02)
@@ -405,6 +405,10 @@ To keep "switch SQLite ↔ Postgres" cheap and *proven*:
   Files rotate **daily and are kept for a configurable number of days** (default 14), not by size (maintainer, 2026-10-03). Every JSON line
   carries the `server_uid`, so logs from several servers can be told apart once they're collected centrally.
   Ingestion history is visible in the admin (`IngestRun`). `il2ks doctor` checks the processes are healthy. Nothing else.
+  **A 404 is not a warning** (2026-12-01, `[PROPOSED]`, after a server owner's report): Django logs every request for a page that does not
+  exist as a WARNING on `django.request`, and crawlers ask a public site for thousands of addresses it never had, which buried the real
+  warnings. `logsetup.NotFoundIsRoutine` turns those records into DEBUG ones (gone at the default level, there with `log_level = "DEBUG"`);
+  other 4xx and every 5xx are logged as before. Caddy's access log still has every request.
 - **Later:** optional metrics and error tracking. Datadog works but is a paid cloud service. Self-hostable open-source alternatives the
   maintainer could run: **Grafana + Loki + Prometheus** (logs + metrics), **SigNoz** or **OpenObserve** (all-in-one, OpenTelemetry-based),
   and **GlitchTip** (Sentry-compatible error tracking). The cheapest path is structured (JSON) logs from day one, plus OpenTelemetry later,

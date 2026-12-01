@@ -3,7 +3,7 @@ split by target (aircraft vs everything else), counting bullets and shells but n
 
 from il2ks.core.replay.ammo import rounds_fired
 from il2ks.core.replay.result import AmmoCounts, SortieResult
-from tests.unit.replay.builder import NO, Scenario, by_acct
+from tests.unit.replay.builder import GROUND, NO, Scenario, by_acct
 
 SHELL = "SHELL_23_RUS_HET"
 BOMB_HIT = "BOMB_100kg_RUS_FAB100"  # a named ordnance hit line: not a gun hit
@@ -85,3 +85,20 @@ def test_rounds_fired_rules() -> None:
     assert fired(counts(200), counts(250)) is None  # more left than loaded
     assert fired(counts(200), counts(150), gun_hits=50) == 50
     assert fired(counts(200), counts(150), gun_hits=51) is None  # more hits than rounds
+
+
+def test_an_end_line_written_after_the_pilot_left_the_aircraft_carries_no_ammunition() -> None:
+    """AType 4 `PLID:0` (bailed out, or climbed out on the ground) always says `BUL:0 SH:0 BOMB:0 RCT:0` at a zero
+    position (doc 12, all 2,755 such lines of the 210 sample missions): an empty record, not "every round fired"."""
+    sc = Scenario()
+    sc.fly_a()
+    sc.fly_b()
+    sc.hit(20, 100, 200)
+    sc.land(100, 100)
+    sc.end(120, 0, 101)
+    sc.remove_bot(120, 101, GROUND)
+    a = pilot(sc)
+    assert a.pilot_fate == "exited_on_ground"
+    assert a.ammo_left is None
+    assert a.rounds_fired is None  # unknown, so the sortie is in no accuracy figure
+    assert a.gun_hits_air == 1

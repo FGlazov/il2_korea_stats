@@ -15,7 +15,7 @@ Order inside `save_mission` (the caller holds the transaction):
 import logging
 import uuid
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
 from django.db.models import Count
@@ -158,7 +158,13 @@ def save_level1(
 ) -> tuple[Mission, set[int]]:
     """The level-1 half of `save_mission`: mission, players, sorties, kills, PlayerMission rows, mission counters and
     the per-mission ammo rows. Returns the ids of the tours level 2 has to refresh: the mission's tour and, when a
-    re-ingest moved it, the old one."""
+    re-ingest moved it, the old one.
+
+    Sorties in which nothing happened (`SortieResult.uneventful`: spawned, never took off, left) are not stored, and
+    they create no player: no row, no count, no page (doc 13, maintainer 2026-11-30). A re-ingest deletes the rows
+    an older version stored for them, like any sortie that no longer exists; the player's row then stays with empty
+    totals, as for every player whose sorties went (FR-WEB-13: the URL stays), and is in no list."""
+    result = replace(result, sorties=tuple(s for s in result.sorties if not s.uneventful))
     score = with_applied_flight_score(score)  # the admin's flight-time option, as last applied to the stored scores
     clock = _Clock(meta.started_at)
     tours = effective_rules(tours)  # + the admin's "new tour after a decisive mission" option as the tours have it

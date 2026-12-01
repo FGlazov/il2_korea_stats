@@ -54,6 +54,31 @@ Thresholds are `ReplayRules` fields (`core/replay/config.py`), settable in `[rep
   A landed player sitting on the ground at mission end is forced too. Sorties still open at `finish()`: forced if AType 7 was seen, else
   left open (`in_flight` / `landed`, fate `unknown`).
 
+## Sorties without anything in them (`uneventful.py`, maintainer 2026-11-30, `[DECIDED]`; the list below `[PROPOSED]`, OQ-158)
+
+A player who spawns, changes their mind and leaves is no sortie (a player's suggestion on the Yalu Express server; the maintainer: "make sure
+that nothing actually happened in the sortie that's noteworthy", and keep the ones where the aircraft was damaged, strafed or had a mishap
+while taxiing). The replay marks such a sortie `SortieResult.uneventful` and **`ingest` does not store it**: no sortie row, no count in any
+total, and a player who never did anything else gets no `Player` row from it (doc 14 "Sorties that are not stored"; a row that already
+exists stays with empty totals and is in no list). The live view still sees the player.
+The rule errs on the side of keeping. A sortie is uneventful when **all** of this holds:
+```
+it is over (a sortie end, a removal or the mission end; a pilot still sitting on the parking in a live snapshot may yet take off)
+outcome not_taken_off (no takeoff, no air start)
+the timeline holds nothing but spawn, sortie end and disconnect
+no death, no aircraft lost, no capture; aircraft unharmed, pilot healthy; damage_taken = 0 and pilot_damage = 0
+no hit or damage exchanged with anybody, in either direction (a strafing that only logs hit lines keeps the sortie)
+no taxi accident, strafed or botched-landing flag; no kill, assist, friendly kill, friendly hit or friendly damage
+no ammunition used: stores at the sortie end = stores loaded (when the end line has them), no bomb, tank or rocket release, no gun hit
+no other record names it: no kill (as killer or victim), no other sortie's damage breakdown or timeline,
+    and no kept gunner sortie aboard (the gunner's row points at its pilot's)
+```
+A gunner sortie follows the same rule on its own, so a gunner who looked around a parked aircraft and left is dropped even when the pilot
+flies later. Samples (210 missions): **2,247 of 15,245 pilot sorties** (15%) and 13 of 104 gunner sorties are uneventful, median 67 s long,
+90% under 5 minutes; 62 of 1,150 players have nothing else. Of the 3,161 pilot sorties that never took off, 914 stay: 686 with a damaged
+aircraft, 228 others (219 fired guns or dropped bombs, tanks or rockets on the ground, the rest hit somebody or are named by another record). Yalu
+Express (25 missions): 198 of 1,098. Existing databases: `il2ks reprocess --all` removes the stored ones.
+
 ## Fate and outcome
 
 Two separate answers per sortie:
@@ -157,14 +182,21 @@ and then leaves has `disconnected = true` but fate `in_aircraft`.
 ```
 loss          = the aircraft's AType 3, if in scope (see Sortie scope); dropped if forced and at/after AType 7
 died          = the pilot bot's AType 3 in scope (gunner: or its turret's, unless it bailed out); same mission-end rule
-in the aircraft when it was lost?  fate in_aircraft, or fate disconnected with an attacker's kill line
-              → the pilot died with it: died = loss tick
-disconnect death (FR-ING-21) = fate disconnected, no attacker kill line, and ANY damage (any source) on aircraft or crew
-              in the 120 s before the disconnect
-fate disconnected without that damage and without an attacker kill → no loss, no death (the abandoned aircraft's later crash is ignored)
+on the ground at the end (`fate.on_ground_at_end`) = the aircraft was not airborne at the sortie end (AType 5/6 state), or the
+              destroyed aircraft touched the ground before it (an AType 31 or AType 6 after its AType 3): landed, crash-landed,
+              or a wreck that came down, on an airfield or in a field alike
+went down with the aircraft = no pilot AType 3, the aircraft lost with the pilot aboard (fate in_aircraft, or fate disconnected
+              with the aircraft destroyed before the exit), and NOT on the ground at the end → died = loss tick.
+              On the ground at the end the pilot is alive and only the aircraft is lost (maintainer, 2026-11-30)
+disconnect death (FR-ING-21) = fate disconnected, NOT on the ground at the end, and ANY damage (any source) on aircraft or crew
+              in the 60 s before the disconnect (`disconnect_damage_window_s`)
+fate disconnected without a disconnect death, without an attacker's kill line and without a destruction before the exit
+              → no loss, no death (the abandoned aircraft's later crash is ignored)
+fate disconnected and an attacker's kill line after the exit → the aircraft is lost and credited (FR-ING-22);
+              a death only by the two rules above
 destroyed BEFORE the disconnect (any time; OQ-36, maintainer 2026-10-03: "exit server" instead of "end sortie" is fine to press)
-              → a normal loss of the sortie (outcome, cause and credit as usual) and a death if the pilot was still in the aircraft;
-                the 120 s damage rule above only decides about aircraft that were intact when the player left
+              → a normal loss of the sortie (outcome, cause and credit as usual), and a death by the same rule as a normal end:
+                only when the aircraft was not on the ground at the end
 
 is_plane_lost = loss, or died, or bailed out, or disconnect death
 loss_cause    = none      if nothing was lost
@@ -179,8 +211,21 @@ aircraft_status = destroyed (loss) > damaged (damage_taken > 0) > unharmed;  dam
 ```
 
 A **bailout without any AType 3** for the aircraft still counts as a loss (the aircraft was abandoned in the air), as in il2_stats. So a missing
-destruction line can't hide a bailout. A missing *bailout* signal (no `PLID:0`) means the pilot is read as having stayed in the aircraft, and if
-that aircraft was destroyed, as having died with it. That's the conservative reading.
+destruction line can't hide a bailout. A missing *bailout* signal (no `PLID:0`) means the pilot is read as having stayed in the aircraft.
+
+**A pilot is dead when the log says so** (maintainer, 2026-11-30, `[DECIDED]`; the details marked in OQ-159 are `[PROPOSED]`). Until 0.7.7 a
+pilot seated in a destroyed aircraft at the sortie end was read as dead ("the conservative reading"). Two reports from stats.yalu.info showed
+it wrong: a pilot who crash-landed at the airfield with a missing gear leg, and a wounded pilot whose aircraft was strafed after the landing,
+both ended the sortie from the cockpit and were shown as dead. Their logs have an AType 3 for the aircraft only: the game writes the pilot
+bot's own AType 3 when the pilot dies, and il2_stats counted a death only then too. The maintainer: a crash landing the pilot made it back
+from is no death, on an airfield or in a field; the disconnect rule applies only in the 60 s after a hit, and not when the player landed,
+crash-landed or left the aircraft before. So the only deaths without the pilot's own line are the ones where the log cannot say what became
+of the pilot: the aircraft was destroyed and **still in the air** when the sortie ended or the player left, or the player left the server
+from the air within 60 s of damage. The aircraft loss, its cause and the kill credit do not change: only the death does.
+Known gap: a belly landing that logs neither AType 6 nor AType 31 reads as still in the air (no terrain data, OQ-39).
+Samples (210 missions, 15,245 pilot sorties): deaths **4,395 → 3,635**: 3,502 by the pilot's own AType 3, 6 normal ends in an aircraft
+destroyed in the air, 68 that left the server in one, 59 disconnect deaths (before: 551, 188 and 154); 2,117 lost aircraft have a living
+pilot. Yalu Express (25 missions, 1,098 pilot sorties): 252 → 241 (232 by the pilot's own line). Existing databases: `il2ks reprocess --all`.
 
 A pilot killed under the parachute (the pilot bot's AType 3 after a detected bailout) is **always a death** (maintainer, OQ-99, 2026-10-04); the
 aircraft was already lost and credited, and the shooter keeps the kill. The old `[rules] parachute_deaths` toggle is gone.
@@ -188,8 +233,9 @@ aircraft was already lost and credited, and the shooter keeps the kill. The old 
 A pilot who crashes into a mountain with no attacker involvement is `crashed`, `loss_cause = self`, and nobody gets credit; the death is still
 recorded (a kill entry with no killer).
 
-**Losses on the ground** (`fate.ground_loss`, OQ-32, 2026-10-03). A crash before takeoff **counts as a death and an aircraft lost like any
-other** (option a: "we want to encourage players to taxi well"). Two extra flags: `taxi_accident` feeds the "hall of shame" on the profile; `strafed_on_ground` is a plain total, no shame (maintainer, 2026-11-02):
+**Losses on the ground** (`fate.ground_loss`, OQ-32, 2026-10-03). A crash before takeoff **counts as an aircraft lost like any
+other** (option a: "we want to encourage players to taxi well"), and as a death only when the log has the pilot's own AType 3 (2026-11-30,
+"A pilot is dead when the log says so" above; before that every such crash was a death). Two extra flags: `taxi_accident` feeds the "hall of shame" on the profile; `strafed_on_ground` is a plain total, no shame (maintainer, 2026-11-02):
 ```
 taxi_accident     = plane lost, loss_cause self, and either
                     (a) no takeoff (AType 5) and no air start before the loss, or
@@ -212,7 +258,7 @@ crashes on its own), or bailed out / ejected / removed before the landing (the e
 [PROPOSED]: a **gunner** sortie on the same aircraft keeps the plain rule (shot down, `attacker`) while the pilot's is crashed / `self` (gunners
 are never flagged and have no strafing evidence of their own); and in **PvE** (no player attacker) a failed landing is an `environment` loss
 like any crash.
-both false for gunners; derived from the final is_plane_lost / loss_cause, so a disconnect death on the ground can be a taxi accident
+both false for gunners; derived from the final is_plane_lost / loss_cause, so an aircraft wrecked on the ground before a disconnect can be a taxi accident (no death: there is no disconnect death on the ground since 2026-11-30)
 ```
 Samples (15,245 pilot sorties): **767 taxi accidents** before takeoff (median 207 s after spawn, ~1 km from the spawn point: taxi and takeoff-run crashes,
 not parked aircraft); the 60 s after a takeoff add **127** (11,364 sorties took off; 45 in the first 10 s, 35 in the next 10, then 16, 14, 8, 9
@@ -403,6 +449,7 @@ the timeline's `sortie_end` says "mission end". A loss before the mission end is
 take the state of their aircraft. Existing databases: migration 0011 maps the old values conservatively (old outcome `mission_ended`
 → `airborne` when the counts show the aircraft was in the air, else `unknown`); `il2ks reprocess --all` gives the exact values.
 Destruction before a disconnect (OQ-36): 10 sample sorties changed (4 shot down, 6 crashed; 10 more deaths and losses), nothing else.
+Since 2026-11-30 such a loss is a death only when the aircraft was still in the air at the exit ("Loss, death and cause").
 
 ## PvE breakdown (FR-WEB-21, as built 2026-10-03)
 
@@ -564,8 +611,13 @@ tier of the sortie's tour and of all time (the tour on a tie) and the tooltip sa
 
 - **Accuracy** = gun hits per round fired. **Rounds fired** = AType 10 `BUL`+`SH` loaded − AType 4 left (`SH` is always 0 in Korea logs;
   `BUL` counts every gun round, cannon shells included). Unknown (NULL) when the sortie was **resupplied** (maintainer: only sorties
-  without a resupply), has no AType 4, has "left" recorded after the loss, has more left than loaded, or has more gun hits than rounds;
+  without a resupply), has no AType 4, has an AType 4 written after the pilot left the aircraft (`PLID:0`: that line carries zeros, not
+  the stores left; 2026-11-30, see below), has "left" recorded after the loss, has more left than loaded, or has more gun hits than rounds;
   always unknown for gunner sorties. AType 24 bursts carry no round count.
+- **`PLID:0` end lines** (fixed 2026-11-30, `[PROPOSED]`): every AType 4 written after a bailout or a ground exit says `BUL:0 SH:0 BOMB:0 RCT:0`
+  (doc 12). Read as "nothing left", it made those sorties fire their whole load: 980 sample sorties with 1.39 M rounds that were never
+  fired, a third of all rounds counted. `ammo_left` is now unknown for such an end, so the sortie is in no accuracy figure, hits and rounds
+  alike. Samples: overall gun accuracy 6.30% → 8.46% (10,048 → 9,068 sorties with known rounds); Yalu Express 5.34% → 6.90%.
 - **Gun hits** = non-explosion `BULLET_*` / `SHELL_*` hit lines given (AType 1; `AMMO:explosion`, bombs, rockets and napalm excluded), split
   by target: **air** = any aircraft (crew and turrets folded in, AI or player), **ground** = everything else, **static scenery included**
   `[DECIDED]` (maintainer, 2026-10-04: statics are ground targets, as for ground kills). Friendly targets count.

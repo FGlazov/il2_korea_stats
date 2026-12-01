@@ -1,6 +1,7 @@
 """Ground losses (design_doc/13_game_rules.md, OQ-32): `taxi_accident` and `strafed_on_ground`.
 
-They only label losses that already count as deaths and lost planes (option (a): a crash before takeoff still counts).
+They only label losses that already count as lost planes (a crash before takeoff costs the aircraft; the pilot is dead
+only when the log has the pilot's own AType 3, maintainer 2026-11-30, `test_survived_wreck.py`).
 - taxi accident = lost, the aircraft never took off before the loss, `loss_cause` self (an air start never qualifies);
 - strafed on the ground = lost to an attacker while on the ground: never took off, or landed and not airborne since,
   with significant attacker damage (>= 5% of DMG) after that landing; a damaged aircraft that fails its landing, or
@@ -37,10 +38,10 @@ def _parked_a_destroyed(attacker: int, *, with_hits: bool = False) -> MissionRes
 
 
 def test_crash_before_takeoff_with_no_attacker_is_a_taxi_accident() -> None:
-    """Option (a): it stays a death and a lost plane; the flag is only a label."""
+    """It stays a lost plane, the flag is only a label. No death: the log has no AType 3 for the pilot (2026-11-30)."""
     a = by_acct(_parked_a_destroyed(NO), 1)
     assert _flags(a) == (True, False)
-    assert (a.outcome, a.is_plane_lost, a.is_death, a.loss_cause) == ("crashed", True, True, "self")
+    assert (a.outcome, a.is_plane_lost, a.is_death, a.loss_cause) == ("crashed", True, False, "self")
     destroyed = next(e for e in a.timeline if e.kind == "destroyed")
     assert destroyed.detail == "taxi_accident"
 
@@ -135,16 +136,29 @@ def test_landed_then_destroyed_by_the_environment_is_not_a_taxi_accident() -> No
     assert _flags(a) == (False, False)
 
 
-def test_disconnect_death_on_the_ground_without_an_attacker_is_a_taxi_accident() -> None:
-    """FR-ING-21 already makes a disconnect after damage a death and a loss; with no takeoff and no attacker it is
-    labelled like any other crash before takeoff."""
+def test_disconnect_on_the_ground_after_damage_is_no_death_and_no_loss() -> None:
+    """FR-ING-21 as of 2026-11-30: leaving the server is a death only from the air. A damaged aircraft that still
+    stands on the ground is neither lost nor a taxi accident."""
     sc = Scenario()
     sc.player(0, 100, 101, 1)
     sc.damage(20, NO, 100, 0.4, pos=GROUND)
     sc.disconnect(25, 1)
     sc.remove_bot(25, 101, GROUND)
     a = by_acct(sc.result(), 1)
-    assert (a.pilot_fate, a.is_death, a.is_plane_lost, a.loss_cause) == ("disconnected", True, True, "self")
+    assert (a.pilot_fate, a.is_death, a.is_plane_lost, a.loss_cause) == ("disconnected", False, False, "none")
+    assert _flags(a) == (False, False)
+
+
+def test_disconnect_after_wrecking_the_aircraft_on_the_ground_is_a_taxi_accident_without_a_death() -> None:
+    """The aircraft was destroyed before the player left (OQ-36): a lost plane like any other crash before takeoff."""
+    sc = Scenario()
+    sc.player(0, 100, 101, 1)
+    sc.damage(20, NO, 100, 1.0, pos=GROUND)
+    sc.kill(20, NO, 100, pos=GROUND)
+    sc.disconnect(25, 1)
+    sc.remove_bot(25, 101, GROUND)
+    a = by_acct(sc.result(), 1)
+    assert (a.pilot_fate, a.is_death, a.is_plane_lost, a.loss_cause) == ("disconnected", False, True, "self")
     assert _flags(a) == (True, False)
 
 
@@ -179,7 +193,8 @@ def test_parked_aircraft_destroyed_by_an_attacker_before_takeoff_is_strafed() ->
     result = _parked_a_destroyed(200, with_hits=True)
     a, b = by_acct(result, 1), by_acct(result, 2)
     assert _flags(a) == (False, True)
-    assert (a.outcome, a.is_plane_lost, a.is_death, a.loss_cause) == ("shot_down", True, True, "attacker")
+    # strafed in the parked aircraft, and the log has no AType 3 for the pilot: the aircraft is lost, the pilot lives
+    assert (a.outcome, a.is_plane_lost, a.is_death, a.loss_cause) == ("shot_down", True, False, "attacker")
     assert next(e for e in a.timeline if e.kind == "shot_down").detail == "strafed"
     assert b.kills_air == 1  # the kill credit is unchanged
 
@@ -329,7 +344,7 @@ def test_kill_line_naming_an_earlier_attacker_alone_does_not_make_a_landed_aircr
     sc.end(120.1, 100, 101)
     result = sc.result()
     a = by_acct(result, 1)
-    assert (a.outcome, a.loss_cause, a.is_plane_lost, a.is_death) == ("crashed", "self", True, True)
+    assert (a.outcome, a.loss_cause, a.is_plane_lost, a.is_death) == ("crashed", "self", True, False)
     assert _flags(a) == (False, False)
     assert next(e for e in a.timeline if e.kind == "destroyed").detail == ""
     assert by_acct(result, 2).kills_air == 1

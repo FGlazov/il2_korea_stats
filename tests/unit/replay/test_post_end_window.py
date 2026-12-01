@@ -43,10 +43,11 @@ def test_parked_aircraft_destroyed_60_s_after_a_landed_end_is_ignored() -> None:
 
 
 def test_parked_aircraft_destroyed_after_a_landed_end_is_a_loss_with_a_300_s_ground_window() -> None:
-    """The guard is a setting: widening the ground window brings back the loss and the death."""
+    """The guard is a setting: widening the ground window brings back the loss. Not a death: the aircraft stood on
+    the ground and the log has no AType 3 for the pilot (maintainer 2026-11-30)."""
     result = _late_destruction(ReplayRules(post_end_destroy_window_ground_s=300.0), landed=True)
     a, b = by_acct(result, 1), by_acct(result, 2)
-    assert (a.outcome, a.is_plane_lost, a.is_death, a.loss_cause) == ("shot_down", True, True, "attacker")
+    assert (a.outcome, a.is_plane_lost, a.is_death, a.loss_cause) == ("shot_down", True, False, "attacker")
     assert b.kills_air == 1
 
 

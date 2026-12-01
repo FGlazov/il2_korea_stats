@@ -139,8 +139,8 @@ The data has a usable substitute signal. The resulting rule is in [02, FR-ING-14
 **How sorties end.** There are three shapes (for the 11,550 sorties that took off):
 | End shape | Count | What it means |
 |---|---|---|
-| AType 4 `PLID:<aircraft id>` | 7,576 | Pilot still in the aircraft (landed and despawned, despawned in the air, or died in it). Pilot removed right at the aircraft (median 18 m away). |
-| AType 4 **`PLID:0`**, zero position, often written **twice** (dedupe) | 2,614 | **Pilot not in an aircraft at sortie end**: bailed out (in the air) or climbed out (on the ground). |
+| AType 4 `PLID:<aircraft id>` | 7,576 | Pilot still in the aircraft (landed and despawned, despawned in the air, or died in it; a pilot who dies has an AType 3 of their own, a destroyed aircraft alone says nothing about the pilot, doc 13). Pilot removed right at the aircraft (median 18 m away). |
+| AType 4 **`PLID:0`**, zero position **and zero ammunition** (`BUL:0 SH:0 BOMB:0 RCT:0` on every one: an empty record, not the stores left; doc 13 "Accuracy"), often written **twice** (dedupe) | 2,614 | **Pilot not in an aircraft at sortie end**: bailed out (in the air) or climbed out (on the ground). |
 | No AType 4 at all, pilot just removed (AType 16) | 1,360 | **Disconnect.** 99% have an AType 21 within 30 s. Pilot fate is unknown. |
 
 **Order of AType 4 and AType 16** (checked 2026-10-03 on all 15,349 player sorties, at the maintainer's request): **AType 16 is never before

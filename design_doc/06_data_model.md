@@ -47,7 +47,8 @@ Mission        id, server_uid, mission_uid (unique together), tour → Tour, mis
                taxi_accidents, botched_landings, strafed_on_ground (2026-11-02; sums of the counted sorties, migration 0010),
                redfor_players, blufor_players (float, one decimal: the **time-weighted average number of pilots spawned in** per side over
                [0, mission end], doc 13 "Side balance"; 0 on missions ingested before 0.2.0 until `reprocess --all`)
-PlayerSortie   id, mission, player → Player, account_uuid + spawn_tick (natural key), name_at_time, profile_uuid,
+PlayerSortie   (a sortie in which nothing happened has no row, and creates no `Player`: doc 13 "Sorties without anything in them")
+               id, mission, player → Player, account_uuid + spawn_tick (natural key), name_at_time, profile_uuid,
                tour → Tour (maintainer 2026-10-05; null only while the mission has none: ALWAYS equal to `mission.tour`, a denormalisation of 4-8 bytes per sortie so a tour's
                sorties can be filtered and sorted from one index without joining the mission: `sortie_tour_recent` (tour, -spawned_at, -id, role, mission, player) serves the site-wide
                `/sorties/` page and its COUNT in the default current-tour view and the player's sortie list with a tour filter; `sortie_recent` stays for all time. Kept in step by every write of

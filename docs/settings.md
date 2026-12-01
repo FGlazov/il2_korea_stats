@@ -93,8 +93,9 @@ Good to know:
 - If another il2ks job holds the database (the log watcher is ingesting), the command stops with a message. Add
   `--wait 600` to wait up to ten minutes instead.
 - `rebuild-aggregates` is quick. Both commands also refresh the ratings, achievements and tours.
-- `reprocess` reads the archived mission logs. If you set `[logs] after_archive = "delete"` there is no archive to
-  read. The default keeps them in the data folder.
+- `reprocess` reads the archived mission logs: one zip file per mission in the `archive` folder of the data folder,
+  which il2ks writes when it ingests a mission. `[logs] after_archive` (`move`, `keep` or `delete`) only decides what
+  happens to DServer's original files afterwards, so reprocessing works with every setting.
 - A changed rule only touches **new** missions until you reprocess. That is on purpose.
 - Want to be careful? `il2ks backup` first.
 - **Delete a tour or missions** (administrators only): a full wipe cannot remove anything, because it builds everything

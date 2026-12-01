@@ -25,6 +25,25 @@ Applied in 0.7.5: a player spawn whose nickname, aircraft type or skin name cont
 bad line, so that sortie does not appear in the stats (it shows as a parse warning on the ingestion page). The alternative is to keep the sortie and
 guess the reading, which is what let a nickname choose its own aircraft and side. Is dropping right, and do you know what DServer allows in a nickname?
 
+**OQ-158 Which never-took-off sorties are worth keeping** (doc 13 "Sorties without anything in them", 2026-11-30)
+Applied: a sortie that never took off is dropped only when nothing at all is logged for it. Kept, besides damage and losses: **guns fired or
+bombs, drop tanks or rockets released on the ground** without hitting anything (215 of 15,245 sample sorties: test bursts, stores jettisoned
+on the parking), and a sortie with a hit line but no damage. Should those go too? Also applied: **no setting** to keep empty sorties, the
+same rule for **gunners**, and a player whose only sorties were empty is in **no list** and not in `players_total` (62 of 1,150 sample
+players). A fresh ingest creates no profile for them; where a profile already exists (after `reprocess`, or made while they sat on the
+parking of a running mission) it **stays, empty**, reachable by its address and the name search, as for every player whose sorties vanish
+on a re-ingest (FR-WEB-13). Delete those profiles instead? They still appear in "online now".
+
+**OQ-159 Deaths without the pilot's own death line: the details** (doc 13 "Loss, death and cause", FR-ING-21, 2026-11-30)
+You decided: no death after a landing or crash landing, a 60 s window after a hit for disconnects. Applied on top, yours to overrule:
+(1) **ending the sortie normally** in a destroyed aircraft that is still in the air stays a death (6 sample sorties: "end sortie" pressed in a
+falling wreck); the alternative is to count the pilot's own death line only. (2) The 60 s window counts **damage from any source**, as before
+(self-damage, a collision), not only enemy hits. (3) A disconnect has **no ejection test**: the log shows no ejection for a player who left
+the server, and the aircraft's position is stale then, so a player who ejects and disconnects in the same moment is read as still aboard.
+(4) An aircraft **destroyed by an attacker after the player left** from the air is lost and credited (FR-ING-22), but a death only when the
+damage came in the last 60 s. (5) A crash before takeoff the pilot survives still counts for the **taxi accident** hall of shame and as an
+aircraft lost. (6) A belly landing in a field that logs no landing line reads as "in the air" (OQ-39).
+
 **OQ-137 "Delete all data and reprocess": defaults applied** (doc 14 "Delete all data and reprocess", FR-ADM-4)
 Applied until you decide: (1) only **superusers** may start it (staff with the reprocess permission may not); (2) while it runs the public pages are empty or partial and
 show **no notice** (use the notice banner by hand if you want one); (3) a hidden player or hidden mission whose archive is gone is **dropped** from the hidden lists after

@@ -2,6 +2,7 @@
 
 import json
 import logging
+import logging.config
 import uuid
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
@@ -9,14 +10,16 @@ from pathlib import Path
 
 import pytest
 
-from il2ks.logsetup import JsonFormatter, configure_logging
+from il2ks.logsetup import JsonFormatter, configure_logging, dict_config
 
 
 @pytest.fixture(autouse=True)
 def restore_root_logger() -> Iterator[None]:
     root = logging.getLogger()
     handlers, level = list(root.handlers), root.level
+    request_filters = list(logging.getLogger("django.request").filters)
     yield
+    logging.getLogger("django.request").filters[:] = request_filters
     for h in root.handlers:
         if h not in handlers:
             root.removeHandler(h)
@@ -178,3 +181,47 @@ def test_an_undeletable_old_file_does_not_break_logging(tmp_path: Path, monkeypa
 def test_keep_days_must_be_positive(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="keep_days"):
         configure_logging("web", tmp_path, keep_days=0)
+
+
+# --- requests for pages that do not exist (a server operator's report, 2026-11-27) --------------------------------
+
+
+def log_response(status: int, message: str, level: int) -> None:
+    """What `django.utils.log.log_response` does for a response with this status."""
+    logging.getLogger("django.request").log(level, message, extra={"status_code": status})
+
+
+def test_a_request_for_a_page_that_does_not_exist_is_not_a_warning(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Crawlers ask a public site for thousands of addresses it never had (`/wp-content/uploads/...`). Django logs each
+    as a WARNING, which buried the real warnings in an owner's console and log file."""
+    configure_logging("web", tmp_path)
+    log_response(404, "Not Found: /wp-content/uploads/2019/02/mattress.jpg", logging.WARNING)
+    log_response(403, "Forbidden (CSRF cookie not set.): /admin/login/", logging.WARNING)
+    log_response(500, "Internal Server Error: /pilots/", logging.ERROR)
+
+    entries = read_lines(today_file(tmp_path, "web"))
+    assert [(e["level"], e["status_code"]) for e in entries] == [("WARNING", 403), ("ERROR", 500)]
+    assert "Not Found" not in capsys.readouterr().out
+
+
+def test_at_debug_level_the_missing_pages_are_logged_as_debug(tmp_path: Path) -> None:
+    configure_logging("web", tmp_path, "DEBUG")
+    log_response(404, "Not Found: /nope/", logging.WARNING)
+    (entry,) = read_lines(today_file(tmp_path, "web"))
+    assert (entry["level"], entry["message"]) == ("DEBUG", "Not Found: /nope/")
+
+
+def test_the_web_workers_setup_treats_missing_pages_the_same(tmp_path: Path) -> None:
+    """hypercorn configures each worker from `dict_config`, not `configure_logging`."""
+    logging.config.dictConfig(dict_config("web", tmp_path))
+    log_response(404, "Not Found: /nope/", logging.WARNING)
+    log_response(500, "Internal Server Error: /pilots/", logging.ERROR)
+    assert [e["level"] for e in read_lines(today_file(tmp_path, "web"))] == ["ERROR"]
+
+
+def test_configuring_twice_filters_once(tmp_path: Path) -> None:
+    configure_logging("web", tmp_path)
+    configure_logging("web", tmp_path)
+    assert len(logging.getLogger("django.request").filters) == 1

@@ -25,6 +25,7 @@ from il2ks.core.replay.result import (
     MissionResult,
     SortieResult,
 )
+from il2ks.core.replay.uneventful import uneventful_sorties
 
 
 def mission_outcome(objectives: Mapping[int, bool]) -> tuple[MissionOutcome, int | None]:
@@ -228,6 +229,8 @@ def resolve_mission(facts: MissionFacts, rules: ReplayRules, *, final: bool) -> 
         )
         for sortie, verdict in zip(facts.sorties, verdicts, strict=True)
     )
+    quiet = uneventful_sorties(sorties, kills, ammo.single_attacker_kills)
+    sorties = tuple(replace(s, uneventful=True) if s.index in quiet else s for s in sorties)
     seen = frozenset(t for t in facts.types_seen if not is_bot_type(t))
     unknown = frozenset(t for t, known in facts.types_seen.items() if not known and not is_bot_type(t))
     return MissionResult(
