@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Sortie page: "Released" is now "Release events".** The ordnance table counts the release events in the game's log,
+  and one event can drop several bombs or fire several rockets, so the figure is often lower than the bombs used in the
+  ammunition table next to it (reported from a server: 4 bombs used, 3 released). The heading now says what is counted
+  and a tooltip explains it. No number changes and nothing needs reprocessing.
+
 ## 0.7.8 (2026-12-01)
 
 Pilots who made it back are no longer shown as dead, sorties in which nothing happened are gone, and gun accuracy is

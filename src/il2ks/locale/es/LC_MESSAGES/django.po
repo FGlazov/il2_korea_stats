@@ -5411,8 +5411,8 @@ msgid "Regular"
 msgstr "Habitual"
 
 # llm-draft
-msgid "Released"
-msgstr "Lanzado"
+msgid "Release events"
+msgstr "Eventos de lanzamiento"
 
 # llm-draft
 msgid "Remove it and use the built-in decoration"
@@ -7405,6 +7405,16 @@ msgstr "Las horas se muestran en UTC."
 #, python-format
 msgid "Times are shown in your time zone (%(zone)s)."
 msgstr "Las horas se muestran en tu zona horaria (%(zone)s)."
+
+# llm-draft
+#. Translators: tooltip of the "Release events" column header of a sortie's ordnance table. A release event is one
+#. press of the bomb or rocket button as the game's log records it; it is not a count of bombs or rockets.
+msgid ""
+"Times the log recorded a release, not the number of bombs or rockets. One event can drop several bombs or fire "
+"several rockets, so this can be lower than Used above."
+msgstr ""
+"Veces que el registro anotó un lanzamiento, no el número de bombas o cohetes. Un evento puede soltar varias bombas o "
+"disparar varios cohetes, así que puede ser menor que «Gastado» arriba."
 
 # llm-draft
 #, python-format

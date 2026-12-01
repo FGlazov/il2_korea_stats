@@ -118,6 +118,10 @@ detonation touches a median of 3 targets (p90 8, max 66) with 1–9 explosion li
   count for nothing.
 - Per ordnance type, the breakdown shows: **released** (AType 25/26), **detonations**, **targets damaged**, **kills**. Guns keep counting
   bullet and shell hit lines as hits.
+- The sortie page heads the released figure **"Release events"**, with a tooltip saying that one event can drop several bombs or fire
+  several rockets `[DECIDED]` (maintainer, 2026-12-01). It is a count of AType 25/26 lines, which are release commands, not stores (doc 13
+  "Ammo and resupply"): a pilot who saw "Used 4" next to "Released 3" took it for a lost bomb. On the samples, 70% of the bomb sorties
+  without drop tanks have fewer events than bombs used. The stored number is unchanged; the bombs used stay in the ammunition table.
 - Hits-to-destroy per aircraft type (above) counts **gun hits only** (bullet and shell hit lines) `[DECIDED]` (maintainer, 2026-10-03):
   bombs and rockets almost never hit aircraft in Korea. Revisit if air-to-air missiles are added to the game.
 

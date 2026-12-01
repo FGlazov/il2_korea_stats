@@ -80,6 +80,19 @@ def test_sortie_page_lists_hits_by_plain_name_without_damage_and_the_ordnance_ap
     assert "Damage no hit could be blamed on" not in body
 
 
+def test_the_ordnance_count_is_headed_release_events_not_bombs_released(client: Client) -> None:
+    """Report from a server (2026-12-01): an F-80C sortie showed 4 bombs used next to "Released 3". The figure counts
+    AType 25/26 release events, and one event can drop a pair or fire a salvo (doc 13), so the heading says "Release
+    events" and its tooltip says why it can be lower than "Used"."""
+    save(seed())
+
+    body = client.get(f"/sorties/{pk_of(1)}/").content.decode()
+
+    assert "Release events" in body
+    assert "One event can drop several bombs or fire several rockets" in body
+    assert ">Released<" not in body
+
+
 def test_generic_mixed_loadout_ordnance_names_are_translated(client: Client) -> None:
     """Pre-release QA, real data: "Bombs (mixed loadout)" is il2ks's own wording (the log can't name the store), so a
     German page must not show it in English (TD-24)."""

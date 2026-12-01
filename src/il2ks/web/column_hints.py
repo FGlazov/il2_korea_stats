@@ -173,6 +173,12 @@ HINTS: dict[str, Label] = {
     ),
     # Translators: tooltip of the "Used" column header of a sortie's ammunition table
     "ammo_used": _("Rounds fired: loaded minus left. A dash when unknown, for example after a resupply."),
+    # Translators: tooltip of the "Release events" column header of a sortie's ordnance table. A release event is one
+    # press of the bomb or rocket button as the game's log records it; it is not a count of bombs or rockets.
+    "ord_releases": _(
+        "Times the log recorded a release, not the number of bombs or rockets. One event can drop several bombs or "
+        "fire several rockets, so this can be lower than Used above."
+    ),
     # Translators: tooltip of the "Targets damaged" column header of a sortie's ordnance table
     "ord_targets": _("Targets it damaged: a target damaged by two bombs counts twice."),
     # Translators: tooltip of the "Direct hits" column header of a sortie's ordnance table

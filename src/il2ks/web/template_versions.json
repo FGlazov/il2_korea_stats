@@ -4559,8 +4559,8 @@
       }
     },
     "templates/il2ks/sorties/parts/ammo.html": {
-      "version": "1.0",
-      "sha256": "b217c37373e7905eebf693ee3cbcb4cdb1a642e290b15cc3d35269f70b6c0649",
+      "version": "1.1",
+      "sha256": "58150ff804a37ae11694e77a74f3e1bc53846732f4ca963722b0a36254712bcf",
       "contract": {
         "filters": [
           "num"

@@ -138,3 +138,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-11-17 (0.7.6: Windows installer Start menu: "Settings and data folder", "Restart / Stop / Start il2ks service" with a sticky stop [PROPOSED], "View logs" renamed "il2ks site logs" (07); doctor check `https_certificate` [PROPOSED] (16, Operations)).
   2026-11-30 (a pilot is dead only when the log says so, or the aircraft was destroyed or freshly damaged and still in the air; FR-ING-21 is 60 s and only from the air (02, 05, 13); sorties in which nothing happened are not stored (13, 14, 06); `PLID:0` end lines carry no ammunition, accuracy fixed (12, 13); new OQ-158, OQ-159).
   2026-12-01 (0.7.8: the above, and a request for a missing page is logged at DEBUG, not as a warning (05 TD-27)).
+  2026-12-01 (sortie page: the ordnance count is headed "Release events" with a tooltip, a release event is a command and not a count of bombs (02)).

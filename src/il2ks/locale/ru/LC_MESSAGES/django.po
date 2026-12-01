@@ -5392,8 +5392,8 @@ msgid "Regular"
 msgstr "Завсегдатай"
 
 # llm-draft
-msgid "Released"
-msgstr "Сброшено"
+msgid "Release events"
+msgstr "Сбросы и пуски"
 
 # llm-draft
 msgid "Remove it and use the built-in decoration"
@@ -7360,6 +7360,16 @@ msgstr "Время указано в UTC."
 #, python-format
 msgid "Times are shown in your time zone (%(zone)s)."
 msgstr "Время указано в вашем часовом поясе (%(zone)s)."
+
+# llm-draft
+#. Translators: tooltip of the "Release events" column header of a sortie's ordnance table. A release event is one
+#. press of the bomb or rocket button as the game's log records it; it is not a count of bombs or rockets.
+msgid ""
+"Times the log recorded a release, not the number of bombs or rockets. One event can drop several bombs or fire "
+"several rockets, so this can be lower than Used above."
+msgstr ""
+"Сколько раз в журнале записан сброс или пуск, а не число бомб или ракет. За одно событие может быть сброшено "
+"несколько бомб или выпущено несколько ракет, поэтому число может быть меньше, чем «Израсходовано» выше."
 
 # llm-draft
 #, python-format
