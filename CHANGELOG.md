@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.7.8 (2026-12-01)
+
+Pilots who made it back are no longer shown as dead, sorties in which nothing happened are gone, and gun accuracy is
+right for pilots who bailed out or climbed out of the aircraft.
+
+**Run `il2ks reprocess --all` once after the upgrade** (or press **Reprocess all missions** on the admin's Ingestion
+status page) to correct the missions you already have. It reads the mission zip files il2ks keeps in the `archive`
+folder of its data folder, so it works whatever `[logs] after_archive` does with DServer's original files. Without it
+only new missions follow the new rules.
+
+### Stats
+
+- **A pilot who survived is not dead.** A pilot who crash-landed and ended the sortie from the cockpit, or whose
+  aircraft was shot up after the landing, was shown as "Dead" whenever the aircraft was destroyed. Two reports from a
+  server: a landing with a missing gear leg, and a wounded pilot strafed on the runway. A pilot is now dead only when
+  the game's log says the pilot died. The exception is an aircraft still in the air when the sortie ended, where the
+  log cannot say: destroyed in the air, the pilot went down with it. A crash landing the pilot walked away from is no
+  death, on an airfield or in a field. The aircraft still counts as lost, and whoever shot it down keeps the kill. In
+  210 test missions 760 of 4,395 deaths were pilots who had survived.
+- **Leaving the server counts as a death less often.** Only from an aircraft that is still in the air, and only when it
+  or the pilot took damage in the last 60 seconds (it was 2 minutes, in the air or on the ground). After a landing or a
+  crash landing it never does. The setting is `[replay] disconnect_damage_window_s`; a value you set yourself stays.
+- **Sorties in which nothing happened are not listed.** Spawned, never took off, left: such a sortie is no longer
+  stored, so it is in no sortie list and no count, and a player who never did anything else is in no pilot list. A sortie
+  stays when anything happened in it: the aircraft or pilot was damaged (strafed, a mishap while taxiing), the aircraft
+  was lost, guns were fired, stores were dropped, somebody was hit. About one sortie in seven was empty in the test
+  missions. Such players still show in "online now".
+- **Gun accuracy was too low for pilots who left the aircraft.** When a pilot bails out or climbs out on the ground,
+  the game writes the sortie's end without the ammunition left, and il2ks read that as "every round fired". Those
+  sorties are now left out of accuracy, hits and rounds alike, like sorties with a resupply. In the test missions a
+  third of all rounds counted had never been fired, and overall accuracy goes from 6.3% to 8.5%.
+
+### Logs
+
+- **A request for a page that does not exist is no longer a warning.** Crawlers ask every public site for addresses it
+  never had (`/wp-content/uploads/...`, pages of shops that have nothing to do with it), and each one was a
+  `WARNING django.request: Not Found: ...` line in the console and the log file. They are harmless: the visitor gets
+  the "page not found" page. These lines are now only written with `log_level = "DEBUG"`. Other refused requests and
+  every server error are logged as before, and Caddy's access log still has every request.
+
 ## 0.7.7 (2026-11-21)
 
 Dependency security updates. Nothing to run after the upgrade, and the stats don't change. The custom Markdown pages
