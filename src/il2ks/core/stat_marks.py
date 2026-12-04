@@ -27,11 +27,6 @@ Rules:
   `min_time_on_target_s` on target; interception per hour needs `min_air_superiority_s` of air superiority flight. The
   stored `StatThreshold.min_sorties` holds that minimum in the metric's unit (sorties, games, seconds).
 - A population smaller than `MIN_POPULATION` has no thresholds (a percentile of a handful of pilots means nothing).
-- On a small server the sortie minimum adapts (`effective_min_sorties`, 2026-12-04): when fewer than `MIN_POPULATION`
-  pilots reach `min_sorties`, it drops to the sorties of the `MIN_POPULATION`-th most active pilot, never below
-  `MIN_SORTIES_FLOOR`. Before, a server with 16 pilots of 20+ sorties had no ratio marks at all. A server with enough
-  pilots keeps the configured minimum; the stored `StatThreshold.min_sorties` is the one used, so the badges and the
-  note name it.
 """
 
 import math
@@ -85,7 +80,6 @@ METRICS: Final[tuple[Metric, ...]] = (
 SORTIE_METRICS: Final[tuple[SortieMetric, ...]] = ("air_kills", "ground_kills")
 ELO_METRICS: Final[tuple[Metric, ...]] = ("elo_prop", "elo_jet")  # a tour's marks use the tour's Elo, all time the best
 MIN_POPULATION: Final = 20  # pilots needed before a distribution is worth showing
-MIN_SORTIES_FLOOR: Final = 10  # the lowest the sortie minimum goes on a small server (`effective_min_sorties`)
 SECONDS_PER_HOUR: Final = 3600.0
 
 
@@ -166,18 +160,6 @@ def unit(metric: Metric) -> Unit:
             return "seconds"
         case _:
             return "sorties"
-
-
-def effective_min_sorties(sorties: Iterable[int], configured: int) -> int:
-    """The sortie minimum of one scope (a tour or all time), from each pilot's sorties: `configured` when at least
-    `MIN_POPULATION` pilots reach it; otherwise the sorties of the `MIN_POPULATION`-th most active pilot, but not below
-    `MIN_SORTIES_FLOOR` (or `configured`, if that is lower). When too few pilots reach even the floor there is no
-    distribution either way, and the configured minimum is kept."""
-    floor = min(MIN_SORTIES_FLOOR, configured)
-    reached = sorted((n for n in sorties if n >= floor), reverse=True)
-    if len(reached) < MIN_POPULATION:
-        return configured
-    return max(floor, min(configured, reached[MIN_POPULATION - 1]))
 
 
 def amount(metric: Metric, totals: Totals) -> float:

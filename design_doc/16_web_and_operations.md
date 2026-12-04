@@ -311,8 +311,7 @@ Table headers whose meaning isn't obvious (Elo, time on target, accuracy, K/L, a
   to: ≥ `[marks] min_sorties` (20) sorties for the ratios, air score and ground score; ≥ `min_elo_games` encounters in the pool for **Elo jet and
   Elo prop** (all time: the best-tour ratings; per tour: that tour's, from `PlayerTourPool`, OQ-128); ≥ the boards' time on target for **ground score per hour** and **tanks per hour**; ≥ the boards' air superiority
   flight for **interception per hour** (the unit of that minimum is stored in `StatThreshold.min_sorties`, doc 13 "Stat marks");
-  recomputed per saved mission (a few ms) and by rebuild-aggregates. On a small server the sortie minimum adapts down to 10 so that 20 pilots
-  qualify (2026-12-04, doc 13 "Stat marks", `[PROPOSED]`); the admin's hint for `[marks] min_sorties` says so. Percentiles, not mean + 2σ: the ratios are skewed with a floor at 0
+  recomputed per saved mission (a few ms) and by rebuild-aggregates. Percentiles, not mean + 2σ: the ratios are skewed with a floor at 0
   and survival is capped at 100%. `{% stat_mark "key" %}` on the profile's ratio, score and rating lists: above p99 "Top 1%" (solid accent fill), p95 "Top 5%" (stronger tint), p90 "Top 10%" (tint), p75 "Top
   25%" (muted), strict `>` (the two upper tiers 2026-10-05; the styles are in `site.css`, shared with the sortie page); low values are never marked. Real data (216 pilots with ≥ 20 sorties, September 2026): survival p50 74% /
   p90 87%; K/D p50 0.34 / p90 2.96; K/L 0.26 / 1.80; air kills per sortie 0.09 / 0.48, per hour 0.37 / 1.71; ground kills per sortie

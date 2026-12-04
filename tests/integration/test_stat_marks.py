@@ -457,25 +457,3 @@ def test_attack_proficiency_population_needs_the_boards_attack_sorties() -> None
     recompute_thresholds(RULES)
     hour = StatThreshold.objects.get(tour=None, metric="ground_score_hour")
     assert (hour.population, hour.p99) == (20, pytest.approx(180.0 * 24.81))  # not 21, and not 36 000
-
-
-def test_a_small_server_lowers_the_sortie_minimum_to_get_a_population(client: Client) -> None:
-    """Reported 2026-12-04 (stats.yalu.info/players/90/: K/D 13 in 19 sorties, no mark): only 16 pilots had the
-    default 20 sorties, so no ratio had a distribution and nobody got a ratio mark. The scope's minimum drops to the
-    20th most active pilot's sorties (16 here, never below 10), and the badge and the note name it."""
-    seed()
-    sorties = [86, 62, 54, 42, 42, 31, 30, 30, 27, 26, 25, 24, 23, 22, 20, 20, 19, 18, 18, 16, 15, 15, 14, 14, 14]
-    for n, flown in enumerate(sorties, 1):
-        Player.objects.filter(account_uuid=account(n)).update(
-            sorties=flown, deaths=2, planes_lost=2, kills_air=n % 4, flight_time_s=flown * 1800.0
-        )
-    best = 17  # 19 sorties, the best K/D by far
-    Player.objects.filter(account_uuid=account(best)).update(kills_air=13, deaths=1, planes_lost=3)
-    recompute_thresholds(MarkRules())  # the default: 20 sorties
-
-    kd = StatThreshold.objects.get(tour=None, metric="kd")
-    assert (kd.min_sorties, kd.population) == (16, 20)
-    page = client.get(f"/players/{pk(best)}/?tour=all").content.decode()
-    assert "stat-mark--top1" in page
-    assert "Compared with pilots who have at least 16 sorties." in page
-    assert "from 16 sorties on" in client.get(f"/players/{pk(21)}/?tour=all").content.decode()  # 15 sorties

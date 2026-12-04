@@ -1076,7 +1076,7 @@ class StatThreshold(models.Model):
     tour_id: int | None
     tour = models.ForeignKey(Tour, null=True, on_delete=models.CASCADE, related_name="stat_thresholds")
     metric = models.CharField(max_length=24)  # a `core.stat_marks.Metric`
-    min_sorties = models.PositiveIntegerField()  # the minimum these were computed with (adapted on a small server)
+    min_sorties = models.PositiveIntegerField()  # the `[marks] min_sorties` these were computed with
     population = models.PositiveIntegerField()  # pilots with a defined value
     p10 = models.FloatField()
     p25 = models.FloatField()
