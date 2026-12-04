@@ -1,11 +1,35 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (2026-12-04)
 
+Small servers get "Top 10%" marks on their pilots' ratios, and every time on the front page is in the visitor's own
+time zone. Nothing to run after the upgrade: the marks are computed again with the next mission the site reads (or
+run `il2ks rebuild-aggregates` to see them at once).
+
+### Stats
+
+- **Marks on a small server.** The "Top 25%" to "Top 1%" marks next to K/D, K/L, survival, kills per sortie and hour
+  and the air and ground scores compare a pilot with the pilots who have at least `[marks] min_sorties` sorties (20),
+  and they need 20 such pilots. A server with fewer had no marks at all on these numbers (reported from a server where
+  16 pilots had 20 sorties: a K/D of 13 in 19 sorties had no mark). Now, while fewer than 20 pilots reach the minimum,
+  the comparison starts at the sorties of the 20th most active pilot, but never below 10 sorties. The tooltip and the
+  note on the player page say which minimum is in use, and it rises back to yours as pilots fly more. A server with
+  enough pilots sees no change.
+
+### Pages
+
+- **"Updated" and "Last seen" in the visitor's time zone.** The "Online now" block on the front page said "Updated
+  2026-12-04 17:30 UTC" while every other time on the site is shown in the visitor's own zone. Now it is converted
+  like the others (the tooltip keeps the UTC time).
 - **Sortie page: "Released" is now "Release events".** The ordnance table counts the release events in the game's log,
   and one event can drop several bombs or fire several rockets, so the figure is often lower than the bombs used in the
   ammunition table next to it (reported from a server: 4 bombs used, 3 released). The heading now says what is counted
   and a tooltip explains it. No number changes and nothing needs reprocessing.
+
+### Templates changed (check your custom/ overrides)
+
+- `components/online_now_body.html`: v1.3 -> v2.0 (the times use `|local_time` instead of `|utc`). An override keeps
+  working, with the times in UTC.
 
 ## 0.7.8 (2026-12-01)
 

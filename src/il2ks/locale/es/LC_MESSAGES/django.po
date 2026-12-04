@@ -7952,6 +7952,14 @@ msgstr ""
 
 # llm-draft
 msgid ""
+"While fewer than 20 pilots have this many, pilots are compared from fewer sorties, down to 10, so a small server has "
+"marks too."
+msgstr ""
+"Mientras menos de 20 pilotos tengan tantas salidas, se compara a partir de menos salidas, hasta un mínimo de 10. Así "
+"un servidor pequeño también tiene marcas."
+
+# llm-draft
+msgid ""
 "Who is online and on which side is up to date. Aircraft, flight times and kills are shown with a delay, so the stats "
 "give nobody an advantage in the game."
 msgstr ""

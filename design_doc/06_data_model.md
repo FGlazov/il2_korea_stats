@@ -162,7 +162,7 @@ SortieThreshold tour (null = all time), metric (air_kills, ground_kills), popula
                -- FR-WEB-22: percentiles of one metric over the pilots who meet that metric's minimum; no row = too few pilots for a distribution.
                -- Metrics: survival, kd, kl, air/ground kills per sortie and hour, taxi, friendly air, friendly ground and botched-landing per sortie (never badged), air_score,
                -- ground_score, ground_score_hour, elo_prop, elo_jet (all time only), interception_hour, tank_hour. `min_sorties` holds the
-               -- minimum in the metric's unit: sorties (`[marks] min_sorties`), encounters (Elo games), seconds on target or of air superiority
+               -- minimum in the metric's unit: sorties (`[marks] min_sorties`, or lower on a small server: doc 13, 2026-12-04), encounters (Elo games), seconds on target or of air superiority
                -- flight (the boards' minimums), so a population follows the board it sits next to
 AircraftStats  aircraft (1:1 → GameObject), pilots, side (redfor/blufor/''), elo, elo_games, + counters
                -- elo / elo_games (migration 0096, maintainer 2026-10-05): the aircraft TYPE's Elo, the best qualifying tour's final rating, games summed (doc 13 "Aircraft type Elo")

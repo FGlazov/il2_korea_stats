@@ -1,5 +1,6 @@
 """Real-world times as <time> elements the browser converts to the viewer's zone (FR-WEB-17, TD-15)."""
 
+import re
 from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
@@ -46,3 +47,23 @@ def test_filters_render_unescaped_in_templates_and_in_blocktranslate() -> None:
     assert "&lt;" not in html
     assert "2026-09-19 22:34 UTC</time>" in html
     assert html.count("data-il2-time=") == 6
+
+
+def test_no_template_shows_a_plain_utc_time_as_text() -> None:
+    """Reported 2026-12-04: the front page's "Updated ... UTC" was plain text from the `utc` filter, so it stayed in UTC
+    for every visitor. A visible time is a <time> element (`local_time`, `local_short`, ...); the plain `utc` filter is
+    only for tooltips (`title="..."`) and the style guide that documents it (FR-WEB-17)."""
+    from pathlib import Path
+
+    import il2ks.web
+
+    root = Path(il2ks.web.__file__).parent / "templates"
+    offenders: list[str] = []
+    for path in sorted(root.rglob("*.html")):
+        if path.name == "styleguide.html":
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for match in re.finditer(r"\|utc\b(?!_)", line):
+                if not re.search(r'title="[^"]*$', line[: match.start()]):
+                    offenders.append(f"{path.relative_to(root)}:{number}")
+    assert offenders == []

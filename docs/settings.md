@@ -177,6 +177,11 @@ The "Top 25%", "Top 10%", "Top 5%" and "Top 1%" marks on a player page only comp
 min_sorties = 20
 ```
 
+Marks need at least 20 such pilots. On a small server, or early in a tour, fewer pilots may have that many sorties;
+then the comparison starts lower, at the sorties of the 20th most active pilot, but never below 10. The marks'
+tooltips and the note on the player page say which minimum is in use. With 20 pilots or more at your `min_sorties`
+nothing changes.
+
 ## Tours
 
 A tour is a period with its own stats. The site opens on the current tour; visitors can pick an older one or

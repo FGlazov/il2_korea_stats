@@ -8,11 +8,13 @@ from django.template import Context, Template
 from il2ks.core.stat_marks import (
     METRICS,
     MIN_POPULATION,
+    MIN_SORTIES_FLOOR,
     MarkRules,
     Thresholds,
     Totals,
     amount,
     band,
+    effective_min_sorties,
     histogram_thresholds,
     merge_histograms,
     metric_value,
@@ -59,6 +61,35 @@ def test_small_population_has_no_thresholds() -> None:
     assert thresholds([float(i) for i in range(MIN_POPULATION - 1)]) is None
     assert thresholds([float(i) for i in range(MIN_POPULATION)]) is not None
     assert thresholds([None] * 50) is None
+
+
+# The sorties of the live Yalu Express server's most active pilots (2026-12-04): 16 pilots with 20 or more sorties
+YALU = [86, 62, 54, 42, 42, 31, 30, 30, 27, 26, 25, 24, 23, 22, 20, 20, 19, 18, 18, 16, 15, 15, 14, 14, 14, 13, 13, 12]
+
+
+def test_sortie_minimum_drops_to_the_twentieth_pilot_on_a_small_server() -> None:
+    """Reported 2026-12-04 (stats.yalu.info): no pilot had K/D, K/L, survival or air score marks, because only 16
+    pilots had the 20 sorties a distribution needed. The minimum now drops to the 20th most active pilot's sorties."""
+    assert sum(1 for n in YALU if n >= 20) < MIN_POPULATION
+    assert effective_min_sorties(YALU, 20) == 16
+    assert sum(1 for n in YALU if n >= 16) == MIN_POPULATION
+
+
+def test_sortie_minimum_stays_when_enough_pilots_reach_it() -> None:
+    assert effective_min_sorties([20] * MIN_POPULATION + [3, 1], 20) == 20
+    assert effective_min_sorties([100] * 500, 20) == 20
+
+
+def test_sortie_minimum_never_drops_below_the_floor() -> None:
+    sorties = [50] * (MIN_POPULATION - 5) + [MIN_SORTIES_FLOOR] * 3 + [MIN_SORTIES_FLOOR - 1] * 10
+    assert effective_min_sorties(sorties, 20) == 20  # too few even at the floor: no distribution, minimum unchanged
+    sorties = [50] * (MIN_POPULATION - 5) + [MIN_SORTIES_FLOOR] * 10
+    assert effective_min_sorties(sorties, 20) == MIN_SORTIES_FLOOR
+
+
+def test_a_configured_minimum_below_the_floor_is_kept() -> None:
+    assert effective_min_sorties([1] * MIN_POPULATION, 1) == 1
+    assert effective_min_sorties([1] * MIN_POPULATION, 5) == 5  # 1 sortie is under the configured 5: no population
 
 
 def test_unsorted_input_is_fine() -> None:

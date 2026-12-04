@@ -351,3 +351,19 @@ def test_the_player_list_starts_collapsed_and_the_count_and_the_notice_stay_outs
     assert opening < html.index("Pilot") < html.index("</details>")  # in the page, for no-JS and for search
     assert html.index("player online") < opening
     assert html.index("</details>") < html.index(DELAY_NOTICE)
+
+
+def test_updated_time_is_a_local_time_element(client: Client) -> None:
+    """Reported 2026-12-04 (stats.yalu.info front page): "Updated 2026-12-04 17:30 UTC" stayed in UTC, because it was
+    plain text, not a <time> element `localtime.js` converts (FR-WEB-17)."""
+    mission = make_mission()
+    make_player(mission, "Pilot")
+    _, html = fetch(client)
+    assert re.search(r"Updated <time datetime=\"[^\"]+Z\" data-il2-time=\"datetime\">", html)
+
+
+def test_last_seen_time_is_a_local_time_element(client: Client) -> None:
+    """The "No mission running" notice's "Last seen" time is converted too (FR-WEB-17)."""
+    make_mission(running=False)
+    _, html = fetch(client)
+    assert re.search(r"Last seen <time datetime=\"[^\"]+Z\" data-il2-time=\"datetime\">", html)

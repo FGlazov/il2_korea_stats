@@ -60,6 +60,10 @@ HELP = {
     "tours.mode": _("monthly, days:14 (blocks of 14 days counted from the first day) or manual"),
     "tours.start": _("A date like 2026-10-01. Required for days:N, ignored otherwise."),
     "tours.timezone": _("An IANA name like Europe/Berlin. Empty: the server's time zone."),
+    "marks.min_sorties": _(
+        "While fewer than 20 pilots have this many, pilots are compared from fewer sorties, down to 10, so a small "
+        "server has marks too."
+    ),
 }
 
 EFFECT_TEXT = {  # lazy: read per request, in the admin's language (never `str()` at import time)

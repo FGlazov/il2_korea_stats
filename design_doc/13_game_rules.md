@@ -600,6 +600,14 @@ the ratios and the air and ground scores need `[marks] min_sorties` (20) sorties
 `min_time_on_target_s` on target; **interception per hour** needs `min_air_superiority_s` of air superiority flight. `StatThreshold.min_sorties`
 stores that minimum in the metric's own unit (sorties, games, seconds).
 
+**Small servers: the sortie minimum adapts** (2026-12-04, `core.stat_marks.effective_min_sorties`) `[PROPOSED]`. When fewer than 20 pilots of a scope
+(a tour, or all time) reach `[marks] min_sorties`, the scope's minimum drops to the sorties of its 20th most active pilot, never below
+`MIN_SORTIES_FLOOR` (10, or the configured minimum if that is lower); with too few pilots even at 10 there are no rows, as before. One minimum per
+scope for all sortie-based metrics (ratios, air and ground score), stored in `StatThreshold.min_sorties`, so the badge tooltip and the
+"compared from N sorties on" note name the one in use. Why: on stats.yalu.info only 16 pilots had 20 sorties, so no ratio had a distribution
+and a pilot with K/D 13 in 19 sorties had no mark (maintainer: "excluding players who haven't played much of course"). A server with enough
+pilots is unchanged. The minimum rises again as pilots fly more. Elo and the time-based metrics keep their board minimums.
+
 **Sortie marks** (the sortie page, 2026-10-05): the air kills and the ground kills of one sortie against the population of **counted pilot sorties**
 (`SortieThreshold`: p10..p99 plus the histogram value -> sorties, one row per tour and metric, and one for all time; a population under 20 sorties has
 no row and no marks; such a tiny tour is also left out of the all-time sum, `[PROPOSED]`). Kill counts are small integers with most sorties at 0, so a population is stored as a histogram and the percentiles (the same type-7

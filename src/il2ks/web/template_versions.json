@@ -2265,13 +2265,13 @@
       }
     },
     "templates/il2ks/components/online_now_body.html": {
-      "version": "1.3",
-      "sha256": "f78626b5d477ed8d4a668618f0a07c002f7ff737227992271462466aa19be839",
+      "version": "2.0",
+      "sha256": "b0e5adc9f92d225b84d773d185721e2b6ab95ac9c83fff9abf6b430d2e29414e",
       "contract": {
         "filters": [
           "duration",
-          "num",
-          "utc"
+          "local_time",
+          "num"
         ],
         "markers": [
           ".data-table",

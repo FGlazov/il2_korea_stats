@@ -2,13 +2,15 @@
 
 `recompute_thresholds` runs after the player rows are recomputed, once per saved mission (not per player) and once per
 rebuild, so incremental == rebuild by construction. It reads one value tuple per qualifying player (all-time: `Player`
-rows with at least `min_sorties` sorties; per tour: the `PlayerTour` rows; the Elo marks of a tour: that tour's
+rows with at least `min_sorties` sorties, a minimum that adapts down on a small server, `core.stat_marks.
+effective_min_sorties`; per tour: the `PlayerTour` rows; the Elo marks of a tour: that tour's
 `PlayerTourPool` rows, OQ-128), a few thousand rows at most, and rewrites
 only the scopes it is asked for: all-time always, per tour for the tours the mission touched (all tours on a rebuild).
 Hidden players count (hiding is presentation only, FR-ADM-3). A scope with too few pilots keeps no rows.
 """
 
 from collections.abc import Iterable
+from dataclasses import replace
 
 from django.db.models import Count, Q, QuerySet
 
@@ -16,6 +18,7 @@ from il2ks.core.stat_marks import (
     DEFAULT_MARK_RULES,
     ELO_METRICS,
     METRICS,
+    MIN_SORTIES_FLOOR,
     SORTIE_METRICS,
     Histogram,
     MarkRules,
@@ -23,6 +26,7 @@ from il2ks.core.stat_marks import (
     SortieMetric,
     Thresholds,
     Totals,
+    effective_min_sorties,
     histogram_thresholds,
     merge_histograms,
     metric_value,
@@ -143,12 +147,16 @@ def _write(
 ) -> None:
     metrics: list[Metric] = list(METRICS)
     # Only rows that reach at least one metric's minimum can count: load those (the OR of the per-metric minimums).
+    # The sortie minimum may adapt down to the floor on a small server, so the rows from the floor up are loaded.
+    lowest = replace(rules, min_sorties=min(MIN_SORTIES_FLOOR, rules.min_sorties))
     eligible = Q(pk__in=[])
     for metric in metrics:
         if tour_id is not None and metric in ELO_METRICS:
             continue  # a tour's Elo marks come from its pool rows, not from `rows`
-        eligible |= Q(**{f"{_AMOUNT_FIELD.get(metric, 'sorties')}__gte": rules.minimum(metric)})
+        eligible |= Q(**{f"{_AMOUNT_FIELD.get(metric, 'sorties')}__gte": lowest.minimum(metric)})
     pilots = [Totals(**dict(zip(fields, values, strict=True))) for values in rows.filter(eligible).values_list(*fields)]
+    # The scope's sortie minimum (2026-12-04): the configured one, or lower while too few pilots reach it
+    rules = replace(rules, min_sorties=effective_min_sorties((p.sorties for p in pilots), rules.min_sorties))
     elo_pilots = _tour_elo_totals(tour_id) if tour_id is not None else []  # a tour's Elo marks: its pool rows
     wanted: dict[Metric, Thresholds] = {}
     for metric in metrics:
