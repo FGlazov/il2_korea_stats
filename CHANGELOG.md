@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (2026-12-05)
 
-**Run `il2ks rebuild-aggregates` once after the upgrade** to rate the past tours by the new Elo rule; the current tour
-follows with the next mission. To get the two sortie-page fixes below on missions ingested before, run
-`il2ks reprocess --all` instead (it rebuilds the aggregates too).
+Fights between propeller aircraft and jets now count for both sides' Elo, captured pilots show how far behind enemy
+lines they came down, and a crash landing is no longer reported as a bailout.
+
+**Run `il2ks reprocess --all` once after the upgrade** (or press **Reprocess all missions** on the admin's Ingestion
+status page). It re-rates the past tours by the new Elo rule and applies the two sortie-page changes below to the
+missions you already have. If you only want the new Elo, `il2ks rebuild-aggregates` is faster; without either, only
+new missions follow the new rules.
+
+### Stats
 
 - **Captured: how far inside enemy territory.** The sortie page of a captured pilot now says how far from friendly
   territory they came down, for example "7.2 km inside enemy territory" (miles for BLUFOR, like the altitudes). It is
@@ -13,7 +19,6 @@ follows with the next mission. To get the two sortie-page fixes below on mission
 - **A crash landing is no longer "after the pilot bailed out".** When a shot-up aircraft was wrecked in a crash landing
   and the pilot climbed out afterwards, the kill was listed with the note "after the pilot bailed out". The attacker
   still gets the kill, but without the note, because the pilot was still inside when the aircraft was destroyed.
-
 - **Propeller against jet: the jet counts 150 points stronger.** Every fight between a propeller aircraft and a jet now
   moves both pilots' Elo, like any other kill, with the jet counted as 150 points stronger. A propeller pilot who shoots
   down a jet gains a lot (about 22 points against an equal jet), and the jet pilot loses the same. A jet pilot who
@@ -22,6 +27,9 @@ follows with the next mission. To get the two sortie-page fixes below on mission
   ratings by twice the usual amount. The 150 was fitted on the Combat Box logs, where propeller aircraft won 31% of
   these fights. The new setting is `[ratings] jet_handicap` (admin: Scoring). The aircraft type Elo on the aircraft
   pages follows the same rule. `[ratings] cross_pool_weight` is gone; if your `il2ks.toml` still has it, it is ignored.
+
+### Pages
+
 - **"Updated" and "Last seen" in the visitor's time zone.** The "Online now" block on the front page said "Updated
   2026-12-04 17:30 UTC" while every other time on the site is shown in the visitor's own zone. Now it is converted
   like the others (the tooltip keeps the UTC time).
