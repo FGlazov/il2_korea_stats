@@ -63,6 +63,7 @@ def setup_options(ns: argparse.Namespace, env: Mapping[str, str]) -> SetupOption
         config_path=ns.config,
         data_dir=_path(ns.data_dir or env.get("IL2KS_DATA_DIR")),
         logs_dir=_path(ns.logs_dir or env.get("IL2KS_LOGS_DIR")),
+        after_archive=ns.after_archive,
         timezone=ns.timezone or env.get("IL2KS_SERVER_TIMEZONE") or None,
         domain=domain,
         https_mode=mode,

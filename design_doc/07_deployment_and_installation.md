@@ -105,7 +105,7 @@ An installer (Inno Setup or WiX) that bundles:
   clean `stopped` in the log, no stray python or caddy), and checks the uninstall removes the service; it is informational
   (`continue-on-error`) until it has passed a few more times. A tag then attaches the installer and its `SHA256SUMS.txt` to the release.
   Silent switches: `/LOGDIR= /TIMEZONE= /DOMAIN= /EMAIL= /HTTPS=caddy|external /ADMINUSER= /ADMINPASSWORDFILE= /NOSETUP /NOSERVICE /NOFIREWALL
-  /MERGETASKS="!firewall" /DELETEDATA`; `/ADMINPASSWORD=` is **kept** for silent installs, next to `/ADMINUSER=` and `/ADMINPASSWORDFILE=` (the recommended switch, deleted after use), but shows the password in process lists and the log `[DECIDED]` (maintainer, 2026-10-04, OQ-69).
+  /MERGETASKS="!firewall" /NOSTART /KEEPLOGS /DELETEDATA` (`/NOSTART` and `/KEEPLOGS` match the first-install tasks "Start il2ks now and every time Windows starts" and "Move the game's log files", both ticked by default; maintainer 2026-12-05); `/ADMINPASSWORD=` is **kept** for silent installs, next to `/ADMINUSER=` and `/ADMINPASSWORDFILE=` (the recommended switch, deleted after use), but shows the password in process lists and the log `[DECIDED]` (maintainer, 2026-10-04, OQ-69).
   **Silent mode skips the custom wizard pages and never validates their edits** (the empty admin-password page made the silent wizard wait
   forever after the files were copied; a silent install that waits for input hung the job for 30 minutes). Hang guards: installer children run
   with stdin from NUL and their command lines are logged; CI runs the installer through `.github/scripts/run-installer.ps1` (a 900 s timeout, then

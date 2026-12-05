@@ -18,7 +18,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from il2ks import __version__
-from il2ks.config import Config, ConfigError, load_config
+from il2ks.config import AFTER_ARCHIVE_VALUES, Config, ConfigError, load_config
 from il2ks.core.logparse.files import SpanBound, span_is_reversed
 from il2ks.exitcodes import EXIT_FAILED, EXIT_LOCKED, EXIT_OK, EXIT_USAGE
 from il2ks.ops.migrate import migrate_if_needed
@@ -88,6 +88,11 @@ def _add_ops_parsers(sub: SubParsers) -> None:
     )
     setup.add_argument("--data-dir", help="data folder [IL2KS_DATA_DIR]; default ./.il2ks-data")
     setup.add_argument("--logs-dir", help="DServer's text log folder [IL2KS_LOGS_DIR]")
+    setup.add_argument(
+        "--after-archive",
+        choices=AFTER_ARCHIVE_VALUES,
+        help="what happens to DServer's log files once a mission is archived: move (the default), keep or delete",
+    )
     setup.add_argument(
         "--timezone", help="IANA name of the server's time zone, e.g. Europe/Berlin [IL2KS_SERVER_TIMEZONE]"
     )

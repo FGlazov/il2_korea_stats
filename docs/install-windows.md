@@ -38,7 +38,7 @@ If your browser says the file "isn't commonly downloaded", choose **Keep**. The 
 | Page | What to do |
 |---|---|
 | **Welcome, install folder** | Next. The program goes to `C:\Program Files\il2ks`. (Your data does not: see [where things are](#where-things-are).) |
-| **Additional tasks** | **Allow visitors through Windows Firewall** opens TCP ports 80 and 443 for il2ks's own web proxy (Caddy) only. Leave it ticked for a public site. Untick it if you use your own proxy or only look at the site on this machine. |
+| **Additional tasks** | **Allow visitors through Windows Firewall** opens TCP ports 80 and 443 for il2ks's own web proxy (Caddy) only. Leave it ticked for a public site. Untick it if you use your own proxy or only look at the site on this machine. **Start il2ks now and every time Windows starts**: untick it to install without starting anything; start the site later with **Start il2ks service** in the Start menu. **Move the game's log files into the il2ks data folder**: once a mission is stored, its log files leave the game's log folder (into `C:\ProgramData\il2ks\ingested-logs`). Untick it to leave them where they are (`[logs] after_archive = "keep"`); il2ks keeps its own zipped copy either way. These two are only asked at the first install: an upgrade keeps your settings. |
 | **Install** | A minute or so. |
 | **Game server logs** | The installer searched this machine and filled in the folder with the newest mission reports. Check it, or Browse. Empty is fine: set it later in `il2ks.toml`. |
 | **Time zone and web address** | **Time zone**: DServer names its logs in the machine's local time, so il2ks needs the zone as an IANA name (`Europe/Berlin`, `Asia/Seoul`, `America/New_York`, or `UTC`). It is pre-filled when your Windows zone is recognised. **Domain**: optional, like `stats.example.com`; without it the site uses a self-signed test certificate. **E-mail**: optional; the certificate authority writes here only if renewal fails. |
@@ -141,6 +141,8 @@ il2ks-setup-<version>.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOGDIR="D:\I
 | `/NOSETUP` | copy the files only; run `il2ks setup` yourself |
 | `/NOSERVICE` | no Windows service, nothing started (also no firewall rules) |
 | `/NOFIREWALL` or `/MERGETASKS="!firewall"` | do not open ports 80 and 443 |
+| `/NOSTART` or `/MERGETASKS="!autostart"` | first install: register the service, but do not start it now or at boot |
+| `/KEEPLOGS` or `/MERGETASKS="!movelogs"` | first install: leave the game's log files in their folder |
 | `/DIR="C:\il2ks"` | program folder (the data folder is always `C:\ProgramData\il2ks`) |
 | `/DELETEDATA` | with the uninstaller (`unins000.exe`): also delete the data |
 | `/LOG="C:\temp\il2ks-setup.log"` | write the installer's own log |

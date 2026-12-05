@@ -15,6 +15,8 @@
 ;   /LOGDIR= /TIMEZONE= /DOMAIN= /EMAIL= /HTTPS=caddy|external /ADMINUSER= /ADMINPASSWORDFILE=<file with the password; deleted after use>
 ;   (/ADMINPASSWORD= still works but puts the password on the installer command line and in its log: prefer the file)
 ;   /NOSETUP (copy files only)   /NOSERVICE (no service, no start)   /NOFIREWALL   /MERGETASKS="!firewall"   /DELETEDATA (uninstall)
+;   /NOSTART or /MERGETASKS="!autostart" (fresh install: the service is registered with a manual start and not started)
+;   /KEEPLOGS or /MERGETASKS="!movelogs" (fresh install: DServer's log files stay in their folder, `[logs] after_archive = "keep"`)
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -62,6 +64,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "firewall"; Description: "Allow visitors through Windows Firewall (TCP ports 80 and 443, only for the bundled Caddy web proxy)"; GroupDescription: "Network:"
+; Fresh installs only: an upgrade keeps il2ks.toml and the service's own start type ("Stop il2ks service" makes it manual).
+Name: "autostart"; Description: "Start il2ks now and every time Windows starts (untick to start it yourself later: Start menu, Start il2ks service)"; GroupDescription: "il2ks service:"; Check: IsFreshInstall
+Name: "movelogs"; Description: "Move the game's log files into the il2ks data folder once a mission is stored (untick to leave them where they are)"; GroupDescription: "Game server logs:"; Check: IsFreshInstall
 
 [Dirs]
 Name: "{commonappdata}\il2ks"; Flags: uninsneveruninstall
@@ -92,7 +97,7 @@ Type: files; Name: "{autoprograms}\il2ks\*.url"
 Type: dirifempty; Name: "{autoprograms}\il2ks"
 
 [Run]
-Filename: "{autoprograms}\il2ks\Open stats site.url"; Description: "Open the stats site now"; Flags: postinstall shellexec skipifsilent nowait unchecked; Check: SiteShortcutExists
+Filename: "{autoprograms}\il2ks\Open stats site.url"; Description: "Open the stats site now"; Flags: postinstall shellexec skipifsilent nowait unchecked; Check: SiteRunning
 
 [Code]
 const
@@ -112,6 +117,7 @@ var
   HaveConfig: Boolean;
   Finished: Boolean;
   ServiceWasManual: Boolean;  // stopped with "Stop il2ks service" (start type manual): an upgrade leaves it stopped
+  ServiceStarted: Boolean;  // the service was started by this run (for "Open the stats site now")
   LogFolderChosen: String;  // the game log folder the service account is given rights on (GrantServiceAccount)
 
 // Every program the installer starts with the installed Python gets -P first: the current folder (and the folder of a
@@ -245,6 +251,29 @@ end;
 function SiteShortcutExists: Boolean;
 begin
   Result := FileExists(ExpandConstant('{autoprograms}\il2ks\Open stats site.url'));
+end;
+
+function SiteRunning: Boolean;
+begin
+  Result := ServiceStarted and SiteShortcutExists;
+end;
+
+// The "autostart" and "movelogs" tasks are offered on a fresh install only (HaveConfig is set in InitializeWizard).
+function IsFreshInstall: Boolean;
+begin
+  Result := not HaveConfig;
+end;
+
+// Start the service now and at boot? An upgrade does unless it was stopped on purpose (ServiceWasManual, checked by the caller).
+function StartWanted: Boolean;
+begin
+  Result := HaveConfig or ((not SwitchGiven('NOSTART')) and WizardIsTaskSelected('autostart'));
+end;
+
+// Fresh install: leave DServer's log files in their folder (`il2ks setup --after-archive keep`).
+function KeepLogs: Boolean;
+begin
+  Result := SwitchGiven('KEEPLOGS') or not WizardIsTaskSelected('movelogs');
 end;
 
 function ServiceExists: Boolean;
@@ -492,6 +521,8 @@ begin
   Args := PythonSafeFlag + '-m il2ks --config ' + QuoteArg(ConfigPath) + ' setup --non-interactive --data-dir ' + QuoteArg(DataDir) + ' --https ' + Mode;
   if LogDir <> '' then
     Args := Args + ' --logs-dir ' + QuoteArg(LogDir);
+  if KeepLogs then
+    Args := Args + ' --after-archive keep';
   if TimeZone <> '' then
     Args := Args + ' --timezone ' + QuoteArg(TimeZone);
   if Domain <> '' then
@@ -548,16 +579,20 @@ begin
     Exit;
   end;
   GrantServiceAccount;
-  if ServiceWasManual then
+  if ServiceWasManual or not StartWanted then
   begin
-    // The owner turned the site off on purpose: keep it off, and keep it from starting at boot.
+    // The owner turned the site off on purpose (or unticked "Start il2ks now"): keep it off, and from starting at boot.
     Code := RunCaptured(ExpandConstant('{sys}\sc.exe'), 'config ' + ServiceId + ' start= demand', Output);
-    Log('The service was stopped with "Stop il2ks service": left stopped (sc config start= demand: ' + IntToStr(Code) + ')');
+    if ServiceWasManual then
+      Log('The service was stopped with "Stop il2ks service": left stopped (sc config start= demand: ' + IntToStr(Code) + ')')
+    else
+      Log('"Start il2ks now" was not selected: registered with a manual start (sc config start= demand: ' + IntToStr(Code) + ')');
     Exit;
   end;
   Code := RunCaptured(ServiceExe, 'start', Output);
   Log('il2ks-service start: ' + IntToStr(Code) + #13#10 + Output);
   Result := Code = 0;
+  ServiceStarted := Result;
   if not Result then
     Warn('The service was installed but did not start (exit code ' + IntToStr(Code) + '). ' +
          'Run "Run doctor" from the Start menu, and read the newest files in ' + DataDir + '\logs.');

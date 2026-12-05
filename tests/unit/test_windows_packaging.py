@@ -322,8 +322,27 @@ def test_stopping_from_the_start_menu_is_sticky_until_started_again() -> None:
         "    StopService;\n  end;\n  if FileExists(ConfigPath)"
     )
     install = ISS_TEXT.split("function InstallAndStartService: Boolean;", 1)[1].split("\nend;\n", 1)[0]
-    assert install.index("if ServiceWasManual then") < install.index("RunCaptured(ServiceExe, 'start', Output)")
+    assert install.index("if ServiceWasManual or not StartWanted then") < install.index(
+        "RunCaptured(ServiceExe, 'start', Output)"
+    )
     assert "start= demand" in install
+
+
+def test_a_fresh_install_can_skip_the_start_and_leave_the_game_logs_alone() -> None:
+    """Maintainer 2026-12-05: two checkboxes, ticked by default. Unticked "start" registers the service with a manual
+    start, as "Stop il2ks service" does; unticked "move" passes `--after-archive keep` to `il2ks setup`. An upgrade
+    never shows them: the existing il2ks.toml and the service's own start type stay as they are."""
+    tasks = ISS_TEXT.split("[Tasks]", 1)[1].split("[Dirs]", 1)[0]
+    for name in ("autostart", "movelogs"):
+        (line,) = [entry for entry in tasks.splitlines() if entry.startswith(f'Name: "{name}"')]
+        assert "Check: IsFreshInstall" in line
+        assert "unchecked" not in line
+    setup = ISS_TEXT.split("function RunSetup(", 1)[1].split("\nend;\n", 1)[0]
+    assert setup.index("if KeepLogs then") < setup.index("--after-archive keep")
+    wanted = ISS_TEXT.split("function StartWanted: Boolean;", 1)[1].split("\nend;\n", 1)[0]
+    assert "HaveConfig or" in wanted  # an upgrade starts the service unless it was stopped on purpose
+    run = ISS_TEXT.split("[Run]", 1)[1].split("[Code]", 1)[0]
+    assert "Check: SiteRunning" in run  # no "Open the stats site now" for a site that was not started
 
 
 def test_the_logs_shortcut_says_whose_logs_and_the_old_name_is_removed_on_upgrade() -> None:

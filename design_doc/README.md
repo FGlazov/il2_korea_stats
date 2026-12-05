@@ -144,3 +144,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-05 (Yalu sortie 2175: a crash landing the pilot climbs out of afterwards is a plain kill, not an abandoned aircraft (13); a captured sortie stores and shows how far inside enemy territory it came down, `captured_depth_m` [PROPOSED] (06, 13)).
   2026-12-05 (0.8.0: the jet handicap in Elo, the capture distance, crash landings as plain kills, online-now times in the viewer's zone, "Release events"; no decision changed).
   2026-12-05 (0.8.1: Django 5.2.20 security release, minimum raised; search landmarks labelled (NFR-UI-3); Dependabot updates; no decision changed).
+  2026-12-05 (Windows installer: first-install tasks "Start il2ks now" and "Move the game's log files", `/NOSTART`, `/KEEPLOGS`, `il2ks setup --after-archive` (07)).

@@ -86,10 +86,13 @@ jobs:
           New-Item -ItemType Directory -Force $logs | Out-Null
           "APP=$app" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
           $args = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$app", "/LOG=$env:RUNNER_TEMP\setup.log",
-                    '/NOSERVICE', '/NOFIREWALL', '/MERGETASKS=!firewall', "/LOGDIR=$logs", '/TIMEZONE=UTC',
+                    '/NOSERVICE', '/NOFIREWALL', '/MERGETASKS=!firewall,!movelogs', "/LOGDIR=$logs", '/TIMEZONE=UTC',
                     '/ADMINUSER=ci', "/ADMINPASSWORDFILE=$pw")
           .github\scripts\run-installer.ps1 -Exe $exe -LogFile "$env:RUNNER_TEMP\setup.log" -Arguments $args
           if (Test-Path "$pw") { throw "the installer did not delete the password file" }
+          # the "move the game's log files" task was unticked: the game's log files stay where they are
+          $toml = Get-Content "$env:ProgramData\il2ks\il2ks.toml" -Raw
+          if ($toml -notmatch '(?m)^after_archive = "keep"') { throw "unticked movelogs did not write after_archive = keep" }
 
       - name: il2ks --version and doctor from the installed copy
         shell: pwsh
@@ -226,6 +229,22 @@ jobs:
           Start-Sleep 5
           if (Get-Service il2ks -ErrorAction SilentlyContinue) { throw "the service is still registered" }
           if (-not (Test-Path "$env:ProgramData\il2ks\il2ks.toml")) { throw "the data folder was deleted" }
+
+      - name: A fresh install with "Start il2ks now" unticked registers the service but leaves it off
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse -Force "$env:ProgramData\il2ks"  # fresh again: the tasks are only offered without il2ks.toml
+          $exe = (Get-ChildItem installer\il2ks-setup-*.exe).FullName
+          $logs = Join-Path $env:RUNNER_TEMP 'dserver-logs'
+          $args = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/LOG=$env:RUNNER_TEMP\setup-nostart.log", '/NOFIREWALL',
+                    '/MERGETASKS=!firewall,!autostart', '/HTTPS=external', '/DOMAIN=stats.example.org', "/LOGDIR=$logs",
+                    '/TIMEZONE=UTC', '/ADMINUSER=ci')
+          .github\scripts\run-installer.ps1 -Exe $exe -LogFile "$env:RUNNER_TEMP\setup-nostart.log" -Arguments $args
+          $svc = Get-Service il2ks
+          if ($svc.Status -ne 'Stopped') { throw "service status: $($svc.Status), expected Stopped" }
+          if ($svc.StartType -ne 'Manual') { throw "start type: $($svc.StartType), expected Manual" }
+          $p = Start-Process -FilePath "$env:ProgramFiles\il2ks\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "uninstaller exit code $($p.ExitCode)" }
 
   release:
     needs: smoke

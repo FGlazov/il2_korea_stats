@@ -119,6 +119,23 @@ def test_setup_force_keeps_a_copy_and_the_server_id(sandbox: Path, monkeypatch: 
 
 
 @pytest.mark.django_db
+def test_setup_can_leave_the_game_logs_where_they_are(sandbox: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Maintainer 2026-12-05: the Windows installer's "move processed log files" checkbox, unticked, gives
+    `--after-archive keep`; without the flag the file keeps the example's commented default (move)."""
+    (sandbox / "logs").mkdir()
+    monkeypatch.setenv("IL2KS_ADMIN_PASSWORD", PASSWORD)
+    assert main(setup_args(sandbox, "--after-archive", "keep")) == EXIT_OK
+    raw = tomllib.loads((sandbox / "il2ks.toml").read_text(encoding="utf-8"))
+    assert raw["logs"] == {"dir": str(sandbox / "logs"), "after_archive": "keep"}
+    assert load_config(sandbox / "il2ks.toml", {}).logs.after_archive == "keep"
+
+    assert main(setup_args(sandbox, "--force")) == EXIT_OK
+    raw = tomllib.loads((sandbox / "il2ks.toml").read_text(encoding="utf-8"))
+    assert raw["logs"] == {"dir": str(sandbox / "logs")}
+    assert load_config(sandbox / "il2ks.toml", {}).logs.after_archive == "move"
+
+
+@pytest.mark.django_db
 def test_setup_takes_every_answer_from_the_environment_too(sandbox: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("IL2KS_LOGS_DIR", str(sandbox / "logs"))
     monkeypatch.setenv("IL2KS_SERVER_TIMEZONE", "Europe/Berlin")

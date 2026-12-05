@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from il2ks.config import (
     CONFIG_FILE,
+    AfterArchive,
     Config,
     ConfigError,
     default_data_dir,
@@ -58,6 +59,7 @@ class SetupOptions:
     config_path: Path | None = None  # where to write il2ks.toml
     data_dir: Path | None = None
     logs_dir: Path | None = None
+    after_archive: AfterArchive | None = None  # None = not written: the default (move)
     timezone: str | None = None
     domain: str | None = None
     https_mode: HttpsMode | None = None
@@ -79,6 +81,7 @@ class SetupAnswers:
     domain: str = ""  # normalized (see `normalize_domain`); "" = none yet
     email: str = ""
     logs_dir: Path | None = None  # None = not set
+    after_archive: AfterArchive | None = None  # None = not written: the default (move)
 
 
 @dataclass(frozen=True, slots=True)
@@ -165,6 +168,8 @@ def config_values(answers: SetupAnswers, uid: uuid.UUID) -> dict[Key, str]:
     }
     if answers.logs_dir is not None:
         values[("logs", "dir")] = toml_string(answers.logs_dir)
+    if answers.after_archive is not None:
+        values[("logs", "after_archive")] = toml_string(answers.after_archive)
     if answers.domain:
         values[("https", "domain")] = toml_string(answers.domain)
     if answers.email:
@@ -459,7 +464,13 @@ def run_setup(
         return EXIT_USAGE
 
     answers = SetupAnswers(
-        data_dir=data_dir, timezone=timezone, https_mode=mode, domain=domain, email=email, logs_dir=logs_dir
+        data_dir=data_dir,
+        timezone=timezone,
+        https_mode=mode,
+        domain=domain,
+        email=email,
+        logs_dir=logs_dir,
+        after_archive=opts.after_archive,
     )
     try:
         applied = apply_answers(answers, target, env, now=now)

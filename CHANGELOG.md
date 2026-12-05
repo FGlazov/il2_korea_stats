@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Windows installer: two new choices at the first install.** "Start il2ks now and every time Windows starts": untick
+  it to install without starting the site (start it later with **Start il2ks service** in the Start menu). "Move the
+  game's log files into the il2ks data folder": untick it to leave DServer's log files where they are
+  (`[logs] after_archive = "keep"`); il2ks keeps its own zipped copy of every mission either way. Both are ticked by
+  default, so nothing changes unless you untick them, and an upgrade keeps your settings. Silent installs:
+  `/NOSTART` and `/KEEPLOGS`.
+- `il2ks setup --after-archive keep` (or `move`, `delete`) sets the same choice when you set up by hand.
+
 ## 0.8.1 (2026-12-05)
 
 A security update: Django 5.2.20, plus dependency updates and an accessibility fix. Nothing to run after the upgrade.
