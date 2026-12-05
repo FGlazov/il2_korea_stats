@@ -22,7 +22,7 @@ AIR = "air_superiority"
 
 
 def first_mission() -> tuple[MissionResult, list[Game]]:
-    """Two jets and two prop aircraft; four qualifying kills (one of them a jet on a prop aircraft: no change)."""
+    """Two jets and two prop aircraft; four qualifying kills, one of them a jet on a prop aircraft."""
     result = mission(
         (
             sortie(0, 1, aircraft_type="MiG-15bis", coalition=1, combat_role=AIR),
@@ -33,8 +33,8 @@ def first_mission() -> tuple[MissionResult, list[Game]]:
         (
             kill(100, 0, 1),  # jet beats jet
             kill(200, 2, 3),  # prop beats prop
-            kill(300, 2, 1),  # prop beats jet (weighted)
-            kill(400, 0, 3),  # jet beats prop (no change)
+            kill(300, 2, 1),  # prop beats jet (against the jet handicap)
+            kill(400, 0, 3),  # jet beats prop (the prop pilot loses a little)
         ),
     )
     games = [Game(1, "jet", 2, "jet"), Game(3, "prop", 4, "prop"), Game(3, "prop", 2, "jet"), Game(1, "jet", 4, "prop")]
@@ -163,7 +163,7 @@ def test_rules_are_applied_and_start_reaches_players_without_games() -> None:
     m1, games1 = first_mission()
     save(m1)
     save(mission((sortie(0, 20, coalition=1),)), meta("2026-09-21_01-00-00", STARTED_AT + timedelta(days=2)))
-    rules = RatingRules(start=1000.0, k=10.0, cross_pool_weight=3.0)
+    rules = RatingRules(start=1000.0, k=10.0, jet_handicap=80.0)
 
     rebuild_aggregates(rules)
 
@@ -204,6 +204,7 @@ def test_ratings_are_also_kept_per_player_and_aircraft_type() -> None:
         Game(1, "jet", 2, "jet", mig, sabre),
         Game(3, "prop", 4, "prop", mustang, mustang),
         Game(3, "prop", 2, "jet", mustang, sabre),
+        Game(1, "jet", 4, "prop", mig, mustang),  # 2026-12-05: the prop pilot's type rating loses a little
     ]
 
     assert type_ratings() == compute_all_ratings(games, RatingRules()).types

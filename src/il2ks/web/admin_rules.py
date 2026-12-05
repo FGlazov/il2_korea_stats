@@ -40,7 +40,7 @@ LABELS = {
     "killboard.assists": _("Show assists in their own column of the killboard"),
     "ratings.start": _("Elo: rating of a pilot with no games"),
     "ratings.k": _("Elo: largest change of one game (K factor)"),
-    "ratings.cross_pool_weight": _("Elo: weight of a propeller kill on a jet"),
+    "ratings.jet_handicap": _("Elo: how many points stronger a jet counts against a propeller aircraft"),
     "tours.mode": _("How long a tour lasts"),
     "tours.start": _("First day of tour 1 (only for tours of N days)"),
     "tours.timezone": _("Time zone where a tour begins and ends"),

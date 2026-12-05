@@ -152,7 +152,9 @@ def test_the_descriptions_say_what_the_rules_do() -> None:
     """The audit of 2026-11-02 read every description against doc 13 and the code."""
     hint = column_hints.HINTS
     assert "a minute after the last" in str(hint["time_on_target"])
-    assert "jet" in str(hint["elo_games"])
+    assert "jet counts as stronger" in str(
+        hint["elo"]
+    )  # the jet handicap (2026-12-05); encounters have no exception now
     assert "jet" in str(hint["elo_aircraft"]).lower()
     assert "flight-time points" in str(hint["air_points"])
     assert "ranked" not in str(hint["ground_hour"])  # aircraft tables rank nobody

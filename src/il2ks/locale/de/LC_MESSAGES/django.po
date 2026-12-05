@@ -1073,11 +1073,14 @@ msgstr ""
 #. Translators: tooltip of the "Elo" column header on the Elo leaderboards and an aircraft type's top pilots
 msgid ""
 "Air-to-air skill rating, 1500 at the start. It rises when you shoot down another player and falls when another player"
-" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately."
+" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately. Against a "
+"propeller aircraft a jet counts as stronger, so shooting down a jet in a propeller aircraft earns a lot and shooting "
+"down a propeller aircraft in a jet earns little; losing costs the same."
 msgstr ""
 "Luftkampf-Wertung, am Anfang 1500. Sie steigt, wenn du einen anderen Spieler abschießt, und sinkt, wenn dich ein "
 "anderer Spieler abschießt. Nur Luftüberlegenheitseinsätze zählen; Jets und Propellerflugzeuge werden getrennt "
-"bewertet."
+"bewertet. Gegen ein Propellerflugzeug gilt ein Jet als stärker: Einen Jet im Propellerflugzeug abzuschießen bringt "
+"viel, ein Propellerflugzeug im Jet abzuschießen bringt wenig; wer verliert, verliert genauso viel."
 
 # llm-draft
 #. Translators: heading of the profile part about attacking ground targets (ground kills, attack sorties), as opposed to
@@ -2452,16 +2455,16 @@ msgid "Elo ratings"
 msgstr "Elo-Wertung"
 
 # llm-draft
+msgid "Elo: how many points stronger a jet counts against a propeller aircraft"
+msgstr "Elo: um wie viele Punkte ein Jet gegen ein Propellerflugzeug stärker zählt"
+
+# llm-draft
 msgid "Elo: largest change of one game (K factor)"
 msgstr "Elo: größte Änderung durch ein Spiel (K-Faktor)"
 
 # llm-draft
 msgid "Elo: rating of a pilot with no games"
 msgstr "Elo: Wertung eines Piloten ohne Spiele"
-
-# llm-draft
-msgid "Elo: weight of a propeller kill on a jet"
-msgstr "Elo: Gewicht eines Propeller-Abschusses auf einen Jet"
 
 # llm-draft
 msgid "Email for certificate notices (optional)"
@@ -2483,12 +2486,8 @@ msgstr "Begegnungen"
 
 # llm-draft
 #. Translators: tooltip of the "Encounters" column header of the Elo leaderboards (the number of rated games)
-msgid ""
-"Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim, except a"
-" jet shooting down a propeller aircraft."
-msgstr ""
-"Begegnungen: Abschüsse zwischen zwei Spielern in Luftüberlegenheitseinsätzen, gezählt für Schützen und Opfer, außer "
-"wenn ein Jet ein Propellerflugzeug abschießt."
+msgid "Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim."
+msgstr "Begegnungen: Abschüsse zwischen zwei Spielern in Luftüberlegenheitseinsätzen, gezählt für Schützen und Opfer."
 
 # llm-draft
 msgid "Ended"
@@ -5327,14 +5326,14 @@ msgstr "Selten hat ein einzelner Pilot so vielen Abteilungen so viel Gesprächss
 #. Translators: tooltip of the "Elo" column header of the aircraft list (the rating of an aircraft type, not a pilot)
 msgid ""
 "Rating of the aircraft type from air superiority duels between types. Every kill between two players in air "
-"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. A jet type "
-"beating a propeller type, and kills between two aircraft of one type, do not count. All time counts the best tour "
-"with enough games."
+"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. Against a "
+"propeller type a jet type counts as stronger; kills between two aircraft of one type do not count. All time counts "
+"the best tour with enough games."
 msgstr ""
 "Wertung des Flugzeugtyps aus Luftüberlegenheits-Duellen zwischen den Typen. Jeder Abschuss zwischen zwei Spielern in "
 "Luftüberlegenheitseinsätzen ist ein Sieg für den Typ des Schützen, egal wer ihn geflogen hat; 1500 zu Beginn einer "
-"Tour. Ein Jet, der einen Propellertyp besiegt, und Abschüsse zwischen zwei Flugzeugen desselben Typs zählen nicht. "
-"Gesamt zählt die beste Tour mit genug Spielen."
+"Tour. Gegen einen Propellertyp gilt ein Jettyp als stärker; Abschüsse zwischen zwei Flugzeugen desselben Typs zählen "
+"nicht. Gesamt zählt die beste Tour mit genug Spielen."
 
 # llm-draft
 msgid "Ratings"

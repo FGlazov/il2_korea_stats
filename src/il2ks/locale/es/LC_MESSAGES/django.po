@@ -1067,11 +1067,14 @@ msgstr ""
 #. Translators: tooltip of the "Elo" column header on the Elo leaderboards and an aircraft type's top pilots
 msgid ""
 "Air-to-air skill rating, 1500 at the start. It rises when you shoot down another player and falls when another player"
-" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately."
+" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately. Against a "
+"propeller aircraft a jet counts as stronger, so shooting down a jet in a propeller aircraft earns a lot and shooting "
+"down a propeller aircraft in a jet earns little; losing costs the same."
 msgstr ""
 "Valoración de combate aéreo, 1500 al principio. Sube cuando derribas a otro jugador y baja cuando otro jugador te "
 "derriba. Solo cuentan las salidas de superioridad aérea; los aviones a reacción y los de hélice se valoran por "
-"separado."
+"separado. Frente a un avión de hélice, un reactor cuenta como más fuerte: derribar un reactor con un avión de hélice "
+"da mucho y derribar un avión de hélice con un reactor da poco; quien pierde, pierde lo mismo."
 
 # llm-draft
 #. Translators: heading of the profile part about attacking ground targets (ground kills, attack sorties), as opposed to
@@ -2445,16 +2448,16 @@ msgid "Elo ratings"
 msgstr "Clasificación Elo"
 
 # llm-draft
+msgid "Elo: how many points stronger a jet counts against a propeller aircraft"
+msgstr "Elo: cuántos puntos más fuerte cuenta un reactor frente a un avión de hélice"
+
+# llm-draft
 msgid "Elo: largest change of one game (K factor)"
 msgstr "Elo: mayor cambio por partida (factor K)"
 
 # llm-draft
 msgid "Elo: rating of a pilot with no games"
 msgstr "Elo: puntuación de un piloto sin partidas"
-
-# llm-draft
-msgid "Elo: weight of a propeller kill on a jet"
-msgstr "Elo: peso de un derribo de hélice sobre un reactor"
 
 # llm-draft
 msgid "Email for certificate notices (optional)"
@@ -2476,12 +2479,10 @@ msgstr "Encuentros"
 
 # llm-draft
 #. Translators: tooltip of the "Encounters" column header of the Elo leaderboards (the number of rated games)
-msgid ""
-"Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim, except a"
-" jet shooting down a propeller aircraft."
+msgid "Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim."
 msgstr ""
 "Encuentros: derribos entre dos jugadores en salidas de superioridad aérea, contados para el que derriba y para el "
-"derribado, salvo cuando un reactor derriba un avión de hélice."
+"derribado."
 
 # llm-draft
 msgid "Ended"
@@ -5344,14 +5345,14 @@ msgstr "Pocas veces un solo piloto ha dado a tantos departamentos tanto de qué 
 #. Translators: tooltip of the "Elo" column header of the aircraft list (the rating of an aircraft type, not a pilot)
 msgid ""
 "Rating of the aircraft type from air superiority duels between types. Every kill between two players in air "
-"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. A jet type "
-"beating a propeller type, and kills between two aircraft of one type, do not count. All time counts the best tour "
-"with enough games."
+"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. Against a "
+"propeller type a jet type counts as stronger; kills between two aircraft of one type do not count. All time counts "
+"the best tour with enough games."
 msgstr ""
 "Clasificación del tipo de avión según los duelos de superioridad aérea entre tipos. Cada derribo entre dos jugadores "
 "en salidas de superioridad aérea es una partida ganada por el tipo del que derriba, sea quien sea el piloto; 1500 al "
-"empezar una temporada. No cuentan los reactores que derriban aviones de hélice ni los derribos entre dos aviones del "
-"mismo tipo. Global usa la mejor temporada con suficientes partidas."
+"empezar una temporada. Frente a un tipo de hélice, un tipo a reacción cuenta como más fuerte; no cuentan los derribos"
+" entre dos aviones del mismo tipo. Global usa la mejor temporada con suficientes partidas."
 
 # llm-draft
 msgid "Ratings"

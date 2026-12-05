@@ -1059,10 +1059,14 @@ msgstr ""
 #. Translators: tooltip of the "Elo" column header on the Elo leaderboards and an aircraft type's top pilots
 msgid ""
 "Air-to-air skill rating, 1500 at the start. It rises when you shoot down another player and falls when another player"
-" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately."
+" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately. Against a "
+"propeller aircraft a jet counts as stronger, so shooting down a jet in a propeller aircraft earns a lot and shooting "
+"down a propeller aircraft in a jet earns little; losing costs the same."
 msgstr ""
 "Classificação de combate aéreo, 1500 no início. Sobe quando você abate outro jogador e cai quando outro jogador abate"
-" você. Só contam as surtidas de superioridade aérea; aviões a jato e de hélice são classificados separadamente."
+" você. Só contam as surtidas de superioridade aérea; aviões a jato e de hélice são classificados separadamente. "
+"Contra uma aeronave a hélice, um jato conta como mais forte: abater um jato com uma aeronave a hélice rende muito, "
+"abater uma aeronave a hélice com um jato rende pouco; quem perde, perde o mesmo."
 
 # llm-draft
 #. Translators: heading of the profile part about attacking ground targets (ground kills, attack sorties), as opposed to
@@ -2431,16 +2435,16 @@ msgid "Elo ratings"
 msgstr "Classificação Elo"
 
 # llm-draft
+msgid "Elo: how many points stronger a jet counts against a propeller aircraft"
+msgstr "Elo: quantos pontos mais forte um jato conta contra uma aeronave a hélice"
+
+# llm-draft
 msgid "Elo: largest change of one game (K factor)"
 msgstr "Elo: maior variação por partida (fator K)"
 
 # llm-draft
 msgid "Elo: rating of a pilot with no games"
 msgstr "Elo: pontuação de um piloto sem partidas"
-
-# llm-draft
-msgid "Elo: weight of a propeller kill on a jet"
-msgstr "Elo: peso de um abate de hélice sobre um jato"
 
 # llm-draft
 msgid "Email for certificate notices (optional)"
@@ -2462,12 +2466,10 @@ msgstr "Confrontos"
 
 # llm-draft
 #. Translators: tooltip of the "Encounters" column header of the Elo leaderboards (the number of rated games)
-msgid ""
-"Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim, except a"
-" jet shooting down a propeller aircraft."
+msgid "Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim."
 msgstr ""
 "Confrontos: abates entre dois jogadores em surtidas de superioridade aérea, contados para quem abateu e para quem foi"
-" abatido, exceto quando um jato abate uma aeronave a hélice."
+" abatido."
 
 # llm-draft
 msgid "Ended"
@@ -5302,14 +5304,14 @@ msgstr "Raramente um piloto deu a tantos departamentos tanto assunto para o caf�
 #. Translators: tooltip of the "Elo" column header of the aircraft list (the rating of an aircraft type, not a pilot)
 msgid ""
 "Rating of the aircraft type from air superiority duels between types. Every kill between two players in air "
-"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. A jet type "
-"beating a propeller type, and kills between two aircraft of one type, do not count. All time counts the best tour "
-"with enough games."
+"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. Against a "
+"propeller type a jet type counts as stronger; kills between two aircraft of one type do not count. All time counts "
+"the best tour with enough games."
 msgstr ""
 "Rating do tipo de aeronave, calculado a partir dos duelos de superioridade aérea entre tipos. Cada abate entre dois "
 "jogadores em surtidas de superioridade aérea é uma partida vencida pelo tipo de quem abateu, não importa quem o "
-"pilotava; começa em 1500 a cada temporada. Um jato vencendo uma aeronave a hélice e abates entre duas aeronaves do "
-"mesmo tipo não contam. Em Todo o período vale a melhor temporada com partidas suficientes."
+"pilotava; começa em 1500 a cada temporada. Contra um tipo a hélice, um tipo a jato conta como mais forte; abates "
+"entre duas aeronaves do mesmo tipo não contam. Em Todo o período vale a melhor temporada com partidas suficientes."
 
 # llm-draft
 msgid "Ratings"

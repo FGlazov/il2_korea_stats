@@ -18,19 +18,19 @@ HINTS: dict[str, Label] = {
     "elo_aircraft": _(
         "Rating of the aircraft type from air superiority duels between types. Every kill between two players in "
         "air superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. "
-        "A jet type beating a propeller type, and kills between two aircraft of one type, do not count. All time "
-        "counts the best tour with enough games."
+        "Against a propeller type a jet type counts as stronger; kills between two aircraft of one type do not "
+        "count. All time counts the best tour with enough games."
     ),
     # Translators: tooltip of the "Elo" column header on the Elo leaderboards and an aircraft type's top pilots
     "elo": _(
         "Air-to-air skill rating, 1500 at the start. It rises when you shoot down another player and falls when "
         "another player shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated "
-        "separately."
+        "separately. Against a propeller aircraft a jet counts as stronger, so shooting down a jet in a propeller "
+        "aircraft earns a lot and shooting down a propeller aircraft in a jet earns little; losing costs the same."
     ),
     # Translators: tooltip of the "Encounters" column header of the Elo leaderboards (the number of rated games)
     "elo_games": _(
-        "Encounters: kills between two players in air superiority sorties, counted for the killer and for the "
-        "victim, except a jet shooting down a propeller aircraft."
+        "Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim."
     ),
     # Translators: tooltip of the "Kills + losses" column header of an aircraft's matchup table
     "kills_plus_losses": _(

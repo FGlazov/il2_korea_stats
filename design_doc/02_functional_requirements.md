@@ -310,8 +310,10 @@ from iteration 1** (combat role, time on target, Elo), so pages needed no reproc
   (drop tanks allowed) is **air superiority**; the IL-10 is always attack. Several types fly both roles (F-51D, F-80C, F-84E, sometimes
   MiG-15bis and F-86A-5), so a fixed role per aircraft type would be wrong.
 - **Air-to-air Elo** (FR-WEB-19) `[DECIDED]` (OQ-28): a rating updated per PvP kill between two **air-superiority** sorties only (attack
-  sorties would be easy prey). **Separate prop and jet ratings.** A jet killing a prop changes nothing; a prop killing a jet is rewarded
-  heavily (both ratings move with a double K). The K-factor and the cross-pool weight are config values, first guesses to tune with data.
+  sorties would be easy prey). **Separate prop and jet ratings.** **Jet handicap** `[DECIDED]` (maintainer, 2026-12-05; replaced the
+  double K of 2026-10-03): when a prop meets a jet, the jet counts as `[ratings] jet_handicap` (150) points stronger, and both ratings move
+  as in standard Elo. A prop killing a jet gains a lot and the jet loses the same; a jet killing a prop gains a little and the prop loses the
+  same. 150 fits the Combat Box logs (doc 13). The K-factor and the handicap are config values.
   Per-aircraft-type ratings from the same games are built (`PlayerAircraft.elo`, OQ-49, doc 13).
 - **Ground proficiency** (FR-WEB-20): ground score per hour **on target** for attack sorties. **Time on target** `[DECIDED]` (OQ-29): only
   ordnance (bombs, napalm, rockets) released **within 3 km (horizontal) of an enemy ground object** counts, plus 1 minute of run-in before

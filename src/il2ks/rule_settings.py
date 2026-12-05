@@ -57,7 +57,7 @@ def _build() -> tuple[RuleField, ...]:
         if rule.name not in ADMIN_SCORE_FIELDS:
             fields.append(RuleField("score", rule.name, "number", "rescore", "scoring"))
     fields.append(RuleField("killboard", "assists", "bool", "rescore", "scoring"))
-    for name in ("start", "k", "cross_pool_weight"):
+    for name in ("start", "k", "jet_handicap"):
         fields.append(RuleField("ratings", name, "number", "rescore", "scoring"))
     fields.append(RuleField("tours", "mode", "text", "retour", "tours"))
     fields.append(RuleField("tours", "start", "date", "retour", "tours"))

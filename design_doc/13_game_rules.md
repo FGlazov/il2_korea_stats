@@ -525,9 +525,22 @@ OQ-102, OQ-103). Both are per-hour rates of stored counters, computed at read ti
 - Each player has a **prop** and a **jet** rating (pool = the propulsion of the aircraft flown in that sortie), starting at `start` (1500).
 - Same pool: standard Elo. Expected E = 1 / (1 + 10^((R_loser − R_winner) / 400)); the winner gains K × (1 − E) and the loser loses the same
   (K = `k`, 32).
-- **Jet kills prop**: no change and no game counted ("not impressive").
-- **Prop kills jet**: the killer's prop rating and the victim's jet rating move by K × `cross_pool_weight` (2.0) × (1 − E), E from those two
-  ratings.
+- **Prop meets jet: the jet handicap** `[DECIDED]` (maintainer, 2026-12-05; the value 150 `[DECIDED]` as the default, the method of fitting
+  it `[PROPOSED]`). The jet counts as `[ratings] jet_handicap` (H = 150) points stronger: E_prop = 1 / (1 + 10^((R_jet + H − R_prop) / 400)),
+  from the prop pilot's prop rating and the jet pilot's jet rating. Otherwise standard Elo: **both sides always move and both count a game**
+  (maintainer: jet Elo rises on prop kills and falls on deaths to props, prop Elo rises on jet kills and falls on deaths to jets).
+  - **Prop kills jet** (an upset): the prop rating gains K × (1 − E_prop), the jet rating loses the same. Between equals: ±22.5.
+  - **Jet kills prop** (expected): the jet rating gains K × E_prop, the prop rating loses the same. Between equals: ±9.5.
+  - Before 2026-12-05: a jet killing a prop changed nothing and counted no game; a prop killing a jet moved both by K × 2 (`cross_pool_weight`)
+    × (1 − E) without a handicap. That gave a prop pilot +29 per jet kill on average and nothing to lose against jets.
+  - **Fit** (2026-12-04, Combat Box September sample: 210 missions, 814 games, 115 prop-vs-jet kills, props won 36 = 31%): replaying the
+    tour with H from 0 to 500, the predicted prop win probability before each prop-vs-jet kill scored against who actually won (mean log
+    loss): best at 135 (0.597; 0.660 at H = 0, 0.608 at 200), 155 with Yalu Express's 25 missions added (19 more such kills, too few alone).
+    The 95% range of the 31% alone is H ≈ 70..210. The data cannot tell "props are worse aircraft" from "prop pilots are better": both look
+    the same, so a maintainer who believes the skilled pilots fly props leans to the upper side; 150 is the default. With 150 the prop
+    regulars (≥ 5 games) average 1530 (1545 before, 23 pilots instead of 20), the jet regulars 1526 (1521, 67 pilots instead of 62), the
+    largest single change in the sample is 25 points.
+  - The per-type pilot ratings and the **aircraft type Elo** follow the same rule (maintainer, 2026-12-05: `cross_pool_weight` is gone).
 - Games are replayed in time order (mission start, then kill time), so the result doesn't depend on import order.
 - **Per tour, reset at every tour** (maintainer 2026-10-05; the first design replayed all missions in one go): every tour is replayed on its own
   from `start`, nothing is carried over from the tour before and there are no checkpoints. The games of a tour are the kills of its missions
@@ -540,20 +553,21 @@ OQ-102, OQ-103). Both are per-hour rates of stored counters, computed at read ti
   rating above the 5-game minimum in any single tour, by design: the tour boards have their own minimum). Tour boards show the tour's rows.
 - **`PlayerSortie.elo_peak`** (the "Top Rated" medal, doc 17) is the highest rating held after a win in the sortie, taken from the sortie's own tour
   replay, so the medal's all-time value is the best in-tour peak and never drops `[PROPOSED]`; it is recomputed per tour, with that tour's medals.
-- Each pool alone isn't zero-sum: a prop-kills-jet game moves points from the jet pool into the prop pool (in the samples 36 such games
-  moved ~1,050 points; prop players average +7, jet players −3.5). Intended: it's the reward for the impressive kill.
-- Samples: 807 games (164 prop-prop, 528 jet-jet, 36 prop-kills-jet, 79 jet-kills-prop that change nothing) out of 2,327 kill credits
+- Every game is zero-sum, but points move between the pools: a prop kill of a jet moves points into the prop pool, a jet kill of a prop
+  back into the jet pool. With the handicap the two roughly cancel (Combat Box sample: prop players average 1500.5, jet players 1499.7).
+  Before it (double K, jet kills of props counted nothing) 36 games moved ~1,050 points into the prop pool (prop players +7, jet −3.5).
+- Samples: 807 games (164 prop-prop, 528 jet-jet, 36 prop-kills-jet, 79 jet-kills-prop, which changed nothing before 2026-12-05) out of 2,327 kill credits
   (attack sorties don't play). 150 prop and 298 jet players rated; 5 and 26 with ≥ 10 games. Ratings span 1,377–1,806; the biggest single
   change is 37 points.
 - **Per-type Elo** (OQ-49, built 2026-10-04, `[PROPOSED]`): the same games and the same replay also give a rating per (player, aircraft type),
   stored on `PlayerAircraft` (`elo`, `elo_games`). Each starts at `[ratings] start`; the opponent's rating is their rating in the type they flew
-  in that game. Pools still apply: a jet killing a prop changes nothing. A type's top pilots are ranked by it (FR-WEB-8). Per tour like the pool
+  in that game. The pool rules apply, with the jet handicap (2026-12-05). A type's top pilots are ranked by it (FR-WEB-8). Per tour like the pool
   ratings (`PlayerTourAircraft`); all time = the best rating among the tours with at least `min_elo_games` games in the type (any tour when none reaches it), games summed.
 - **Aircraft type Elo** (maintainer, 2026-10-05; `[DECIDED]` the idea, `[PROPOSED]` the details): a rating per aircraft TYPE, not per pilot. Every
   game of the pilot Elo (a credited PvP air kill between two air superiority pilot sorties, doc 13 above; attack sorties never play) is also a game
   that the killer's type wins against the victim's type, whoever flew them. **PRODUCT `[PROPOSED]`**: both sorties must be air superiority (the
-  intercept filter of the matchups), and the pool rules apply as for pilots (a jet beating a prop aircraft changes nothing; a prop kill on a jet
-  counts `cross_pool_weight` times). A kill between two aircraft of one type is no game. Same start rating and K as the pilot Elo (`[ratings]
+  intercept filter of the matchups), and the pilots' pool rules apply, the jet handicap included (maintainer, 2026-12-05; before, a jet type beating a
+  prop type changed nothing and a prop type's kill of a jet type counted `cross_pool_weight` = 2 times). A kill between two aircraft of one type is no game. Same start rating and K as the pilot Elo (`[ratings]
   start`, `k`; **TECHNICAL**: one set of numbers to tune). Per tour from a clean slate, replayed in the pilot Elo's order (mission start, kill
   time, row id), the tour's final rating stored on that tour's `TourAircraftStats` rows (role `all` and `air_superiority`, no mod pattern: `elo`,
   `elo_games` = the games of both sides). All time (`AircraftStats`, and the null-tour `air_superiority` row) = the best final rating among the tours with at least

@@ -1,10 +1,28 @@
 """The pure air-to-air Elo function (OQ-28, FR-WEB-19)."""
 
+from collections.abc import Mapping
+
 import pytest
 
-from il2ks.core.ratings.elo import Game, Pool, Rating, RatingRules, compute_all_ratings, compute_ratings, expected_score
+from il2ks.core.ratings.elo import (
+    Game,
+    Pool,
+    Rating,
+    RatingRules,
+    compute_all_ratings,
+    compute_ratings,
+    compute_type_ratings,
+    expected_score,
+)
 
-RULES = RatingRules(start=1500.0, k=32.0, cross_pool_weight=2.0)
+RULES = RatingRules(start=1500.0, k=32.0, jet_handicap=150.0)
+# A prop beating an equal jet: the jet counts as 150 points stronger, so the prop was expected to win only this often
+UPSET = 1.0 / (1.0 + 10.0 ** (150.0 / 400.0))
+
+
+def rounded[K](ratings: Mapping[K, Rating]) -> dict[K, tuple[float, int]]:
+    """(rating to 6 decimals, games) per key, to compare computed ratings with expected ones."""
+    return {key: (round(found.rating, 6), found.games) for key, found in ratings.items()}
 
 
 def prop(winner: int, loser: int) -> Game:
@@ -44,21 +62,36 @@ def test_beating_a_stronger_player_pays_more() -> None:
     assert result[(3, "prop")].rating - 1500.0 > 16.0
 
 
-def test_jet_kills_prop_changes_nothing() -> None:
-    assert compute_ratings([Game(1, "jet", 2, "prop")], RULES) == {}
+def test_jet_kills_prop_moves_both_a_little() -> None:
+    """Maintainer 2026-12-05: a jet shooting down a prop was the expected result (the jet counts as `jet_handicap`
+    points stronger), so the jet's jet rating gains a little and the prop's prop rating loses the same."""
+    result = compute_ratings([Game(1, "jet", 2, "prop")], RULES)
+    change = 32.0 * UPSET
+    assert rounded(result) == {
+        (1, "jet"): (round(1500.0 + change, 6), 1),
+        (2, "prop"): (round(1500.0 - change, 6), 1),
+    }
+    assert change == pytest.approx(9.5, abs=0.1)
 
 
-def test_jet_kill_on_prop_does_not_count_as_a_game() -> None:
+def test_jet_kill_on_prop_is_a_game_for_both_in_their_own_pools() -> None:
     result = compute_ratings([Game(1, "jet", 2, "prop"), prop(1, 2)], RULES)
-    assert result[(1, "prop")] == Rating(1516.0, 1)
-    assert (1, "jet") not in result
+    assert result[(1, "jet")].games == 1
+    assert result[(2, "prop")].games == 2
+    assert result[(1, "prop")].games == 1
     assert (2, "jet") not in result
 
 
-def test_prop_kills_jet_is_weighted_and_moves_killer_prop_and_victim_jet() -> None:
+def test_prop_kills_jet_moves_both_by_the_upset_against_the_handicapped_jet() -> None:
+    """Maintainer 2026-12-05: the jet counts as `jet_handicap` (150) points stronger, for the prop's gain and for the
+    jet's loss alike: an equal jet shot down by a prop moves both by k * (1 - E), E = 0.30, about 22 points."""
     result = compute_ratings([Game(1, "prop", 2, "jet")], RULES)
-    # K = 32 * 2, equal ratings so the expectation is 0.5: +-32
-    assert result == {(1, "prop"): Rating(1532.0, 1), (2, "jet"): Rating(1468.0, 1)}
+    change = 32.0 * (1.0 - UPSET)
+    assert rounded(result) == {
+        (1, "prop"): (round(1500.0 + change, 6), 1),
+        (2, "jet"): (round(1500.0 - change, 6), 1),
+    }
+    assert change == pytest.approx(22.5, abs=0.1)
 
 
 def test_prop_kills_jet_uses_the_killers_prop_and_the_victims_jet_rating() -> None:
@@ -66,17 +99,42 @@ def test_prop_kills_jet_uses_the_killers_prop_and_the_victims_jet_rating() -> No
     setup = [jet(2, 3), prop(1, 4)]
     result = compute_ratings([*setup, Game(1, "prop", 2, "jet")], RULES)
     prop_1, jet_2 = 1516.0, 1516.0
-    change = 64.0 * (1.0 - expected_score(prop_1, jet_2))
+    change = 32.0 * (1.0 - expected_score(prop_1, jet_2 + 150.0))
     assert result[(1, "prop")].rating == pytest.approx(prop_1 + change)
     assert result[(2, "jet")].rating == pytest.approx(jet_2 - change)
     assert result[(1, "prop")].games == 2
     assert result[(2, "jet")].games == 2
 
 
-def test_cross_pool_weight_and_k_are_configurable() -> None:
-    rules = RatingRules(start=1000.0, k=10.0, cross_pool_weight=3.0)
-    result = compute_ratings([Game(1, "prop", 2, "jet")], rules)
-    assert result == {(1, "prop"): Rating(1015.0, 1), (2, "jet"): Rating(985.0, 1)}
+def test_jet_kills_prop_uses_the_victims_prop_and_the_killers_jet_rating() -> None:
+    setup = [jet(1, 3), prop(2, 4)]  # jet 1 at 1516, prop 2 at 1516
+    result = compute_ratings([*setup, Game(1, "jet", 2, "prop")], RULES)
+    change = 32.0 * (1.0 - expected_score(1516.0 + 150.0, 1516.0))  # the expected result: a small change
+    assert result[(2, "prop")].rating == pytest.approx(1516.0 - change)
+    assert rounded(result)[(1, "jet")] == (round(1516.0 + change, 6), 2)
+
+
+def test_handicap_and_k_are_configurable() -> None:
+    rules = RatingRules(start=1000.0, k=10.0, jet_handicap=0.0)
+    result = compute_ratings([Game(1, "prop", 2, "jet"), Game(3, "jet", 4, "prop")], rules)
+    assert result == {
+        (1, "prop"): Rating(1005.0, 1),
+        (2, "jet"): Rating(995.0, 1),
+        (3, "jet"): Rating(1005.0, 1),
+        (4, "prop"): Rating(995.0, 1),
+    }
+
+
+def test_aircraft_type_elo_uses_the_jet_handicap_too() -> None:
+    """Maintainer 2026-12-05: the aircraft TYPE Elo follows the pilots' rule (the 2x `cross_pool_weight` is gone): a
+    jet type counts `jet_handicap` stronger, a prop type beating a jet type gains a lot and a jet type beating a prop
+    type gains a little, both sides move."""
+    found = compute_type_ratings([Game(1, "prop", 2, "jet", 10, 20)], RULES)
+    change = 32.0 * (1.0 - UPSET)
+    assert rounded(found) == {10: (round(1500.0 + change, 6), 1), 20: (round(1500.0 - change, 6), 1)}
+    found = compute_type_ratings([Game(3, "jet", 4, "prop", 20, 10)], RULES)
+    change = 32.0 * UPSET
+    assert rounded(found) == {20: (round(1500.0 + change, 6), 1), 10: (round(1500.0 - change, 6), 1)}
 
 
 def test_order_matters() -> None:
@@ -124,8 +182,13 @@ def test_per_type_ratings_apply_the_pool_rules() -> None:
     jet_on_prop = Game(1, "jet", 2, "prop", 10, 20)
     prop_on_jet = Game(3, "prop", 4, "jet", 30, 40)
     types = compute_all_ratings([jet_on_prop, prop_on_jet], RULES).types
-    assert (1, 10) not in types
-    assert types == {(3, 30): Rating(1532.0, 1), (4, 40): Rating(1468.0, 1)}
+    change = 32.0 * (1.0 - UPSET)
+    assert rounded(types) == {
+        (1, 10): (round(1500.0 + 32.0 * UPSET, 6), 1),
+        (2, 20): (round(1500.0 - 32.0 * UPSET, 6), 1),
+        (3, 30): (round(1500.0 + change, 6), 1),
+        (4, 40): (round(1500.0 - change, 6), 1),
+    }
 
 
 def test_a_game_without_aircraft_types_only_moves_the_pools() -> None:

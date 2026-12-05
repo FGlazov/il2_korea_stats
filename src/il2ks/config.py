@@ -435,7 +435,7 @@ def load_rule_set(reader: _Reader, server_tz_name: str) -> RuleSet:
     ratings_values = RatingRules(
         start=reader.non_negative("ratings", "start", rating_defaults.start),
         k=reader.non_negative("ratings", "k", rating_defaults.k),
-        cross_pool_weight=reader.non_negative("ratings", "cross_pool_weight", rating_defaults.cross_pool_weight),
+        jet_handicap=reader.non_negative("ratings", "jet_handicap", rating_defaults.jet_handicap),
     )
 
     score_values = {

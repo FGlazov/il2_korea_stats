@@ -5,13 +5,15 @@ between two air superiority sorties, named by the winner's and the loser's playe
 
 - Same pool: standard Elo, `E = 1 / (1 + 10 ** ((loser - winner) / 400))`; the winner gains `k * (1 - E)` and the loser
   loses the same.
-- A jet kills a prop aircraft: no change for either player. The jet is expected to win, so it earns nothing, and the
-  prop pilot's rating says how they do against other prop pilots.
-- A prop aircraft kills a jet: both update as above with `k * cross_pool_weight` instead of `k`, and the expectation
-  comes from the killer's prop rating against the victim's jet rating. Only the killer's prop rating and the victim's
-  jet rating move.
-- Both sides of a game that changes ratings get +1 game in the pool whose rating changed. Games where winner and loser
-  are the same player are ignored.
+- A prop aircraft against a jet (maintainer, 2026-12-05): the jet counts as `jet_handicap` (150) points stronger, so
+  the expectation is `E = 1 / (1 + 10 ** ((jet + jet_handicap - prop) / 400))` for the prop, from the prop pilot's prop
+  rating and the jet pilot's jet rating. Otherwise it is standard Elo, both sides move: a prop that kills a jet beat
+  the odds, its prop rating gains `k * (1 - E)` and the jet's jet rating loses the same (about 22 between equals); a
+  jet that shoots down a prop won as expected, its jet rating gains `k * E` and the prop's prop rating loses the same
+  (about 9.5). The handicap was fitted on the Combat Box sample (210 missions, 115 prop-vs-jet kills, props won 31%:
+  lowest log loss at 135, 155 with Yalu Express).
+- Both sides of a game get +1 game in the pool they flew in. Games where winner and loser are the same player are
+  ignored.
 
 The same games also feed a **per-type rating** for each `(player, aircraft type)` (OQ-49/50: rank a type's top pilots
 by skill). It follows exactly the same rules, with each side's rating being the one for the aircraft type it flew, so a
@@ -19,8 +21,9 @@ pilot's Be 109 rating and their Spitfire rating are independent. It comes from t
 (`compute_all_ratings`), which stays a single replay.
 
 The same games also feed an **aircraft type rating** (maintainer, 2026-10-05): one rating per aircraft type, where each
-game is won by the winner's type against the loser's type (`compute_type_ratings`, same pool rules, a type against
-itself is no game). It says how the types do against each other, whoever flew them.
+game is won by the winner's type against the loser's type (`compute_type_ratings`, the same rules with the jet
+handicap, maintainer 2026-12-05; a type against itself is no game). It says how the types do against each other,
+whoever flew them.
 
 The result depends on the order of the games, so the caller passes them in chronological order.
 """
@@ -40,7 +43,8 @@ class RatingRules:
 
     start: float = 1500.0  # rating of a player with no games
     k: float = 32.0  # maximum rating change of one game between players of the same pool
-    cross_pool_weight: float = 2.0  # a prop kill on a jet moves ratings k * this much
+    # A jet counts this many points stronger against a prop aircraft (maintainer 2026-12-05, fitted on Combat Box)
+    jet_handicap: float = 150.0
     min_games: int = 5
     """Not a `[ratings]` key: the `[score] min_elo_games` of the boards (config.py). The all-time rating is the best
     final rating among the tours with at least this many rated games (the best tour with any game when none reaches
@@ -106,11 +110,26 @@ def compute_ratings(games: Iterable[Game], rules: RatingRules) -> dict[RatingKey
     return compute_all_ratings(games, rules).pools
 
 
-def _weight(game: Game, rules: RatingRules) -> float | None:
-    """How much a game moves ratings (the pool rules); None = it moves nothing (a jet beating a prop aircraft)."""
+@dataclass(frozen=True, slots=True)
+class _Move:
+    """How one game moves two ratings: the winner gains and the loser loses `k * (1 - E)`, E from the winner's
+    rating + `winner_bonus` against the loser's + `loser_bonus`."""
+
+    winner_bonus: float = 0.0
+    loser_bonus: float = 0.0
+
+
+_SAME_POOL = _Move()
+
+
+def _move(game: Game, rules: RatingRules) -> _Move:
+    """The pool rule of every rating (pools, per type, aircraft types): a jet counts `jet_handicap` stronger against a
+    prop aircraft."""
+    if game.winner_pool == "prop" and game.loser_pool == "jet":
+        return _Move(loser_bonus=rules.jet_handicap)
     if game.winner_pool == "jet" and game.loser_pool == "prop":
-        return None  # a jet beating a prop aircraft is the expected result
-    return rules.cross_pool_weight if game.winner_pool == "prop" and game.loser_pool == "jet" else 1.0
+        return _Move(winner_bonus=rules.jet_handicap)
+    return _SAME_POOL
 
 
 def compute_all_ratings(games: Iterable[Game], rules: RatingRules) -> AllRatings:
@@ -122,14 +141,12 @@ def compute_all_ratings(games: Iterable[Game], rules: RatingRules) -> AllRatings
     for game in games:
         if game.winner == game.loser:
             continue
-        weight = _weight(game, rules)
-        if weight is None:
-            continue
-        after = pools.play((game.winner, game.winner_pool), (game.loser, game.loser_pool), weight)
+        move = _move(game, rules)
+        after = pools.play((game.winner, game.winner_pool), (game.loser, game.loser_pool), move)
         if game.winner_sortie:
             peaks[game.winner_sortie] = max(peaks.get(game.winner_sortie, after), after)
         if game.winner_aircraft and game.loser_aircraft:
-            types.play((game.winner, game.winner_aircraft), (game.loser, game.loser_aircraft), weight)
+            types.play((game.winner, game.winner_aircraft), (game.loser, game.loser_aircraft), move)
     return AllRatings(pools.result(), types.result(), peaks)
 
 
@@ -144,9 +161,7 @@ def compute_type_ratings(games: Iterable[Game], rules: RatingRules) -> dict[int,
             continue
         if game.winner_aircraft == game.loser_aircraft:
             continue
-        weight = _weight(game, rules)
-        if weight is not None:
-            types.play(game.winner_aircraft, game.loser_aircraft, weight)
+        types.play(game.winner_aircraft, game.loser_aircraft, _move(game, rules))
     return types.result()
 
 
@@ -175,12 +190,13 @@ class _Elo[K]:
         self._ratings: dict[K, float] = {}
         self._counts: dict[K, int] = {}
 
-    def play(self, won: K, lost: K, weight: float) -> float:
+    def play(self, won: K, lost: K, move: _Move) -> float:
         """One game; returns the winner's new rating."""
         start = self._rules.start
         winner_rating = self._ratings.get(won, start)
         loser_rating = self._ratings.get(lost, start)
-        change = self._rules.k * weight * (1.0 - expected_score(winner_rating, loser_rating))
+        expected = expected_score(winner_rating + move.winner_bonus, loser_rating + move.loser_bonus)
+        change = self._rules.k * (1.0 - expected)
         self._ratings[won] = winner_rating + change
         self._ratings[lost] = loser_rating - change
         self._counts[won] = self._counts.get(won, 0) + 1

@@ -177,9 +177,11 @@
 #start = 1500.0
 # The most one kill can change a rating (kill and loss between two players of the same type of aircraft).
 #k = 32.0
-# A propeller aircraft that shoots down a jet changes both ratings this many times more (a jet kill on a propeller
-# aircraft changes nothing: it was expected).
-#cross_pool_weight = 2.0
+# A jet counts this many points stronger when it meets a propeller aircraft. A propeller pilot who shoots down a jet
+# gains a lot, and the jet pilot loses the same; a jet pilot who shoots down a propeller aircraft gains a little (it was
+# expected), and the propeller pilot loses the same. 150 fits the Combat Box logs, where propeller aircraft won 31% of
+# these fights. The aircraft type Elo on the aircraft pages uses the same handicap.
+#jet_handicap = 150.0
 
 # --- Score and leaderboards (FR-WEB-7, FR-WEB-20, FR-ADM-7) ---------------------------------------------------------
 # Every sortie earns an AIR score (air kills and assists) and a GROUND score (ground kills by category), the two skills

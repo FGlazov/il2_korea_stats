@@ -1069,10 +1069,14 @@ msgstr ""
 #. Translators: tooltip of the "Elo" column header on the Elo leaderboards and an aircraft type's top pilots
 msgid ""
 "Air-to-air skill rating, 1500 at the start. It rises when you shoot down another player and falls when another player"
-" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately."
+" shoots you down. Only air superiority sorties count; jets and propeller aircraft are rated separately. Against a "
+"propeller aircraft a jet counts as stronger, so shooting down a jet in a propeller aircraft earns a lot and shooting "
+"down a propeller aircraft in a jet earns little; losing costs the same."
 msgstr ""
 "Cote de combat aérien, 1500 au départ. Elle monte quand vous abattez un autre joueur et baisse quand un autre joueur "
-"vous abat. Seules les sorties de supériorité aérienne comptent ; avions à réaction et à hélice sont cotés séparément."
+"vous abat. Seules les sorties de supériorité aérienne comptent ; avions à réaction et à hélice sont cotés séparément."
+" Face à un avion à hélice, un jet compte comme plus fort : abattre un jet avec un avion à hélice rapporte beaucoup, "
+"abattre un avion à hélice avec un jet rapporte peu ; le perdant perd autant."
 
 # llm-draft
 #. Translators: heading of the profile part about attacking ground targets (ground kills, attack sorties), as opposed to
@@ -2445,16 +2449,16 @@ msgid "Elo ratings"
 msgstr "Classement Elo"
 
 # llm-draft
+msgid "Elo: how many points stronger a jet counts against a propeller aircraft"
+msgstr "Elo : de combien de points un jet compte comme plus fort face à un avion à hélice"
+
+# llm-draft
 msgid "Elo: largest change of one game (K factor)"
 msgstr "Elo : plus grande variation par partie (facteur K)"
 
 # llm-draft
 msgid "Elo: rating of a pilot with no games"
 msgstr "Elo : cote d'un pilote sans partie"
-
-# llm-draft
-msgid "Elo: weight of a propeller kill on a jet"
-msgstr "Elo : poids d'une victoire d'un appareil à hélice sur un jet"
 
 # llm-draft
 msgid "Email for certificate notices (optional)"
@@ -2476,12 +2480,10 @@ msgstr "Rencontres"
 
 # llm-draft
 #. Translators: tooltip of the "Encounters" column header of the Elo leaderboards (the number of rated games)
-msgid ""
-"Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim, except a"
-" jet shooting down a propeller aircraft."
+msgid "Encounters: kills between two players in air superiority sorties, counted for the killer and for the victim."
 msgstr ""
 "Rencontres : victoires entre deux joueurs lors de sorties de supériorité aérienne, comptées pour le tireur et pour la"
-" victime, sauf un avion à réaction abattant un avion à hélice."
+" victime."
 
 # llm-draft
 msgid "Ended"
@@ -5348,14 +5350,14 @@ msgstr "Rarement un pilote a donné autant de sujets de conversation à autant d
 #. Translators: tooltip of the "Elo" column header of the aircraft list (the rating of an aircraft type, not a pilot)
 msgid ""
 "Rating of the aircraft type from air superiority duels between types. Every kill between two players in air "
-"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. A jet type "
-"beating a propeller type, and kills between two aircraft of one type, do not count. All time counts the best tour "
-"with enough games."
+"superiority sorties is a game won by the killer's type, whoever flew it; 1500 at the start of a tour. Against a "
+"propeller type a jet type counts as stronger; kills between two aircraft of one type do not count. All time counts "
+"the best tour with enough games."
 msgstr ""
 "Classement du type d'avion issu des duels de supériorité aérienne entre types. Chaque victoire entre deux joueurs "
 "lors de sorties de supériorité aérienne est une partie gagnée par le type du tireur, quel que soit son pilote ; 1500 "
-"au début d'un tour. Un type à réaction battant un type à hélice, et les victoires entre deux avions du même type, ne "
-"comptent pas. Pour tout le temps, on prend le meilleur tour comptant assez de parties."
+"au début d'un tour. Face à un type à hélice, un type à réaction compte comme plus fort ; les victoires entre deux "
+"avions du même type ne comptent pas. Pour tout le temps, on prend le meilleur tour comptant assez de parties."
 
 # llm-draft
 msgid "Ratings"

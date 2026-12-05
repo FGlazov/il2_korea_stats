@@ -25,7 +25,7 @@ Settings are of two kinds:
 |---|---|---|
 | `[score]` points per kill and penalties | admin | Scoring |
 | `[score]` `min_sorties`, `min_elo_games`, `min_attack_sorties`, `min_time_on_target_minutes`, `min_air_superiority_sorties`, `min_air_superiority_minutes` | admin | Leaderboards |
-| `[ratings]` (Elo: `start`, `k`, `cross_pool_weight`) | admin | Scoring |
+| `[ratings]` (Elo: `start`, `k`, `jet_handicap`) | admin | Scoring |
 | `[killboard]` `assists` | admin | Scoring |
 | `[marks]` `min_sorties` | admin | Leaderboards |
 | `[tours]` `mode`, `start`, `timezone` | admin | Tours |

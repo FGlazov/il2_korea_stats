@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+**Run `il2ks rebuild-aggregates` once after the upgrade** to rate the past tours by the new Elo rule; the current tour
+follows with the next mission.
+
+- **Propeller against jet: the jet counts 150 points stronger.** Every fight between a propeller aircraft and a jet now
+  moves both pilots' Elo, like any other kill, with the jet counted as 150 points stronger. A propeller pilot who shoots
+  down a jet gains a lot (about 22 points against an equal jet), and the jet pilot loses the same. A jet pilot who
+  shoots down a propeller aircraft gains a little (about 9), and the propeller pilot loses the same. Before, a jet's kill
+  of a propeller aircraft changed nothing and counted no encounter, and a propeller pilot's kill of a jet moved both
+  ratings by twice the usual amount. The 150 was fitted on the Combat Box logs, where propeller aircraft won 31% of
+  these fights. The new setting is `[ratings] jet_handicap` (admin: Scoring). The aircraft type Elo on the aircraft
+  pages follows the same rule. `[ratings] cross_pool_weight` is gone; if your `il2ks.toml` still has it, it is ignored.
 - **"Updated" and "Last seen" in the visitor's time zone.** The "Online now" block on the front page said "Updated
   2026-12-04 17:30 UTC" while every other time on the site is shown in the visitor's own zone. Now it is converted
   like the others (the tooltip keeps the UTC time).

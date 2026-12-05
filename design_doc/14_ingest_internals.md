@@ -92,8 +92,8 @@ How iteration 1 actually parses, catalogs, discovers, archives and stores missio
 - **Server timezone** (TD-15): `[server] timezone` (optional, default unset) → `TZ` env → Windows' zone (`tzlocal`) → `/etc/localtime` → UTC. A wrong zone is caught from the
   file times (TD-15 "A wrong zone").
 - **Server UID** (TD-17): `[server] uid`, else `<data dir>/server_uid.txt` (generated once).
-- **Ratings** (FR-WEB-19): `[ratings] start` (1500), `k` (32), `cross_pool_weight` (2.0). First guesses, to tune once real ratings exist
-  (maintainer, 2026-10-03); a change takes effect with `il2ks rebuild-aggregates`, no reprocess needed.
+- **Ratings** (FR-WEB-19): `[ratings] start` (1500), `k` (32), `jet_handicap` (150, fitted on the Combat Box sample, doc 13, 2026-12-05;
+  it replaced `cross_pool_weight`, which an old file may still carry and is ignored). `start` and `k` are first guesses (maintainer, 2026-10-03); a change takes effect with `il2ks rebuild-aggregates`, no reprocess needed.
 - **Other level-2 rule sections**, also applied with `il2ks rebuild-aggregates`: `[score]` (points, `penalty_*_pct`, flat penalties, leaderboard
   minimums; doc 13), `[marks]` (stat highlights), `[killboard] assists`. `[rules]` (`credit_rams`, the ram thresholds, doc 13) changes kills and
   deaths themselves, so it needs `il2ks reprocess --all` (or `--since`). Replaced or removed keys (`[score] penalty_*`, `[rules] parachute_deaths`) are
