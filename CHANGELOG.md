@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.8.1 (2026-12-05)
+
+A security update: Django 5.2.20, plus dependency updates and an accessibility fix. Nothing to run after the upgrade.
+
+- **Django 5.2.20** (security release of 2026-12-02: two high, one moderate, four low). il2ks uses none of the
+  affected features as far as we can tell (no `__range` lookups with more than two values, no bilateral transforms,
+  no `truncatechars_html`, no Django cache middleware, no GIS); the two admin changelist leaks need a staff login.
+  The minimum is now `django>=5.2.20`.
+- **Search boxes have their own names for screen readers.** The home page has two player searches (the header's and
+  the one under the title); they now carry different labels, so assistive technology can tell the two search areas
+  apart (found by the newer axe accessibility rules).
+- Also updated: django-axes 9.1.0 (no security change), the Docker image's Caddy base rebuild, and development tools
+  (ruff, babel, import-linter, filelock 4.3.3, axe-playwright-python, setup-uv).
+
+### Templates changed (check your custom/ overrides)
+
+- `base.html` (v2.2 -> v2.3) and `home.html` (v3.1 -> v3.2): the search forms got an `aria-label`. An override keeps
+  working without it.
+
 ## 0.8.0 (2026-12-05)
 
 Fights between propeller aircraft and jets now count for both sides' Elo, captured pilots show how far behind enemy
