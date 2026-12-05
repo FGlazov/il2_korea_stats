@@ -145,3 +145,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-05 (0.8.0: the jet handicap in Elo, the capture distance, crash landings as plain kills, online-now times in the viewer's zone, "Release events"; no decision changed).
   2026-12-05 (0.8.1: Django 5.2.20 security release, minimum raised; search landmarks labelled (NFR-UI-3); Dependabot updates; no decision changed).
   2026-12-05 (Windows installer: first-install tasks "Start il2ks now" and "Move the game's log files", `/NOSTART`, `/KEEPLOGS`, `il2ks setup --after-archive` (07)).
+  2026-12-05 (0.8.2: the installer tasks above, released; no decision changed).

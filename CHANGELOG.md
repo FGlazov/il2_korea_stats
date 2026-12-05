@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.8.2 (2026-12-05)
+
+Two new choices in the Windows installer. Nothing to run after the upgrade.
 
 - **Windows installer: two new choices at the first install.** "Start il2ks now and every time Windows starts": untick
   it to install without starting the site (start it later with **Start il2ks service** in the Start menu). "Move the
@@ -9,6 +11,8 @@
   default, so nothing changes unless you untick them, and an upgrade keeps your settings. Silent installs:
   `/NOSTART` and `/KEEPLOGS`.
 - `il2ks setup --after-archive keep` (or `move`, `delete`) sets the same choice when you set up by hand.
+- Also updated: uv 0.13.13 in the Docker image's build stage (includes the fix for GHSA-vjvj-3m3f-fgmm, malformed wheel
+  archives; low impact, the build only installs hash-locked packages) and check-jsonschema (a development tool).
 
 ## 0.8.1 (2026-12-05)
 
