@@ -16,7 +16,7 @@ classifiers = [
     "Topic :: Games/Entertainment :: Simulation",
 ]
 dependencies = [
-    "django>=5.2.19,<5.3",  # 5.2.19: security fixes (multipart memory, CVE-2026-108147)
+    "django>=5.2.20,<5.3",  # 5.2.20: security fixes (lookups SQL injection CVE-2026-132092, truncatechars_html XSS, cache dot segments)
     "django-axes>=9.0.0",  # 9.0 ships type information (no pyright ignores) and redacts prefixed password fields
     "hypercorn>=0.17",
     "a2wsgi>=1.10",

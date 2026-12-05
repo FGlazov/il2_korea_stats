@@ -1879,8 +1879,8 @@
       }
     },
     "templates/il2ks/base.html": {
-      "version": "2.2",
-      "sha256": "b0c35d8a1c4ec93ac2d862bd82037d1283da92b7cea2e35f62f7faf261ae5bc3",
+      "version": "2.3",
+      "sha256": "6757dad944321ed366635ed4563333b80c6eadcb2fd67ba54762266a618e9267",
       "contract": {
         "blocks": [
           "content",
@@ -2572,8 +2572,8 @@
       }
     },
     "templates/il2ks/home.html": {
-      "version": "3.1",
-      "sha256": "94404627a4531c822d503c90626f39b8354cee7e2c54f025352875fd09e11213",
+      "version": "3.2",
+      "sha256": "81f4259cfc2baffbaf88f119350d915860d015c8159e6cf3a7518e56ff3191b1",
       "contract": {
         "blocks": [
           "content",

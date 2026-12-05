@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/base.html v2.2 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/base.html v2.3 - copy this line along when you override #}
 {% load i18n static il2ks %}{% comment %}
   The site layout. Server owners may override this file or any block through <data dir>/custom/templates (TD-25).
   Blocks (keep this list short and stable):
@@ -60,8 +60,9 @@
           {% endwith %}
         {% endblock %}
       </nav>
-      <form class="site-search" role="search" action="{% url 'web:player-search' %}" method="get">
-        {% translate "Find a player" as search_label %}
+      {% translate "Find a player" as search_label %}
+      {# the label tells this search landmark from the home page's (axe landmark-unique) #}
+      <form class="site-search" role="search" aria-label="{{ search_label }}" action="{% url 'web:player-search' %}" method="get">
         <svg class="site-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" name="q" value="{% if request.resolver_match.url_name == 'player-search' %}{{ request.GET.q }}{% endif %}" placeholder="{{ search_label }}" aria-label="{{ search_label }}" autocomplete="off">
         <button type="submit">{% translate "Search" %}</button>

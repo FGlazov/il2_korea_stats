@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/home.html v3.1 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/home.html v3.2 - copy this line along when you override #}
 {% extends "il2ks/base.html" %}{% load i18n static il2ks il2ks_live %}{% comment %}
   Home page (OQ-79: tour-aware, no ?tour = the current tour, ?tour=all = all time; online now is live). Context: tours / tour
   (the tour selector), tour_query ("?tour=<id>" or "?tour=all", for links that keep the scope),
@@ -18,8 +18,8 @@
     <h1>{{ site.site_title }}</h1>
     <p class="lead">{% if site.description %}{{ site.description|linebreaksbr }}{% else %}{% translate "Pilot, sortie and mission statistics from our IL-2 Sturmovik: Korea server." %}{% endif %}</p>
     <div class="hero__tools">
-      <form class="home-search" role="search" action="{% url 'web:player-search' %}" method="get">
-        {% translate "Find a player by name" as search_label %}
+      {% translate "Find a player by name" as search_label %}
+      <form class="home-search" role="search" aria-label="{{ search_label }}" action="{% url 'web:player-search' %}" method="get">
         <input type="search" name="q" placeholder="{{ search_label }}" aria-label="{{ search_label }}" autocomplete="off">
         <button type="submit">{% translate "Search" %}</button>
       </form>
