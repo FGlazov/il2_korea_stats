@@ -113,6 +113,7 @@ def test_sortie_page_shows_the_fate_with_its_detail_and_the_timeline_end(client:
     captured = page(2000)
     assert '>Captured</span> <small class="muted">(bailed out)</small>' in captured
     assert "Pilot status" not in captured
+    assert "inside enemy territory" not in captured  # sorties ingested before the depth was measured
 
     survivor = page(3000)
     assert '>Survived</span> <small class="muted">(bailed out)</small>' in survivor
@@ -121,3 +122,15 @@ def test_sortie_page_shows_the_fate_with_its_detail_and_the_timeline_end(client:
     unknown = page(4000)
     assert ">Survived</span>" in unknown
     assert "(bailed out)" not in unknown
+
+
+@pytest.mark.parametrize(("country", "shown"), [(501, "7.2\N{NO-BREAK SPACE}km"), (601, "4.5\N{NO-BREAK SPACE}mi")])
+def test_sortie_page_says_how_far_inside_enemy_territory_the_pilot_was_captured(
+    client: Client, country: int, shown: str
+) -> None:
+    """Maintainer 2026-12-05: kilometres for REDFOR, miles for BLUFOR (the sides' units, OQ-135)."""
+    seed()
+    captured = PlayerSortie.objects.get(spawn_tick=2000)
+    PlayerSortie.objects.filter(pk=captured.pk).update(captured_depth_m=7_234.0, country=country)
+    html = client.get(f"/sorties/{captured.pk}/").content.decode()
+    assert f"{shown} inside enemy territory" in html

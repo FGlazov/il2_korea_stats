@@ -170,6 +170,56 @@ def test_crash_landing_with_the_pilot_next_to_the_wreck_is_no_bailout() -> None:
     assert not a.is_death
 
 
+def test_an_aircraft_wrecked_with_the_pilot_inside_is_no_abandoned_aircraft() -> None:
+    """Yalu sortie 2175 (2026-12-03): shot up, crash-landed (AType 3 AID:-1), the pilot climbed out two minutes later.
+    The attacker keeps the kill, but the note "after the pilot bailed out" was wrong: nobody left the aircraft first."""
+    sc = Scenario()
+    sc.fly_a()
+    sc.fly_b()
+    sc.damage(100, 200, 100, 0.4)
+    sc.kill(300, NO, 100, pos=GROUND)
+    sc.land(302, 100)
+    sc.end(420, 0, 101)
+    sc.remove_bot(420, 101, Pos(GROUND.x + 7, GROUND.y, GROUND.z))
+    result = sc.result()
+    assert by_acct(result, 1).pilot_fate == "exited_on_ground"
+    (kill,) = result.kills
+    assert (kill.killer_sortie_index, kill.via, kill.credit) == (by_acct(result, 2).index, "direct", "kill")
+
+
+def test_a_bailout_whose_pilot_quit_under_the_parachute_after_the_crash_is_abandoned() -> None:
+    """Doc 12: a bailout has no event of its own; the AType 4 `PLID:0` comes when the player quits, often under the
+    parachute after the abandoned aircraft hit the ground. The order of the lines says nothing, so it stays abandoned
+    (the first version of the crash-landing fix made all 31 bailout kills of the Yalu logs of 2026-12-01..05 direct)."""
+    sc = Scenario()
+    sc.fly_a()
+    sc.fly_b()
+    sc.damage(100, 200, 100, 0.3)
+    sc.kill(104, NO, 100)
+    _bailout(sc, at=110, aircraft_destroyed_after=None)
+    result = sc.result()
+    assert by_acct(result, 1).pilot_fate == "bailed_out"
+    (kill,) = result.kills
+    assert (kill.killer_sortie_index, kill.via) == (by_acct(result, 2).index, "abandoned_aircraft")
+
+
+def test_an_aircraft_destroyed_after_a_ground_exit_is_still_abandoned() -> None:
+    """The other order: the pilot leaves the shot-up aircraft too close to count as a bailout, then it crashes."""
+    from il2ks.core.replay.config import ReplayRules
+
+    sc = Scenario()
+    sc.fly_a()
+    sc.fly_b()
+    sc.damage(100, 200, 100, 0.4)
+    sc.end(110, 0, 101)
+    sc.remove_bot(110, 101, Pos(FAR.x + 150, FAR.y, FAR.z))
+    sc.kill(110.5, NO, 100)
+    result = sc.result(ReplayRules(bailout_min_distance_m=200.0))
+    assert by_acct(result, 1).pilot_fate == "exited_on_ground"
+    (kill,) = result.kills
+    assert (kill.killer_sortie_index, kill.via) == (by_acct(result, 2).index, "abandoned_aircraft")
+
+
 def test_bailout_distance_threshold_is_a_config_value() -> None:
     from il2ks.core.replay.config import ReplayRules
 

@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from il2ks.core.logparse.events import Pos
-from il2ks.core.replay.areas import at_friendly_airfield, on_enemy_territory
+from il2ks.core.replay.areas import at_friendly_airfield, distance_to_friendly_territory, on_enemy_territory
 from il2ks.core.replay.config import ReplayRules
 from il2ks.core.replay.credit import is_self_attack, unit_objects
 from il2ks.core.replay.damage import counted_damage, damage_at_end, damage_at_repairs, sortie_repairs
@@ -78,6 +78,7 @@ class Verdict:
     active_end_tick: int  # the sortie end, or the loss tick when the aircraft was destroyed first (flight stops there)
     landing_damage: float = 0.0  # the most damage carried into a landing: a repaired one or the final one (`damage.py`)
     repairs: tuple[int, ...] = ()  # landings that are followed by a takeoff: the assumed repairs (`damage.py`)
+    captured_depth_m: float | None = None  # captured: metres from the capture position to the own side's nearest area
 
 
 def _landing_pos(sortie: SortieState, end_tick: int) -> Pos | None:
@@ -185,6 +186,11 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
             status_pos = _landing_pos(sortie, end) or airframe.pos
     areas = list(facts.areas.values())
     captured = status_pos is not None and on_enemy_territory(status_pos, sortie.coalition, areas)
+    captured_depth = (
+        distance_to_friendly_territory(status_pos, sortie.coalition, areas)
+        if captured and status_pos is not None
+        else None
+    )
 
     # OQ-115: capped sums; a destroyed aircraft or a dead pilot is at 100% whatever the damage lines say
     # Maintainer 2026-10-05: per flight leg, a landing followed by a takeoff repairs (only with `resupply_allowed`)
@@ -265,6 +271,7 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
         cutoff_tick=damage_cutoff,
         repairs=repairs,
         ended_by_mission_end=forced,
+        captured_depth_m=captured_depth,
     )
 
 

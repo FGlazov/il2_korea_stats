@@ -3,7 +3,16 @@
 ## Unreleased
 
 **Run `il2ks rebuild-aggregates` once after the upgrade** to rate the past tours by the new Elo rule; the current tour
-follows with the next mission.
+follows with the next mission. To get the two sortie-page fixes below on missions ingested before, run
+`il2ks reprocess --all` instead (it rebuilds the aggregates too).
+
+- **Captured: how far inside enemy territory.** The sortie page of a captured pilot now says how far from friendly
+  territory they came down, for example "7.2 km inside enemy territory" (miles for BLUFOR, like the altitudes). It is
+  measured from where the pilot was captured to the nearest edge of their own side's area in the mission's log. Older
+  sorties show it after `il2ks reprocess --all`.
+- **A crash landing is no longer "after the pilot bailed out".** When a shot-up aircraft was wrecked in a crash landing
+  and the pilot climbed out afterwards, the kill was listed with the note "after the pilot bailed out". The attacker
+  still gets the kill, but without the note, because the pilot was still inside when the aircraft was destroyed.
 
 - **Propeller against jet: the jet counts 150 points stronger.** Every fight between a propeller aircraft and a jet now
   moves both pilots' Elo, like any other kill, with the jet counted as 150 points stronger. A propeller pilot who shoots
@@ -25,6 +34,8 @@ follows with the next mission.
 
 - `components/online_now_body.html`: v1.3 -> v2.0 (the times use `|local_time` instead of `|utc`). An override keeps
   working, with the times in UTC.
+- `sorties/parts/summary.html`: v1.2 -> v1.3 (the "Captured: 7.2 km inside enemy territory" row). An override keeps
+  working, without the row.
 
 ## 0.7.8 (2026-12-01)
 

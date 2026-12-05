@@ -4878,8 +4878,8 @@
       }
     },
     "templates/il2ks/sorties/parts/summary.html": {
-      "version": "1.2",
-      "sha256": "ac78c3fa55e95c19ba3252e5a6a47f2bc3de237ac38e950f950d113f996240c1",
+      "version": "1.3",
+      "sha256": "0a13a0374b461028d1c905094d5eddcac9e92055e19bba443e9bec614c473866",
       "contract": {
         "filters": [
           "duration",

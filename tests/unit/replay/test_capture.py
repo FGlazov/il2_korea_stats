@@ -1,7 +1,9 @@
 """Replay scenario tests: capture on enemy territory and landing at friendly airfields (TD-21, il2_stats rules)."""
 
+import pytest
+
 from il2ks.core.logparse.events import Pos
-from il2ks.core.replay.areas import point_in_polygon
+from il2ks.core.replay.areas import Area, distance_to_friendly_territory, point_in_polygon
 from tests.unit.replay.builder import FAR, GROUND, Scenario, by_acct
 
 SQUARE = ((9_000.0, 9_000.0), (12_000.0, 9_000.0), (12_000.0, 11_000.0), (9_000.0, 11_000.0))
@@ -22,11 +24,23 @@ def test_bailout_over_enemy_territory_is_captured() -> None:
     a = by_acct(_bailout_scenario(area_country=501).result(), 1)  # 501 = coalition 1 = enemy
     assert a.pilot_fate == "bailed_out"
     assert (a.is_captured, a.pilot_status) == (True, "captured")
+    assert a.captured_depth_m is None  # the own side (601) has no area: nothing to measure against
+
+
+def test_a_capture_records_how_far_inside_enemy_territory_it_was() -> None:
+    """Maintainer 2026-12-05: "captured 7 km inside enemy territory" on the sortie page. CHUTE is at x 10 500, and the
+    own side's area ends at x 8 000: 2.5 km."""
+    sc = _bailout_scenario(area_country=501)
+    sc.area(2, 601, ((0.0, 0.0), (8_000.0, 0.0), (8_000.0, 20_000.0), (0.0, 20_000.0)))
+    a = by_acct(sc.result(), 1)
+    assert a.is_captured
+    assert a.captured_depth_m == pytest.approx(2_500.0)
 
 
 def test_bailout_over_own_territory_is_not_captured() -> None:
     a = by_acct(_bailout_scenario(area_country=601).result(), 1)
     assert (a.is_captured, a.pilot_status) == (False, "healthy")
+    assert a.captured_depth_m is None
 
 
 def test_landing_on_enemy_territory_is_captured() -> None:
@@ -61,3 +75,13 @@ def test_point_in_polygon() -> None:
     assert point_in_polygon(10_000.0, 10_000.0, SQUARE)
     assert not point_in_polygon(20_000.0, 10_000.0, SQUARE)
     assert not point_in_polygon(10_000.0, 10_000.0, SQUARE[:2])  # fewer than 3 points
+
+
+def test_distance_to_friendly_territory() -> None:
+    own = Area(coalition=2, enabled=True, boundary=SQUARE)
+    assert distance_to_friendly_territory(Pos(10_000.0, 0.0, 10_000.0), 2, [own]) == 0.0  # inside
+    assert distance_to_friendly_territory(Pos(15_000.0, 0.0, 10_000.0), 2, [own]) == pytest.approx(3_000.0)
+    assert distance_to_friendly_territory(Pos(15_000.0, 0.0, 15_000.0), 2, [own]) == pytest.approx(5_000.0)  # corner
+    disabled = Area(coalition=2, enabled=False, boundary=SQUARE)
+    enemy = Area(coalition=1, enabled=True, boundary=SQUARE)
+    assert distance_to_friendly_territory(Pos(15_000.0, 0.0, 10_000.0), 2, [disabled, enemy]) is None

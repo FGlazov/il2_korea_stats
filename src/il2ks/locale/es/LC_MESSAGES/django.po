@@ -59,6 +59,11 @@ msgstr[0] "%(counter)s apodo"
 msgstr[1] "%(counter)s apodos"
 
 # llm-draft
+#, python-format
+msgid "%(distance)s inside enemy territory"
+msgstr "%(distance)s dentro de territorio enemigo"
+
+# llm-draft
 #. Translators: what a screen reader calls the two boxes of the notice's end: "Hide the notice after (UTC),
 #. date" and "..., time". %(field)s is that field's label.
 #, python-format
@@ -2323,6 +2328,10 @@ msgstr "Impactos directos registrados con el armamento nombrado."
 # llm-draft
 msgid "Display name"
 msgstr "Nombre mostrado"
+
+# llm-draft
+msgid "Distance from where the pilot was captured to the nearest friendly territory"
+msgstr "Distancia desde donde fue capturado el piloto hasta el territorio propio más cercano"
 
 # llm-draft
 msgid "Ditched"

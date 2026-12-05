@@ -206,6 +206,9 @@ loss_cause    = none      if nothing was lost
 is_death      = died or disconnect death
 is_captured   = alive, not forced, and the pilot's bailout / ground-exit / last landing position lies in an enabled influence area
                 (AType 13/14, 2D polygons) of another non-neutral coalition
+captured_depth_m = captured: the horizontal distance from that position to the nearest edge of an enabled area of the pilot's own
+                coalition, so how far behind the front; null when the own side has no area. The sortie page shows it as "7.2 km inside
+                enemy territory" (miles for BLUFOR, like altitudes; OQ-135). [PROPOSED] 2026-12-05 (maintainer asked for the line)
 pilot_status  = dead > captured > wounded (pilot bot took any damage) > healthy
 aircraft_status = destroyed (loss) > damaged (damage_taken > 0) > unharmed;  damage_taken = the aircraft's own damage lines up to the loss, per flight leg (see "Damage per flight leg"), capped at 1; 1 when destroyed
 ```
@@ -326,7 +329,10 @@ Was the aircraft lost (is_plane_lost)?
   sortie and on every counter table. Upgraded databases: `ops/migrate.py::_check_assist_split` (marker `assist_split`) derives it once from the
   stored timelines' `assist` entries with the replay's own rule (a player's aircraft or an air-class object is air; an assist the timeline lost
   counts as ground), then level 2 is rebuilt (rescoring); `il2ks reprocess` gives the same. Damage to the pilot bot and turrets counts as damage to the aircraft. `via` =
-  `direct`, `abandoned_aircraft` (bailout or ground exit) or `disconnect`. There is no shared credit.
+  `direct`, `abandoned_aircraft` (bailout or ground exit) or `disconnect`. There is no shared credit. A **ground exit** whose aircraft
+  was destroyed before the pilot's AType 4 (a crash landing the pilot climbs out of afterwards) is `direct`, not abandoned: the sortie
+  page's note "after the pilot bailed out" would be false (Yalu sortie 2175, 2026-12-05). A bailout always stays `abandoned_aircraft`:
+  its AType 4 comes when the player quits, often under the parachute after the aircraft crashed (doc 12), so the order says nothing.
 - A disconnect or bailout without an AType 3 for the aircraft still creates the victim record (at sortie end), so damage-based credit applies.
 - **Victims**: every destroyed object except crew, equipment (parachutes, ejection seats, spotters, vehicle turrets), gunner turrets and
   ordnance. **Static objects count as

@@ -58,6 +58,29 @@ def on_enemy_territory(pos: Pos, coalition: int, areas: list[Area]) -> bool:
     return False
 
 
+def _segment_distance(x: float, z: float, a: tuple[float, float], b: tuple[float, float]) -> float:
+    (ax, az), (bx, bz) = a, b
+    dx, dz = bx - ax, bz - az
+    length2 = dx * dx + dz * dz
+    t = 0.0 if length2 == 0 else max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / length2))
+    return math.hypot(x - ax - t * dx, z - az - t * dz)
+
+
+def distance_to_friendly_territory(pos: Pos, coalition: int, areas: list[Area]) -> float | None:
+    """Metres (horizontal) from `pos` to the nearest edge of an enabled area of `coalition`: how deep inside enemy
+    territory a captured pilot came down. 0 inside a friendly area; None when the coalition has no area."""
+    friendly = [a.boundary for a in areas if a.enabled and a.coalition == coalition and len(a.boundary) >= 3]
+    if not friendly:
+        return None
+    if any(point_in_polygon(pos.x, pos.z, boundary) for boundary in friendly):
+        return 0.0
+    return min(
+        _segment_distance(pos.x, pos.z, boundary[i - 1], boundary[i])
+        for boundary in friendly
+        for i in range(len(boundary))
+    )
+
+
 def at_friendly_airfield(pos: Pos, coalition: int, airfields: list[Airfield]) -> bool:
     """Within 4 km (horizontal) of an airfield of the same coalition. No airfields logged = can't tell = True."""
     friendly = [a for a in airfields if a.coalition == coalition]

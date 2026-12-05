@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from il2ks.core.logparse.events import TICKS_PER_SECOND, Pos
 from il2ks.core.replay.config import ReplayRules
 from il2ks.core.replay.credit import Credited, credit_kill, is_self_attack
+from il2ks.core.replay.fate import left_before
 from il2ks.core.replay.judge import Verdict
 from il2ks.core.replay.model import MissionFacts, SortieState, TrackedObject, party_of
 from il2ks.core.replay.result import KillCredit, KillResult, KillVia
@@ -55,9 +56,17 @@ def _via(sortie: SortieState, verdict: Verdict, explicit: TrackedObject | None) 
         return "direct"
     if verdict.fate == "disconnected" and not (verdict.loss is not None and verdict.loss.tick <= verdict.end_tick):
         return "disconnect"  # an aircraft destroyed before the player's exit is a plain loss (OQ-36)
-    if verdict.fate in ("bailed_out", "exited_on_ground"):
+    if verdict.fate == "bailed_out" or (verdict.fate == "exited_on_ground" and not _crash_landed(sortie, verdict)):
         return "abandoned_aircraft"
     return "direct"
+
+
+def _crash_landed(sortie: SortieState, verdict: Verdict) -> bool:
+    """A ground exit after the aircraft was wrecked with the pilot inside (Yalu sortie 2175: crash landing, the pilot
+    climbed out two minutes later). Only for ground exits: a ground exit's AType 4 `PLID:0` is the moment the pilot got
+    out, while a bailout's comes when the player quits, often under the parachute after the crash (doc 12)."""
+    loss = verdict.loss
+    return loss is not None and loss.tick < verdict.end_tick and not left_before(sortie, loss.tick)
 
 
 def _victims(facts: MissionFacts, verdicts: list[Verdict], rules: ReplayRules) -> list[_Victim]:

@@ -140,6 +140,7 @@ def _build_sortie(
         is_death=verdict.is_death,
         is_plane_lost=verdict.is_plane_lost,
         is_captured=verdict.is_captured,
+        captured_depth_m=verdict.captured_depth_m,
         suspected_early_bailout=verdict.suspected_early_bailout,
         loss_cause=verdict.loss_cause,
         suspected_structural_failure=verdict.structural_failure,
