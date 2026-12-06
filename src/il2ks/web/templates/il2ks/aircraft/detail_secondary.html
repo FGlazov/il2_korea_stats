@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/aircraft/detail_secondary.html v1.3 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/aircraft/detail_secondary.html v1.4 - copy this line along when you override #}
 {% load i18n il2ks %}{% comment %}
   detail_secondary.html: the figures under the tiles of an aircraft page, in the plain style of the profile's ratios: the
   ratios, the hall of shame and the other totals, so the page has everything the aircraft list offers as a column.
@@ -7,8 +7,8 @@
   <section>
     <h2 class="stat-columns__title">{% translate "Ratios" %}</h2>
     <dl class="kv kv--compact">
-      <dt>{% translate "K/D" %} <small>{% translate "air kills per death" %}</small></dt>
-      <dd>{{ tile.kills_air|ratio:tile.deaths }}</dd>
+      <dt>{% translate "K/D" %} <small>{% translate "air kills per death or capture" %}</small></dt>
+      <dd>{{ tile.kills_air|ratio:tile.lives_lost }}</dd>
       <dt>{% translate "K/L" %} <small>{% translate "air kills per aircraft lost" %}</small></dt>
       <dd>{{ tile.kills_air|ratio:tile.planes_lost }}</dd>
       <dt>{% translate "Air kills per sortie" %}</dt>

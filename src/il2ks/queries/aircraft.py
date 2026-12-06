@@ -71,7 +71,7 @@ AIRCRAFT_SORTS: Mapping[str, SortSpec] = {
     "kills_ground": "kills_ground",
     "deaths": "deaths",
     "planes_lost": "planes_lost",
-    "kd": Ratio("kills_air", "deaths"),
+    "kd": Ratio("kills_air", "deaths", plus="captures"),
     "attack_share": Ratio("attack_sorties", "sorties"),
     "kills_air_pvp": "kills_air_pvp",
     "assists": "assists",
@@ -383,8 +383,8 @@ type EffectivenessRow = AircraftPayload | AircraftMods
 @dataclass(frozen=True, slots=True)
 class Measures:
     """The effectiveness measures of one row (None = a dash): average pilot Elo, air kills per sortie, K/D (PvP air
-    kills per death, a row without a death counting its kills) for air superiority; ground score per hour on target
-    for attack."""
+    kills per death or capture, a row without either counting its kills) for air superiority; ground score per hour on
+    target for attack."""
 
     elo: float | None = None
     kills_per_sortie: float | None = None
@@ -399,7 +399,7 @@ def measures_of(row: EffectivenessRow, rules: LeaderboardConfig) -> Measures:
     if row.combat_role == AircraftRole.AIR_SUPERIORITY:
         if row.sorties < max(rules.min_air_superiority_sorties, 1):
             return Measures()
-        return Measures(row.elo_avg, row.kills_air / row.sorties, row.kills_air_pvp / max(row.deaths, 1))
+        return Measures(row.elo_avg, row.kills_air / row.sorties, row.kills_air_pvp / max(row.lives_lost, 1))
     if row.combat_role == AircraftRole.ATTACK:
         enough = row.sorties >= max(rules.min_attack_sorties, 1) and row.time_on_target_s >= max(
             rules.min_time_on_target_minutes * 60.0, 1.0

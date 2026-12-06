@@ -354,3 +354,14 @@ def test_sortie_mark_tag_names_the_tier_and_the_population() -> None:
     assert "Compared with all counted pilot sorties of all time." in forever
     assert Template(source).render(Context({"marks": {}})).strip() == ""
     assert Template(source).render(Context({})).strip() == ""
+
+
+def test_kd_counts_captures_as_lost_lives() -> None:
+    """Maintainer 2026-12-06: K/D = air kills / (deaths + captures), as in il2_stats; a pilot only ever captured has a
+    K/D, not a dash."""
+    captured = Totals(sorties=40, deaths=2, planes_lost=8, kills_air=12, kills_ground=0, flight_time_s=0.0, captures=4)
+    assert metric_value("kd", captured) == 2.0
+    only_captured = Totals(
+        sorties=5, deaths=0, planes_lost=1, kills_air=3, kills_ground=0, flight_time_s=0.0, captures=1
+    )
+    assert metric_value("kd", only_captured) == 3.0

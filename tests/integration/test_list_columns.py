@@ -520,3 +520,31 @@ def test_every_sortie_column_is_sortable_and_sorts_both_ways(client: Client) -> 
     for sort in ("time_on_target", "-time_on_target"):  # a sortie without time on target is last either way
         page = client.get(url, {"tour": "all", "sort": sort, "cols": "time_on_target"}).context["page_obj"]
         assert next(r.time_on_target_s for r in page.object_list) == 60.0, sort
+
+
+def test_player_kd_counts_captures_as_lost_lives(client: Client) -> None:
+    """Maintainer 2026-12-06: K/D = air kills / (deaths + captures), as in il2_stats. Pilot1: 6 / (1 + 2) = 2.00 (6.00
+    without the captures), Pilot2: 5 / 2 = 2.50; Pilot3 was only captured, so its K/D is defined."""
+    make_player(1, kills_air=6, deaths=1, captures=2)
+    make_player(2, kills_air=5, deaths=2)
+    make_player(3, kills_air=1, deaths=0, captures=1)
+
+    html = client.get("/players/?cols=kd").content.decode()
+
+    assert ">2.00<" in html
+    assert ">6.00<" not in html
+    assert player_order(client, "-kd", "kd") == ["Pilot2", "Pilot1", "Pilot3"]
+
+
+def test_aircraft_kd_counts_captures_as_lost_lives(client: Client) -> None:
+    """Maintainer 2026-12-06: the aircraft list's K/D also divides by deaths plus captures."""
+    seed_aircraft()
+    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(kills_air=6, deaths=1, captures=2, sorties=4)
+    AircraftStats.objects.filter(aircraft__log_name="F-86A-5").update(kills_air=5, deaths=2, captures=0, sorties=4)
+    AircraftStats.objects.filter(aircraft__log_name="IL-10").update(kills_air=0, deaths=0, captures=0)
+
+    html = client.get(reverse("web:aircraft-list"), {"cols": "kd", "tour": "all"}).content.decode()
+
+    assert ">2.00<" in html
+    assert ">6.00<" not in html
+    assert aircraft_order(client, "-kd", "kd") == ["F-86A-5", "MiG-15bis", "IL-10"]

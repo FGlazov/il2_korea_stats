@@ -35,6 +35,7 @@ from il2ks.ingest.dbutil import delete_pks, update_rows
 _FIELDS = (
     "sorties",
     "deaths",
+    "captures",
     "planes_lost",
     "kills_air",
     "kills_ground",

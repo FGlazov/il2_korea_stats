@@ -47,9 +47,10 @@ HINTS: dict[str, Label] = {
         "Air kills divided by aircraft lost. Unlike K/D it also counts aircraft lost when the pilot survived, for "
         "example after a bailout."
     ),
-    # Translators: tooltip of the "K/D" column header (kills per death)
+    # Translators: tooltip of the "K/D" column header (kills per death; a capture counts like a death)
     "kd": _(
-        "Air kills divided by deaths, a death being a sortie in which the pilot died. A dash when there are no deaths."
+        "Air kills divided by deaths and captures: the sorties in which the pilot died or was taken prisoner. A dash "
+        "when there are none."
     ),
     # Translators: tooltip of the "Longest kill streak" column header of the player list (air ironman run)
     "streak_kills_air": _(

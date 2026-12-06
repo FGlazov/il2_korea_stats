@@ -938,11 +938,13 @@ msgstr ""
 "que le pilote a survécu, par exemple après un saut en parachute."
 
 # llm-draft
-#. Translators: tooltip of the "K/D" column header (kills per death)
-msgid "Air kills divided by deaths, a death being a sortie in which the pilot died. A dash when there are no deaths."
+#. Translators: tooltip of the "K/D" column header (kills per death; a capture counts like a death)
+msgid ""
+"Air kills divided by deaths and captures: the sorties in which the pilot died or was taken prisoner. A dash when "
+"there are none."
 msgstr ""
-"Victoires aériennes divisées par les morts ; une mort est une sortie où le pilote est mort. Un tiret s'il n'y a "
-"aucune mort."
+"Victoires aériennes divisées par les morts et les captures : les sorties où le pilote est mort ou a été fait "
+"prisonnier. Un tiret s'il n'y en a aucune."
 
 # llm-draft
 msgid "Air kills in a single sortie."
@@ -5253,7 +5255,7 @@ msgid "Purple"
 msgstr "Violet"
 
 # llm-draft
-#. Translators: column header; player-versus-player air kills per death with this loadout
+#. Translators: column header; player-versus-player air kills per death or capture with this loadout
 msgid "PvP K/D"
 msgstr "K/D en PvP"
 
@@ -8117,8 +8119,8 @@ msgid "air kills per aircraft lost"
 msgstr "victoires aériennes par appareil perdu"
 
 # llm-draft
-msgid "air kills per death"
-msgstr "victoires aériennes par mort"
+msgid "air kills per death or capture"
+msgstr "victoires aériennes par mort ou capture"
 
 # llm-draft
 msgid "air start"

@@ -782,6 +782,7 @@ def stat_marks_totals(stats: Counters) -> stat_marks.Totals:
     return stat_marks.Totals(
         sorties=stats.sorties,
         deaths=stats.deaths,
+        captures=stats.captures,
         planes_lost=stats.planes_lost,
         kills_air=stats.kills_air,
         kills_ground=stats.kills_ground,

@@ -9,19 +9,22 @@ differs).
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from django.db.models import Case, Expression, ExpressionWrapper, F, FloatField, OrderBy, Value, When
+from django.db.models import Case, Expression, ExpressionWrapper, F, FloatField, IntegerField, OrderBy, Value, When
 from django.db.models.functions import Greatest
+from django.db.models.lookups import GreaterThan
 
 
 @dataclass(frozen=True, slots=True)
 class Ratio:
     """`numerator * scale / denominator`, undefined (NULL) while the denominator is 0. `minus` makes the numerator
-    `numerator - minus` clamped at 0 (survival: sorties minus deaths)."""
+    `numerator - minus` clamped at 0 (survival: sorties minus deaths); `plus` adds a column to the denominator (K/D:
+    deaths plus captures)."""
 
     numerator: str
     denominator: str
     scale: float = 1.0
     minus: str = ""
+    plus: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,11 +60,21 @@ def order_by(spec: SortSpec, sort: str, prefix: str = "") -> Expression | OrderB
                 if spec.minus
                 else F(prefix + spec.numerator)
             )
-            expression = Case(
-                When(
+            if spec.plus:
+                total = ExpressionWrapper(
+                    F(prefix + spec.denominator) + F(prefix + spec.plus), output_field=IntegerField()
+                )
+                defined = When(
+                    GreaterThan(total, 0), then=ExpressionWrapper(top * spec.scale / total, output_field=FloatField())
+                )
+            else:
+                bottom = F(prefix + spec.denominator)
+                defined = When(
                     **{f"{prefix}{spec.denominator}__gt": 0},
-                    then=ExpressionWrapper(top * spec.scale / F(prefix + spec.denominator), output_field=FloatField()),
-                ),
+                    then=ExpressionWrapper(top * spec.scale / bottom, output_field=FloatField()),
+                )
+            expression = Case(
+                defined,
                 default=None,
                 output_field=FloatField(),
             )

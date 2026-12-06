@@ -337,6 +337,12 @@ class Counters(models.Model):
     class Meta:
         abstract = True
 
+    @property
+    def lives_lost(self) -> int:
+        """The K/D denominator: deaths plus captures (maintainer 2026-12-06, as il2_stats' `relive`; a sortie is never
+        both, `core.replay.judge`)."""
+        return self.deaths + self.captures
+
 
 # --- Level 2 identity (needed by level 1 FKs) ---
 
@@ -1284,6 +1290,7 @@ class AircraftEffectiveness(models.Model):
     kills_air = models.PositiveIntegerField(default=0)
     kills_ground = models.PositiveIntegerField(default=0)
     deaths = models.PositiveIntegerField(default=0)
+    captures = models.PositiveIntegerField(default=0)  # K/D divides by deaths + captures (`Counters.lives_lost`)
     # PvP air kills for K/D, the flight time and attack score and time on target for the per-hour rates the
     # leaderboards use.
     kills_air_pvp = models.PositiveIntegerField(default=0)
@@ -1297,6 +1304,11 @@ class AircraftEffectiveness(models.Model):
 
     class Meta:
         abstract = True
+
+    @property
+    def lives_lost(self) -> int:
+        """Deaths plus captures, the K/D denominator (`Counters.lives_lost`)."""
+        return self.deaths + self.captures
 
 
 class AircraftPayload(AircraftEffectiveness):

@@ -1,10 +1,10 @@
-{# il2ks-template: templates/il2ks/players/detail_ratios.html v1.0 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/players/detail_ratios.html v1.1 - copy this line along when you override #}
 {% load i18n il2ks %}{% comment %}
   detail_ratios.html: ratios from the stored counters (TD-22); the dash appears where the denominator is 0.
   Air-to-air ratios only; K/D and K/L count air kills. The ground kills per sortie moved to detail_ground_scores.html. Context: stats (the player, or their PlayerTour row with ?tour=), survived.
 {% endcomment %}<dl class="kv kv--compact">
-  <dt>{% translate "K/D" %} <small>{% translate "air kills per death" %}</small></dt>
-  <dd>{{ stats.kills_air|ratio:stats.deaths }}{% stat_mark "kd" %}</dd>
+  <dt>{% translate "K/D" %} <small>{% translate "air kills per death or capture" %}</small></dt>
+  <dd>{{ stats.kills_air|ratio:stats.lives_lost }}{% stat_mark "kd" %}</dd>
   <dt>{% translate "K/L" %} <small>{% translate "air kills per aircraft lost" %}</small></dt>
   <dd>{{ stats.kills_air|ratio:stats.planes_lost }}{% stat_mark "kl" %}</dd>
   <dt>{% translate "Air kills per sortie" %}</dt>

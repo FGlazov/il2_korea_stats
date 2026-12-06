@@ -2,6 +2,7 @@
 (incremental == rebuild), the average pilot Elo of a loadout, the `?role=` toggle on the pages, hidden rules (FR-ADM-3)
 and the simple-reads budgets (TD-22)."""
 
+from dataclasses import replace
 from datetime import timedelta
 
 import pytest
@@ -428,3 +429,39 @@ def test_role_page_budgets(client: Client) -> None:
     assert_simple_reads(client, f"{mig}?tour=all&role=air_superiority&lsort=-elo", max_queries=11)
     assert_simple_reads(client, f"{mig}?tour=all", max_queries=10)
     assert_simple_reads(client, reverse("web:aircraft-list") + "?tour=all&role=attack", max_queries=5)
+
+
+def test_loadout_kd_counts_captures_as_lost_lives(client: Client) -> None:
+    """Maintainer 2026-12-06: K/D divides by deaths plus captures (a captured pilot is out of the fight like a dead
+    one, as in il2_stats). Sabre pilot 5 gets captured once in an air superiority sortie with 3 PvP kills, and the
+    other Sabre air sorties of "Payload 1" have 1 death: the loadout K/D is 4 PvP kills / (1 death + 1 capture)."""
+    history()
+    save(
+        mission(
+            (
+                replace(
+                    sortie(
+                        0,
+                        5,
+                        aircraft_type="F-86A-5",
+                        coalition=2,
+                        payload_id=1,
+                        combat_role=AIR,
+                        kills_air=3,
+                        kills_air_pvp=3,
+                        is_plane_lost=True,
+                    ),
+                    is_captured=True,
+                    pilot_status="captured",
+                ),
+            ),
+            (),
+        ),
+        meta("2026-10-30_22-00-00", OCTOBER + timedelta(days=1)),
+    )
+
+    stored = AircraftPayload.objects.get(
+        aircraft__log_name="F-86A-5", payload_name="Payload 1", combat_role=AIR, mod_pattern="", tour=None
+    )
+    assert (stored.kills_air_pvp, stored.deaths, stored.captures) == (4, 1, 1)
+    assert loadouts_of(client, "F-86A-5")["Payload 1"].kd == pytest.approx(2.0)

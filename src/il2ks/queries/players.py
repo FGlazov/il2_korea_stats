@@ -98,7 +98,7 @@ PLAYER_SORTS: Mapping[str, SortSpec] = {
     "streak_kills_ground": "streak_kills_ground",
     "elo_jet": Rated("elo_jet", "elo_jet_games"),
     "elo_prop": Rated("elo_prop", "elo_prop_games"),
-    "kd": Ratio("kills_air", "deaths"),
+    "kd": Ratio("kills_air", "deaths", plus="captures"),
     "kl": Ratio("kills_air", "planes_lost"),
     "survival": Ratio("sorties", "sorties", minus="deaths"),
     "kills_air_pvp": "kills_air_pvp",

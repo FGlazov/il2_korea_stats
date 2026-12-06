@@ -114,7 +114,7 @@ PLAYER_COLUMNS: tuple[Column[Player], ...] = (
     Column("last_seen", _("Last seen"), lambda p: display.time_element(p.last_seen, "date")),
     Column("elo_jet", _("Elo (jet)"), lambda p: _elo(p.elo_jet, p.elo_jet_games)),
     Column("elo_prop", _("Elo (prop)"), lambda p: _elo(p.elo_prop, p.elo_prop_games)),
-    Column("kd", _("K/D"), lambda p: display.ratio(p.kills_air, p.deaths)),
+    Column("kd", _("K/D"), lambda p: display.ratio(p.kills_air, p.lives_lost)),
     Column("survival", _("Survival"), lambda p: display.percent(max(p.sorties - p.deaths, 0), p.sorties)),
     Column("kills_air_pvp", _("Air kills (PvP)"), lambda p: display.num(p.kills_air_pvp)),
     Column("score_air", _("Air score"), lambda p: display.num(p.score_air)),
@@ -310,7 +310,7 @@ AIRCRAFT_COLUMNS: tuple[Column[AircraftListRow], ...] = (
     Column("kills_ground", _("Ground kills"), lambda a: display.num(a.stats.kills_ground)),
     Column("deaths", _("Deaths"), lambda a: display.num(a.stats.deaths)),
     Column("planes_lost", _("Aircraft lost"), lambda a: display.num(a.stats.planes_lost)),
-    Column("kd", _("K/D"), lambda a: display.ratio(a.stats.kills_air, a.stats.deaths)),
+    Column("kd", _("K/D"), lambda a: display.ratio(a.stats.kills_air, a.stats.lives_lost)),
     Column(
         "attack_share",
         _("Share of attack sorties"),

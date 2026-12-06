@@ -1,5 +1,6 @@
 """Player search and profile pages (FR-WEB-3, FR-WEB-4, FR-WEB-13, FR-ADM-3, TD-22). Synthetic data only."""
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -553,3 +554,26 @@ def test_other_totals_are_a_grid_of_label_value_cells(client: Client) -> None:
 
     assert 'class="totals-grid"' in body
     assert body.count("<dt>Takeoffs</dt>") == 1
+
+
+def test_profile_kd_counts_captures_as_lost_lives(client: Client) -> None:
+    """Maintainer 2026-12-06: K/D = air kills / (deaths + captures), as in il2_stats. A pilot captured once with 3
+    air kills and never killed has K/D 3.00, not the dash of a pilot with nothing lost; the per-aircraft table too."""
+    save(
+        mission(
+            (
+                replace(
+                    sortie(0, 1, name="Maverick", kills_air=3, is_plane_lost=True),
+                    is_captured=True,
+                    pilot_status="captured",
+                ),
+                sortie(1, 1, name="Maverick", kills_air=1),
+            )
+        ),
+        meta("2026-09-19_22-34-13", STARTED_AT),
+    )
+
+    body = client.get(f"/players/{player_pk(1)}/").content.decode()
+
+    assert "K/D 4.00" in body
+    assert "K/D —" not in body

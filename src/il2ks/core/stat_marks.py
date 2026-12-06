@@ -127,6 +127,7 @@ class Totals:
     kills_air: int  # air kills only: ground kills include fences and crates (OQ-38)
     kills_ground: int
     flight_time_s: float
+    captures: int = 0  # K/D divides by deaths + captures (maintainer 2026-12-06)
     taxi_accidents: int = 0
     botched_landings: int = 0
     friendly_kills_air: int = 0
@@ -183,7 +184,7 @@ def metric_value(metric: Metric, totals: Totals) -> float | None:
         case "survival":
             return _div(max(totals.sorties - totals.deaths, 0), totals.sorties)
         case "kd":
-            return _div(totals.kills_air, totals.deaths)
+            return _div(totals.kills_air, totals.deaths + totals.captures)
         case "kl":
             return _div(totals.kills_air, totals.planes_lost)
         case "air_per_sortie":

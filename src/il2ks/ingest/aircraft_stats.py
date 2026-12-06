@@ -387,6 +387,7 @@ class _Group:
     kills_air: int
     kills_ground: int
     deaths: int
+    captures: int
     kills_air_pvp: int
     flight_time_s: float
     score_ground_attack: float
@@ -406,6 +407,7 @@ def _sortie_groups(chunk: list[int], tour_ids: list[int] | None) -> list[_Group]
             air=Sum("kills_air"),
             ground=Sum("kills_ground"),
             dead=Count("pk", filter=Q(is_death=True)),
+            captured=Count("pk", filter=Q(is_captured=True)),
             pvp=Sum("kills_air_pvp"),
             flight=Sum("flight_time_s"),
             attack_score=Sum("ground_points", filter=Q(combat_role=CombatRole.ATTACK)),
@@ -424,6 +426,7 @@ def _sortie_groups(chunk: list[int], tour_ids: list[int] | None) -> list[_Group]
             r["air"] or 0,
             r["ground"] or 0,
             r["dead"],
+            r["captured"],
             r["pvp"] or 0,
             float(r["flight"] or 0.0),
             float(r["attack_score"] or 0.0),
@@ -438,6 +441,7 @@ _EFFECTIVENESS_FIELDS = (
     "kills_air",
     "kills_ground",
     "deaths",
+    "captures",
     "kills_air_pvp",
     "flight_time_s",
     "score_ground_attack",

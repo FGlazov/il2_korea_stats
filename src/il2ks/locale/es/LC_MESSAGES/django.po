@@ -938,11 +938,13 @@ msgstr ""
 "piloto sobreviviera, por ejemplo tras saltar en paracaídas."
 
 # llm-draft
-#. Translators: tooltip of the "K/D" column header (kills per death)
-msgid "Air kills divided by deaths, a death being a sortie in which the pilot died. A dash when there are no deaths."
+#. Translators: tooltip of the "K/D" column header (kills per death; a capture counts like a death)
+msgid ""
+"Air kills divided by deaths and captures: the sorties in which the pilot died or was taken prisoner. A dash when "
+"there are none."
 msgstr ""
-"Derribos aéreos divididos entre muertes; una muerte es una salida en la que el piloto murió. Un guion si no hay "
-"muertes."
+"Derribos aéreos divididos entre muertes y capturas: las salidas en las que el piloto murió o cayó prisionero. Un "
+"guion si no hay ninguna."
 
 # llm-draft
 msgid "Air kills in a single sortie."
@@ -5248,7 +5250,7 @@ msgid "Purple"
 msgstr "Morado"
 
 # llm-draft
-#. Translators: column header; player-versus-player air kills per death with this loadout
+#. Translators: column header; player-versus-player air kills per death or capture with this loadout
 msgid "PvP K/D"
 msgstr "K/D en PvP"
 
@@ -8091,8 +8093,8 @@ msgid "air kills per aircraft lost"
 msgstr "derribos aéreos por aeronave perdida"
 
 # llm-draft
-msgid "air kills per death"
-msgstr "derribos aéreos por muerte"
+msgid "air kills per death or capture"
+msgstr "derribos aéreos por muerte o captura"
 
 # llm-draft
 msgid "air start"

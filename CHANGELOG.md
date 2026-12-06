@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.3 (2026-12-06)
+
+K/D now counts a capture like a death. **Run `il2ks rebuild-aggregates` once after the upgrade** so the K/D of the
+loadout and modification tables and the K/D highlights follow for past tours (a new mission refreshes its own tour);
+the player and aircraft pages show the new K/D right away.
+
+- **K/D: air kills per death or capture.** A pilot taken prisoner is out of the fight just like a dead one, so the "D"
+  of K/D now counts both, as il2_stats does. Before, a pilot who was captured three times and never killed had no K/D
+  at all (a dash). This changes K/D everywhere: the player list and profile, the per-aircraft table of a profile, the
+  aircraft list and pages, the "PvP K/D" of the loadout and modification tables, and the K/D highlights (Top 25%, ...).
+  The labels now say "air kills per death or capture". K/L (aircraft lost) and survival are unchanged.
+- The update of the database adds a captures count to the loadout and modification tables; it is filled by the rebuild.
+
 ## 0.8.2 (2026-12-05)
 
 Two new choices in the Windows installer. Nothing to run after the upgrade.
