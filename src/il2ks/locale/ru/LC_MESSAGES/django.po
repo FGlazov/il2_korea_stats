@@ -5688,9 +5688,9 @@ msgid "Share of the sorties flown with bombs or rockets on board, or in a dedica
 msgstr "Доля вылетов с бомбами или ракетами на борту либо на специальном штурмовике, например Ил-10."
 
 # llm-draft
-#. Translators: tooltip of the "Survival" column header
-msgid "Share of the sorties in which the pilot did not die."
-msgstr "Доля вылетов, в которых пилот не погиб."
+#. Translators: tooltip of the "Survival" column header (a captured pilot does not count as survived)
+msgid "Share of the sorties in which the pilot was neither killed nor captured."
+msgstr "Доля вылетов, в которых пилот не погиб и не попал в плен."
 
 # llm-draft
 msgid "Shared kill"
@@ -6009,8 +6009,8 @@ msgstr "Вылетов подряд"
 
 # llm-draft
 #. Translators: tooltip of the "Sorties" column header of a streak table
-msgid "Sorties in a row that the pilot survived."
-msgstr "Вылеты подряд, которые пилот пережил."
+msgid "Sorties in a row that the pilot survived: no death, no capture."
+msgstr "Вылеты подряд, которые пилот пережил: без гибели и без плена."
 
 # llm-draft
 #. Translators: tooltip of the "Aircraft lost" column header of the profile's "Caused by" table
@@ -6061,6 +6061,11 @@ msgstr "Вылеты подряд без гибели и плена. Вылет�
 #. Translators: tooltip of the "Deaths" column header
 msgid "Sorties that ended with the pilot dead."
 msgstr "Вылеты, закончившиеся гибелью пилота."
+
+# llm-draft
+#. Translators: tooltip of the "Captures" column header (the pilot came down alive in enemy territory)
+msgid "Sorties that ended with the pilot taken prisoner: down alive in enemy territory."
+msgstr "Вылеты, закончившиеся пленом: пилот оказался живым на вражеской территории."
 
 # llm-draft
 msgid "Sorties with at least one kill in which the aircraft made a landing badly damaged."
@@ -8389,8 +8394,8 @@ msgid "sorties"
 msgstr "вылеты"
 
 # llm-draft
-msgid "sorties without a death"
-msgstr "вылетов без гибели"
+msgid "sorties without a death or capture"
+msgstr "вылеты без гибели и плена"
 
 # llm-draft
 #, python-format

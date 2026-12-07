@@ -365,3 +365,10 @@ def test_kd_counts_captures_as_lost_lives() -> None:
         sorties=5, deaths=0, planes_lost=1, kills_air=3, kills_ground=0, flight_time_s=0.0, captures=1
     )
     assert metric_value("kd", only_captured) == 3.0
+
+
+def test_survival_counts_captures_as_lost_lives() -> None:
+    """Maintainer 2026-12-07: survival = sorties without a death or a capture, like K/D (a captured pilot is out of
+    the fight like a dead one)."""
+    captured = Totals(sorties=40, deaths=6, planes_lost=10, kills_air=0, kills_ground=0, flight_time_s=0.0, captures=4)
+    assert metric_value("survival", captured) == 0.75

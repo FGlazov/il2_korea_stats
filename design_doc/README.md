@@ -147,3 +147,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-05 (Windows installer: first-install tasks "Start il2ks now" and "Move the game's log files", `/NOSTART`, `/KEEPLOGS`, `il2ks setup --after-archive` (07)).
   2026-12-05 (0.8.2: the installer tasks above, released; no decision changed).
   2026-12-06 (K/D counts captures as well as deaths, like il2_stats [DECIDED] maintainer (02 OQ-38, 06, 16); `captures` on the loadout and mod rows, migration 0014; 0.8.3).
+  2026-12-07 (survival counts captures as well [DECIDED] maintainer; Captures column next to Deaths wherever a K/D is shown (02 OQ-38, 06); 0.8.4).

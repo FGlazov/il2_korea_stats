@@ -577,3 +577,30 @@ def test_profile_kd_counts_captures_as_lost_lives(client: Client) -> None:
 
     assert "K/D 4.00" in body
     assert "K/D —" not in body
+
+
+def test_profile_survival_counts_captures_and_aircraft_table_has_captures(client: Client) -> None:
+    """Maintainer 2026-12-07: a captured sortie is not survived (survival rate and the sorties tile), and the
+    per-aircraft table has a "Captures" column next to "Deaths". 4 sorties, 1 captured -> 75%, not 100%."""
+    save(
+        mission(
+            (
+                replace(
+                    sortie(0, 1, name="Maverick", kills_air=3, is_plane_lost=True),
+                    is_captured=True,
+                    pilot_status="captured",
+                ),
+                sortie(1, 1, name="Maverick"),
+                sortie(2, 1, name="Maverick"),
+                sortie(3, 1, name="Maverick"),
+            )
+        ),
+        meta("2026-09-19_22-34-13", STARTED_AT),
+    )
+
+    response = client.get(f"/players/{player_pk(1)}/")
+    body = response.content.decode()
+
+    assert response.context["survived"] == 3
+    assert "75% survived" in body  # the sorties tile (100% without the capture)
+    assert "sort=-captures" in body or "sort=captures" in body

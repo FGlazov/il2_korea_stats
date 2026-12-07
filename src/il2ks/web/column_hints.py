@@ -62,8 +62,8 @@ HINTS: dict[str, Label] = {
         "The most ground kills in one run of attack sorties without a death or capture. Losing a fighter does not end "
         "it. Every tour starts afresh; this is the best tour."
     ),
-    # Translators: tooltip of the "Survival" column header
-    "survival": _("Share of the sorties in which the pilot did not die."),
+    # Translators: tooltip of the "Survival" column header (a captured pilot does not count as survived)
+    "survival": _("Share of the sorties in which the pilot was neither killed nor captured."),
     # Translators: tooltip of the "Air score" column header
     "score_air": _(
         "Points for air kills (a player is worth more than an AI aircraft) and assists, plus points for flight time "
@@ -196,7 +196,7 @@ HINTS: dict[str, Label] = {
         "are named: 5.4 + 2.7 is 5.4 hits of the first type and 2.7 of the second."
     ),
     # Translators: tooltip of the "Sorties" column header of a streak table
-    "streak_sorties": _("Sorties in a row that the pilot survived."),
+    "streak_sorties": _("Sorties in a row that the pilot survived: no death, no capture."),
     # Translators: tooltip of the "Air kills" column header of a streak table
     "streak_kills": _("Air kills made during the streak."),
     # Translators: tooltip of the "Ground kills" column header of a streak table
@@ -260,6 +260,8 @@ HINTS: dict[str, Label] = {
     "landings": _("Landings in this sortie. An aircraft can land, rearm and fly on."),
     # Translators: tooltip of the "Deaths" column header
     "deaths": _("Sorties that ended with the pilot dead."),
+    # Translators: tooltip of the "Captures" column header (the pilot came down alive in enemy territory)
+    "captures": _("Sorties that ended with the pilot taken prisoner: down alive in enemy territory."),
     # Translators: tooltip of the "Bailouts" column header
     "bailouts": _("Sorties in which the pilot bailed out."),
     # Translators: tooltip of the "Pilots" column header of the aircraft list

@@ -17,13 +17,13 @@ from django.db.models.lookups import GreaterThan
 @dataclass(frozen=True, slots=True)
 class Ratio:
     """`numerator * scale / denominator`, undefined (NULL) while the denominator is 0. `minus` makes the numerator
-    `numerator - minus` clamped at 0 (survival: sorties minus deaths); `plus` adds a column to the denominator (K/D:
-    deaths plus captures)."""
+    `numerator - minus...` clamped at 0 (survival: sorties minus deaths and captures); `plus` adds a column to the
+    denominator (K/D: deaths plus captures)."""
 
     numerator: str
     denominator: str
     scale: float = 1.0
-    minus: str = ""
+    minus: tuple[str, ...] = ()
     plus: str = ""
 
 
@@ -55,11 +55,12 @@ def order_by(spec: SortSpec, sort: str, prefix: str = "") -> Expression | OrderB
             plain = F(prefix + spec)
             return plain.desc() if descending else plain.asc()
         case Ratio():
-            top = (
-                Greatest(F(prefix + spec.numerator) - F(prefix + spec.minus), Value(0))
-                if spec.minus
-                else F(prefix + spec.numerator)
-            )
+            top: F | Greatest = F(prefix + spec.numerator)
+            if spec.minus:
+                lost = sum((F(prefix + m) for m in spec.minus[1:]), F(prefix + spec.minus[0]))
+                top = Greatest(
+                    ExpressionWrapper(F(prefix + spec.numerator) - lost, output_field=IntegerField()), Value(0)
+                )
             if spec.plus:
                 total = ExpressionWrapper(
                     F(prefix + spec.denominator) + F(prefix + spec.plus), output_field=IntegerField()

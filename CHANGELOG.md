@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.4 (2026-12-07)
+
+Survival now counts a capture like a death, as K/D does since 0.8.3, and a Captures column stands next to Deaths.
+**Run `il2ks rebuild-aggregates` once after the upgrade** so the survival highlights (Top 25%, ...) follow; every
+survival rate on the pages changes right away.
+
+- **Survival rate: sorties without a death or capture.** A captured pilot is out of the fight like a dead one, so a
+  captured sortie is no longer "survived". This changes the survival rate on the profile (and the "survived" under the
+  sorties tile), the player list's Survival column, the aircraft list and pages, and the survival highlights. The ironman
+  streaks already ended on a capture; their tooltip now says so too.
+- **New Captures column next to Deaths**, so K/D and survival can be followed from the tables: an optional column on the
+  player list and the aircraft list, and a column in a profile's aircraft table and in the air loadout and modification
+  tables of the aircraft pages. All of them sort.
+- The "Deaths" totals, the "caused by" breakdown and the killboards still count deaths only.
+
+### Templates changed (check your custom/ overrides)
+
+No override contract changed. `players/detail_aircraft.html` and `aircraft/detail.html` have a new Captures column; an
+override without it keeps working but does not show it.
+
 ## 0.8.3 (2026-12-06)
 
 K/D now counts a capture like a death. **Run `il2ks rebuild-aggregates` once after the upgrade** so the K/D of the

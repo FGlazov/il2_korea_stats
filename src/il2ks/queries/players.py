@@ -92,6 +92,7 @@ PLAYER_SORTS: Mapping[str, SortSpec] = {
     "kills_air": "kills_air",
     "kills_ground": "kills_ground",
     "deaths": "deaths",
+    "captures": "captures",
     "last_seen": "last_seen",
     "elo": Computed(_best_elo),
     "streak_kills_air": "streak_kills_air",
@@ -100,7 +101,7 @@ PLAYER_SORTS: Mapping[str, SortSpec] = {
     "elo_prop": Rated("elo_prop", "elo_prop_games"),
     "kd": Ratio("kills_air", "deaths", plus="captures"),
     "kl": Ratio("kills_air", "planes_lost"),
-    "survival": Ratio("sorties", "sorties", minus="deaths"),
+    "survival": Ratio("sorties", "sorties", minus=("deaths", "captures")),
     "kills_air_pvp": "kills_air_pvp",
     "score_air": "score_air",
     "score_ground": "score_ground",
@@ -129,6 +130,7 @@ AIRCRAFT_SORTS: Mapping[str, SortSpec] = {
     "kills_air": "kills_air",
     "kills_ground": "kills_ground",
     "deaths": "deaths",
+    "captures": "captures",
 }
 DEFAULT_AIRCRAFT_SORT = "-sorties"
 

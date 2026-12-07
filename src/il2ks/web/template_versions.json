@@ -1603,8 +1603,8 @@
       }
     },
     "templates/il2ks/aircraft/detail.html": {
-      "version": "1.3",
-      "sha256": "226bfff3d8b191f19cc0a484241d8c95727bf2d93f3c5e42a415fb862a170724",
+      "version": "1.4",
+      "sha256": "a8b59429d09d8dcdf8b6a9a9806e8da7780b0d83576fa29d23fbbfced60563e6",
       "contract": {
         "blocks": [
           "content",
@@ -1706,8 +1706,8 @@
       }
     },
     "templates/il2ks/aircraft/detail_secondary.html": {
-      "version": "1.4",
-      "sha256": "53935b178d430640f432896c52a7cb7a983628c3897cbe9692ef4485a6fd7c6f",
+      "version": "1.5",
+      "sha256": "b1d467d7d0642ef35524e85678cf2e4c9a1224a0d75f10dcff5bb452b5c5f0c7",
       "contract": {
         "filters": [
           "attack_rate",
@@ -3264,8 +3264,8 @@
       }
     },
     "templates/il2ks/players/detail.html": {
-      "version": "1.1",
-      "sha256": "1386c24fa346ce26ae38b169c2927f41adfa365dd7de7808e0f553937e958635",
+      "version": "1.2",
+      "sha256": "dc038ae8bedd426e48d755a2c7b0ce74c4c653589fb7ed15e2810f4812a88707",
       "contract": {
         "blocks": [
           "content",
@@ -3408,8 +3408,8 @@
       }
     },
     "templates/il2ks/players/detail_aircraft.html": {
-      "version": "1.2",
-      "sha256": "127455819431c9419df248ff95b181edebacd830509f4602c56e381fde9331c4",
+      "version": "1.3",
+      "sha256": "83846a096667166ce830451917a1ddcbee935728e3d4c07916650eaf99207beb",
       "contract": {
         "filters": [
           "build_of",
@@ -3710,8 +3710,8 @@
       }
     },
     "templates/il2ks/players/detail_ratios.html": {
-      "version": "1.1",
-      "sha256": "e11cd126a3d481c8ba84ebb440bcf30d41acbc35ccbf42c71408ef0070d1c707",
+      "version": "1.2",
+      "sha256": "ec6834547eab3099d66cdaa934bdcc2c37e4dd4e80748c469af6eba6e2965a74",
       "contract": {
         "filters": [
           "per_hour",

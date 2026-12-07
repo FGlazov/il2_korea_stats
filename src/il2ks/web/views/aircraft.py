@@ -73,7 +73,7 @@ class HitsToDestroy:
 class AircraftRow:
     stats: StatsRow  # `AircraftStats` (all time) or `TourAircraftStats` (the selected tour)
     hits: HitsToDestroy
-    survived: int  # sorties without a death
+    survived: int  # sorties without a death or capture
 
     @property
     def hits_average(self) -> str:
@@ -210,7 +210,7 @@ def aircraft_list(request: HttpRequest) -> HttpResponse:
     sort = resolve_sort(request.GET.get("sort", ""), reads.AIRCRAFT_SORTS, reads.DEFAULT_AIRCRAFT_SORT)
     destroyed = {a.aircraft_id: a for a in ammo_reads.all_aircraft_ammo()}
     rows = [
-        AircraftRow(s, _hits(destroyed.get(s.aircraft_id)), max(s.sorties - s.deaths, 0))
+        AircraftRow(s, _hits(destroyed.get(s.aircraft_id)), max(s.sorties - s.lives_lost, 0))
         for s in reads.stats_list(sort, choice.selected, role)
     ]
     if sort.removeprefix("-") == "aircraft":
@@ -317,7 +317,7 @@ def aircraft_detail(request: HttpRequest, pk: int) -> HttpResponse:
         "stats": stats,
         "tile": tile,
         "aircraft": aircraft,
-        "survived": max(tile.sorties - tile.deaths, 0),
+        "survived": max(tile.sorties - tile.lives_lost, 0),
         "sortie_length": display.duration(tile.flight_time_s / tile.sorties) if tile.sorties else display.DASH,
         "sorties_per_pilot": display.ratio(tile.sorties, tile.pilots, 1),
         "hits": hits,

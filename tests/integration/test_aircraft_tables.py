@@ -215,3 +215,18 @@ def test_the_page_links_of_each_table_end_in_its_own_section_anchor(client: Clie
     for param, anchor in (("page_loadouts", "loadouts"), ("page_mods", "mods")):
         assert f'<section id="{anchor}">' in body
         assert f'href="?tour=all&amp;{param}=2#{anchor}"' in body
+
+
+@pytest.mark.usefixtures("list_every_row")
+def test_air_loadouts_and_mods_have_a_captures_column(client: Client) -> None:
+    """Maintainer 2026-12-07: "PvP K/D" divides by deaths plus captures, so the air loadout table and the mods table
+    show "Captures" next to "Deaths" (sortable); attack loadouts have no K/D and no Captures column."""
+    seed((3, 1, AIR, 0), (2, 2, ATTACK, 0))
+
+    air = section(page(client, "?tour=all&lrole=air_superiority"), "Loadouts", "Modifications")
+    attack = section(page(client, "?tour=all&lrole=attack"), "Loadouts", "Modifications")
+    mods = page(client, "?tour=all").content.decode().split("<h2>Modifications</h2>", 1)[1]
+
+    assert ">Captures</a>" in air
+    assert ">Captures</a>" not in attack
+    assert ">Captures</a>" in mods.split("</table>", 1)[0]

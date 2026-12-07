@@ -5706,9 +5706,9 @@ msgid "Share of the sorties flown with bombs or rockets on board, or in a dedica
 msgstr "Porcentaje de salidas con bombas o cohetes a bordo, o en un avión de ataque específico como el IL-10."
 
 # llm-draft
-#. Translators: tooltip of the "Survival" column header
-msgid "Share of the sorties in which the pilot did not die."
-msgstr "Porcentaje de salidas en las que el piloto no murió."
+#. Translators: tooltip of the "Survival" column header (a captured pilot does not count as survived)
+msgid "Share of the sorties in which the pilot was neither killed nor captured."
+msgstr "Porcentaje de salidas en las que el piloto ni murió ni cayó prisionero."
 
 # llm-draft
 msgid "Shared kill"
@@ -6026,8 +6026,8 @@ msgstr "Salidas seguidas"
 
 # llm-draft
 #. Translators: tooltip of the "Sorties" column header of a streak table
-msgid "Sorties in a row that the pilot survived."
-msgstr "Salidas seguidas que el piloto sobrevivió."
+msgid "Sorties in a row that the pilot survived: no death, no capture."
+msgstr "Salidas seguidas que el piloto sobrevivió: sin muertes ni capturas."
 
 # llm-draft
 #. Translators: tooltip of the "Aircraft lost" column header of the profile's "Caused by" table
@@ -6078,6 +6078,11 @@ msgstr "Salidas seguidas sobrevividas: sin muerte ni captura. Las salidas en las
 #. Translators: tooltip of the "Deaths" column header
 msgid "Sorties that ended with the pilot dead."
 msgstr "Salidas que terminaron con el piloto muerto."
+
+# llm-draft
+#. Translators: tooltip of the "Captures" column header (the pilot came down alive in enemy territory)
+msgid "Sorties that ended with the pilot taken prisoner: down alive in enemy territory."
+msgstr "Salidas que terminaron con el piloto prisionero: en tierra con vida en territorio enemigo."
 
 # llm-draft
 msgid "Sorties with at least one kill in which the aircraft made a landing badly damaged."
@@ -8434,8 +8439,8 @@ msgid "sorties"
 msgstr "salidas"
 
 # llm-draft
-msgid "sorties without a death"
-msgstr "salidas sin muerte"
+msgid "sorties without a death or capture"
+msgstr "salidas sin muerte ni captura"
 
 # llm-draft
 #, python-format

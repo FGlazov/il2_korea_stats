@@ -548,3 +548,36 @@ def test_aircraft_kd_counts_captures_as_lost_lives(client: Client) -> None:
     assert ">2.00<" in html
     assert ">6.00<" not in html
     assert aircraft_order(client, "-kd", "kd") == ["F-86A-5", "MiG-15bis", "IL-10"]
+
+
+def test_player_survival_counts_captures_and_captures_is_a_column(client: Client) -> None:
+    """Maintainer 2026-12-07: survival = sorties without a death or capture; "Captures" is an optional, sortable
+    column next to "Deaths", so K/D and survival can be followed from the table. Pilot1: 10 sorties, 1 death, 3
+    captures -> 60% (90% without the captures); Pilot2: 10 sorties, 2 deaths -> 80%."""
+    make_player(1, deaths=1, captures=3)
+    make_player(2, deaths=2, captures=0)
+
+    html = client.get("/players/?cols=survival,captures").content.decode()
+
+    assert ">60%<" in html
+    assert ">90%<" not in html
+    assert re.search(r'<th[^>]*><a href="[^"]*sort=-?captures[^"]*"', html)
+    assert player_order(client, "-survival", "survival") == ["Pilot2", "Pilot1"]
+    assert player_order(client, "-captures", "captures") == ["Pilot1", "Pilot2"]
+
+
+def test_aircraft_survival_counts_captures_and_captures_is_a_column(client: Client) -> None:
+    """Maintainer 2026-12-07: the aircraft list's survival (a default column) counts captures as well, and "Captures"
+    is an optional, sortable column."""
+    seed_aircraft()
+    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(sorties=10, deaths=1, captures=3)
+    AircraftStats.objects.filter(aircraft__log_name="F-86A-5").update(sorties=10, deaths=2, captures=0)
+    AircraftStats.objects.filter(aircraft__log_name="IL-10").update(sorties=10, deaths=0, captures=0)
+
+    html = client.get(reverse("web:aircraft-list"), {"cols": "captures", "tour": "all"}).content.decode()
+
+    assert ">60%<" in html
+    assert ">90%<" not in html
+    assert re.search(r'<th[^>]*><a href="[^"]*sort=-?captures[^"]*"', html)
+    assert aircraft_order(client, "-survival", "") == ["IL-10", "F-86A-5", "MiG-15bis"]
+    assert aircraft_order(client, "-captures", "captures")[0] == "MiG-15bis"

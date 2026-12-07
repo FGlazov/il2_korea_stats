@@ -5667,9 +5667,9 @@ msgid "Share of the sorties flown with bombs or rockets on board, or in a dedica
 msgstr "Parcela das surtidas voadas com bombas ou foguetes a bordo, ou em um aparelho de ataque dedicado, como o IL-10."
 
 # llm-draft
-#. Translators: tooltip of the "Survival" column header
-msgid "Share of the sorties in which the pilot did not die."
-msgstr "Parcela das surtidas em que o piloto não morreu."
+#. Translators: tooltip of the "Survival" column header (a captured pilot does not count as survived)
+msgid "Share of the sorties in which the pilot was neither killed nor captured."
+msgstr "Parcela das surtidas em que o piloto não morreu nem foi feito prisioneiro."
 
 # llm-draft
 msgid "Shared kill"
@@ -5987,8 +5987,8 @@ msgstr "Surtidas em sequência"
 
 # llm-draft
 #. Translators: tooltip of the "Sorties" column header of a streak table
-msgid "Sorties in a row that the pilot survived."
-msgstr "Surtidas seguidas que o piloto sobreviveu."
+msgid "Sorties in a row that the pilot survived: no death, no capture."
+msgstr "Surtidas seguidas a que o piloto sobreviveu: sem morte nem captura."
 
 # llm-draft
 #. Translators: tooltip of the "Aircraft lost" column header of the profile's "Caused by" table
@@ -6039,6 +6039,11 @@ msgstr "Surtidas sobrevividas em sequência: sem morte, sem captura. Surtidas em
 #. Translators: tooltip of the "Deaths" column header
 msgid "Sorties that ended with the pilot dead."
 msgstr "Surtidas que terminaram com o piloto morto."
+
+# llm-draft
+#. Translators: tooltip of the "Captures" column header (the pilot came down alive in enemy territory)
+msgid "Sorties that ended with the pilot taken prisoner: down alive in enemy territory."
+msgstr "Surtidas que terminaram com o piloto feito prisioneiro: em terra, vivo, em território inimigo."
 
 # llm-draft
 msgid "Sorties with at least one kill in which the aircraft made a landing badly damaged."
@@ -8384,8 +8389,8 @@ msgid "sorties"
 msgstr "surtidas"
 
 # llm-draft
-msgid "sorties without a death"
-msgstr "surtidas sem morte"
+msgid "sorties without a death or capture"
+msgstr "surtidas sem morte nem captura"
 
 # llm-draft
 #, python-format

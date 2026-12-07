@@ -5687,9 +5687,9 @@ msgid "Share of the sorties flown with bombs or rockets on board, or in a dedica
 msgstr "Anteil der Einsätze mit Bomben oder Raketen an Bord oder in einem reinen Erdkampfflugzeug wie der IL-10."
 
 # llm-draft
-#. Translators: tooltip of the "Survival" column header
-msgid "Share of the sorties in which the pilot did not die."
-msgstr "Anteil der Einsätze, in denen der Pilot nicht gestorben ist."
+#. Translators: tooltip of the "Survival" column header (a captured pilot does not count as survived)
+msgid "Share of the sorties in which the pilot was neither killed nor captured."
+msgstr "Anteil der Einsätze, in denen der Pilot weder starb noch in Gefangenschaft geriet."
 
 # llm-draft
 msgid "Shared kill"
@@ -6007,8 +6007,8 @@ msgstr "Einsätze in Folge"
 
 # llm-draft
 #. Translators: tooltip of the "Sorties" column header of a streak table
-msgid "Sorties in a row that the pilot survived."
-msgstr "Aufeinanderfolgende Einsätze, die der Pilot überlebt hat."
+msgid "Sorties in a row that the pilot survived: no death, no capture."
+msgstr "Einsätze in Folge, die der Pilot überlebt hat: kein Tod, keine Gefangennahme."
 
 # llm-draft
 #. Translators: tooltip of the "Aircraft lost" column header of the profile's "Caused by" table
@@ -6059,6 +6059,11 @@ msgstr "Überlebte Einsätze in Folge: kein Tod, keine Gefangennahme. Einsätze 
 #. Translators: tooltip of the "Deaths" column header
 msgid "Sorties that ended with the pilot dead."
 msgstr "Einsätze, die mit dem Tod des Piloten endeten."
+
+# llm-draft
+#. Translators: tooltip of the "Captures" column header (the pilot came down alive in enemy territory)
+msgid "Sorties that ended with the pilot taken prisoner: down alive in enemy territory."
+msgstr "Einsätze, die mit der Gefangennahme des Piloten endeten: lebend im Feindgebiet gelandet."
 
 # llm-draft
 msgid "Sorties with at least one kill in which the aircraft made a landing badly damaged."
@@ -8414,8 +8419,8 @@ msgid "sorties"
 msgstr "Einsätze"
 
 # llm-draft
-msgid "sorties without a death"
-msgstr "Einsätze ohne Tod"
+msgid "sorties without a death or capture"
+msgstr "Einsätze ohne Tod oder Gefangennahme"
 
 # llm-draft
 #, python-format

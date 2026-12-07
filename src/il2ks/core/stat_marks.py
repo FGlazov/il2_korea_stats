@@ -182,7 +182,7 @@ def metric_value(metric: Metric, totals: Totals) -> float | None:
     """The metric for these totals, or None where the page shows a dash (denominator 0)."""
     match metric:
         case "survival":
-            return _div(max(totals.sorties - totals.deaths, 0), totals.sorties)
+            return _div(max(totals.sorties - totals.deaths - totals.captures, 0), totals.sorties)
         case "kd":
             return _div(totals.kills_air, totals.deaths + totals.captures)
         case "kl":

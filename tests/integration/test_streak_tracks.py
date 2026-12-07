@@ -381,14 +381,9 @@ def test_the_streak_columns_sort_the_player_list(client: Client) -> None:
     assert order("-streak_kills_air")[:2] == [pk(2), pk(1)]  # 5 air kills in a run, 2
     assert order("-streak_kills_ground")[:2] == [pk(1), pk(2)]  # 7 ground kills in a run, 2
     assert order("streak_kills_ground")[0] == pk(3)  # none
-    # the old default columns stay available
-    assert [c.key for c in columns.PLAYER_COLUMNS][:5] == [
-        "sorties",
-        "kills_air",
-        "kills_ground",
-        "deaths",
-        "last_seen",
-    ]
+    # the old default columns stay available, first and in their order ("captures" sits next to "deaths", 2026-12-07)
+    keys = [c.key for c in columns.PLAYER_COLUMNS]
+    assert [k for k in keys[:6] if k != "captures"] == ["sorties", "kills_air", "kills_ground", "deaths", "last_seen"]
     assert order("-elo")  # accepted
 
 

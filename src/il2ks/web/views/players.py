@@ -97,7 +97,7 @@ def player_detail(request: HttpRequest, pk: int) -> HttpResponse:
     404 for a missing or hidden player (FR-ADM-3).
 
     Template `il2ks/players/detail.html`. Context: `player`, `names` (PlayerName rows, newest first), `sort` (resolved),
-    `aircraft` (PlayerAircraft rows), `survived` (sorties without a death), `ground` (ground_breakdown),
+    `aircraft` (PlayerAircraft rows), `survived` (sorties without a death or capture), `ground` (ground_breakdown),
     `gunner_only`, `air_active` / `ground_active` (the part has anything to show in this scope; else it collapses to a
     line), `recent` (PlayerSortie rows with mission and aircraft), `elo` (queries.players.EloShown of the scope),
     `pve_kills` / `pve_losses` (web.pve rows of
@@ -150,7 +150,7 @@ def player_detail(request: HttpRequest, pk: int) -> HttpResponse:
         "elo": elo,  # all time: the best tour's rating; in a tour: its final rating (OQ-128)
         "air_active": _air_active(elo, stats),
         "ground_active": _ground_active(stats),
-        "survived": max(stats.sorties - stats.deaths, 0) if stats else 0,
+        "survived": max(stats.sorties - stats.lives_lost, 0) if stats else 0,
         "ground": ground_breakdown(stats) if stats else [],
         "pve_kills": pve.kill_breakdown(stats) if stats else [],
         "pve_losses": pve.loss_breakdown(stats) if stats else [],

@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/aircraft/detail_secondary.html v1.4 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/aircraft/detail_secondary.html v1.5 - copy this line along when you override #}
 {% load i18n il2ks %}{% comment %}
   detail_secondary.html: the figures under the tiles of an aircraft page, in the plain style of the profile's ratios: the
   ratios, the hall of shame and the other totals, so the page has everything the aircraft list offers as a column.
@@ -19,7 +19,7 @@
       <dd>{{ tile.kills_ground|ratio:tile.sorties }}</dd>
       <dt>{% translate "Attack proficiency" %}</dt>
       <dd>{{ tile.score_ground_attack|attack_rate:tile.time_on_target_s }}</dd>
-      <dt>{% translate "Survival rate" %} <small>{% translate "sorties without a death" %}</small></dt>
+      <dt>{% translate "Survival rate" %} <small>{% translate "sorties without a death or capture" %}</small></dt>
       <dd>{{ survived|percent:tile.sorties }}</dd>
     </dl>
   </section>

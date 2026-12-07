@@ -1,9 +1,9 @@
-{# il2ks-template: templates/il2ks/aircraft/detail.html v1.3 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/aircraft/detail.html v1.4 - copy this line along when you override #}
 {% extends "il2ks/base.html" %}{% load i18n static il2ks %}{% comment %}
   One aircraft type (FR-WEB-8, FR-WEB-18). View: il2ks.web.views.aircraft.aircraft_detail.
   Context: stats (AircraftStats, all time: the side badge), tile (the counters of the tiles and the pilot count: the
   selected tour's `TourAircraftStats`, an empty one when nobody flew the type in it, or `stats` for all time), aircraft
-  (GameObject), survived (tile's sorties without a death), sortie_length / sorties_per_pilot (the text of those two
+  (GameObject), survived (tile's sorties without a death or capture), sortie_length / sorties_per_pilot (the text of those two
   figures), hits (HitsToDestroy: kills,
   average, by_ammo (AmmoHits: name, kills, average), mixes / more_mixes (AmmoMixRow: parts (MixPart: name, designation, average), instances, average))), matchups (MatchupTable: rows (Matchup: enemy, kills, losses, rated), best, worst), tours / tour (the scope of the tiles and the matchups), role ("all", "air_superiority", "attack": filters every section with the tour and the modification filter), show_elo / show_ground (which top-pilots tables), intercept, can_intercept (false for the attack role: no toggle), min_encounters, all_fights_url, intercept_url, sort, elo_pilots (PlayerAircraft rows
   with .player and .elo; visible players only), ground_pilots (BoardRow: rank, player, stats, per_hour), ground_first
@@ -181,6 +181,7 @@
             {% else %}
               {% sort_th "kills_air" _("Air kills") current=loadout_sort param="lsort" numeric=True hint="kills_air" %}
               {% sort_th "deaths" _("Deaths") current=loadout_sort param="lsort" numeric=True hint="deaths" %}
+              {% sort_th "captures" _("Captures") current=loadout_sort param="lsort" numeric=True hint="captures" %}
               {# Translators: column header; the sortie-weighted average Elo rating of the pilots who flew this loadout (it reflects their skill, not only the loadout) #}
               {% sort_th "elo" _("Average pilot Elo") current=loadout_sort param="lsort" numeric=True hint="average_elo" %}
               {% sort_th "kills_per_sortie" _("Air kills per sortie") current=loadout_sort param="lsort" numeric=True %}
@@ -202,6 +203,7 @@
               {% else %}
                 <td class="num">{{ p.kills_air|num }}</td>
                 <td class="num">{{ p.deaths|num }}</td>
+                <td class="num">{{ p.captures|num }}</td>
                 <td class="num">{{ row.elo|num }}</td>
                 <td class="num">{{ row.kills_per_sortie|num:2 }}</td>
                 <td class="num">{{ row.kd|num:2 }}</td>
@@ -210,7 +212,7 @@
             {% endwith %}
           {% empty %}
             {% blocktranslate asvar loadouts_empty count n=min_events %}No loadout with at least {{ n }} sortie yet.{% plural %}No loadout with at least {{ n }} sorties yet.{% endblocktranslate %}
-            {% if loadout_role == "attack" %}{% empty_row 5 loadouts_empty %}{% else %}{% empty_row 7 loadouts_empty %}{% endif %}
+            {% if loadout_role == "attack" %}{% empty_row 5 loadouts_empty %}{% else %}{% empty_row 8 loadouts_empty %}{% endif %}
           {% endfor %}
         </tbody>
       </table>
@@ -232,6 +234,7 @@
             {% sort_th "kills_air" _("Air kills") current=mod_sort param="msort" numeric=True hint="kills_air" %}
             {% sort_th "kills_ground" _("Ground kills") current=mod_sort param="msort" numeric=True hint="kills_ground" %}
             {% sort_th "deaths" _("Deaths") current=mod_sort param="msort" numeric=True hint="deaths" %}
+            {% sort_th "captures" _("Captures") current=mod_sort param="msort" numeric=True hint="captures" %}
             {% sort_th "elo" _("Average pilot Elo") current=mod_sort param="msort" numeric=True hint="average_elo" %}
             {% sort_th "kills_per_sortie" _("Air kills per sortie") current=mod_sort param="msort" numeric=True %}
             {% sort_th "kd" _("PvP K/D") current=mod_sort param="msort" numeric=True %}
@@ -247,6 +250,7 @@
               <td class="num">{{ p.kills_air|num }}</td>
               <td class="num">{{ p.kills_ground|num }}</td>
               <td class="num">{{ p.deaths|num }}</td>
+              <td class="num">{{ p.captures|num }}</td>
               <td class="num">{{ row.elo|num }}</td>
               <td class="num">{{ row.kills_per_sortie|num:2 }}</td>
               <td class="num">{{ row.kd|num:2 }}</td>
@@ -255,7 +259,7 @@
             {% endwith %}
           {% empty %}
             {% blocktranslate asvar mods_empty count n=min_events %}No modification set with at least {{ n }} sortie yet.{% plural %}No modification set with at least {{ n }} sorties yet.{% endblocktranslate %}
-            {% empty_row 9 mods_empty %}
+            {% empty_row 10 mods_empty %}
           {% endfor %}
         </tbody>
       </table>
