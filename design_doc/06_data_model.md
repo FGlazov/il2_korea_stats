@@ -219,7 +219,7 @@ PlayerAchievement player, tour (null = all time), key, tier, earned_at, sortie, 
 AchievementHolders tour (null = all time), key, tier, holders, pilots   -- visible pilots holding each tier in the scope and the scope's visible pilots with a sortie in it (the rarity denominator), for the overview, the hover text and the home feed (no counting at request time)
 ActivityDay    day (UTC, unique), missions, sorties, pilots, kills_air   -- FR-WEB-16: the home chart; visible missions only, by start time
 ```
-**Only counters are stored.** Ratios (K/D = kills / (deaths + captures), maintainer 2026-12-06; K/L = kills / planes lost, kills per sortie, kills per flight hour, survival rate = sorties without a death or capture)
+**Only counters are stored.** Ratios (K/D = PvP air kills / (deaths + captures), maintainer 2026-12-06; K/L = PvP air kills / planes lost, PvP air kills per sortie and per flight hour, each also "incl. AI" with `kills_air`, OQ-38, maintainer 2026-12-07; survival rate = sorties without a death or capture)
 are computed at read time from those counters, as model properties or template filters, with divide-by-zero handled (TD-22).
 
 ## Reference and operational tables

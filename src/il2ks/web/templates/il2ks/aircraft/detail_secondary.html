@@ -1,19 +1,28 @@
-{# il2ks-template: templates/il2ks/aircraft/detail_secondary.html v1.5 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/aircraft/detail_secondary.html v1.6 - copy this line along when you override #}
 {% load i18n il2ks %}{% comment %}
   detail_secondary.html: the figures under the tiles of an aircraft page, in the plain style of the profile's ratios: the
-  ratios, the hall of shame and the other totals, so the page has everything the aircraft list offers as a column.
+  ratios, the hall of shame and the other totals, so the page has everything the aircraft list offers as a column. K/D,
+  K/L and the air kill rates count PvP air kills, each with an "incl. AI" line (OQ-38).
   Context: tile (the counters of the selected scope), survived, sortie_length, sorties_per_pilot.
 {% endcomment %}<div class="stat-columns">
   <section>
     <h2 class="stat-columns__title">{% translate "Ratios" %}</h2>
     <dl class="kv kv--compact">
-      <dt>{% translate "K/D" %} <small>{% translate "air kills per death or capture" %}</small></dt>
+      <dt>{% translate "K/D" %} <small>{% translate "PvP air kills per death or capture" %}</small></dt>
+      <dd>{{ tile.kills_air_pvp|ratio:tile.lives_lost }}</dd>
+      <dt>{% translate "K/D incl. AI" %} <small>{% translate "air kills of players and AI per death or capture" %}</small></dt>
       <dd>{{ tile.kills_air|ratio:tile.lives_lost }}</dd>
-      <dt>{% translate "K/L" %} <small>{% translate "air kills per aircraft lost" %}</small></dt>
+      <dt>{% translate "K/L" %} <small>{% translate "PvP air kills per aircraft lost" %}</small></dt>
+      <dd>{{ tile.kills_air_pvp|ratio:tile.planes_lost }}</dd>
+      <dt>{% translate "K/L incl. AI" %} <small>{% translate "air kills of players and AI per aircraft lost" %}</small></dt>
       <dd>{{ tile.kills_air|ratio:tile.planes_lost }}</dd>
-      <dt>{% translate "Air kills per sortie" %}</dt>
+      <dt>{% translate "PvP air kills per sortie" %}</dt>
+      <dd>{{ tile.kills_air_pvp|ratio:tile.sorties }}</dd>
+      <dt>{% translate "Air kills per sortie incl. AI" %}</dt>
       <dd>{{ tile.kills_air|ratio:tile.sorties }}</dd>
-      <dt>{% translate "Air kills per flight hour" %}</dt>
+      <dt>{% translate "PvP air kills per flight hour" %}</dt>
+      <dd>{{ tile.kills_air_pvp|per_hour:tile.flight_time_s }}</dd>
+      <dt>{% translate "Air kills per flight hour incl. AI" %}</dt>
       <dd>{{ tile.kills_air|per_hour:tile.flight_time_s }}</dd>
       <dt>{% translate "Ground kills per sortie" %}</dt>
       <dd>{{ tile.kills_ground|ratio:tile.sorties }}</dd>

@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/aircraft/detail.html v1.4 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/aircraft/detail.html v1.5 - copy this line along when you override #}
 {% extends "il2ks/base.html" %}{% load i18n static il2ks %}{% comment %}
   One aircraft type (FR-WEB-8, FR-WEB-18). View: il2ks.web.views.aircraft.aircraft_detail.
   Context: stats (AircraftStats, all time: the side badge), tile (the counters of the tiles and the pilot count: the
@@ -40,7 +40,7 @@
 
     {% stat_tile tile.flight_time_s|duration _("Flight time") icon="stat/flight-time" %}
 
-    {% blocktranslate with value=tile.kills_air|ratio:tile.lives_lost asvar sub_air %}K/D {{ value }}{% endblocktranslate %}
+    {% blocktranslate with value=tile.kills_air_pvp|ratio:tile.lives_lost asvar sub_air %}K/D {{ value }}{% endblocktranslate %}
     {% stat_tile tile.kills_air|num _("Air kills") sub=sub_air icon="stat/air-kills" %}
 
     {% blocktranslate with value=tile.kills_ground|ratio:tile.sorties asvar sub_ground %}{{ value }} per sortie{% endblocktranslate %}
@@ -48,7 +48,7 @@
 
     {% stat_tile tile.deaths|num _("Deaths") icon="stat/deaths" %}
 
-    {% blocktranslate with value=tile.kills_air|ratio:tile.planes_lost asvar sub_lost %}K/L {{ value }}{% endblocktranslate %}
+    {% blocktranslate with value=tile.kills_air_pvp|ratio:tile.planes_lost asvar sub_lost %}K/L {{ value }}{% endblocktranslate %}
     {% stat_tile tile.planes_lost|num _("Aircraft lost") sub=sub_lost icon="stat/planes-lost" %}
 
     {% if tile.elo_games %}
@@ -184,7 +184,7 @@
               {% sort_th "captures" _("Captures") current=loadout_sort param="lsort" numeric=True hint="captures" %}
               {# Translators: column header; the sortie-weighted average Elo rating of the pilots who flew this loadout (it reflects their skill, not only the loadout) #}
               {% sort_th "elo" _("Average pilot Elo") current=loadout_sort param="lsort" numeric=True hint="average_elo" %}
-              {% sort_th "kills_per_sortie" _("Air kills per sortie") current=loadout_sort param="lsort" numeric=True %}
+              {% sort_th "kills_per_sortie" _("PvP air kills per sortie") current=loadout_sort param="lsort" numeric=True %}
               {# Translators: column header; player-versus-player air kills per death or capture with this loadout #}
               {% sort_th "kd" _("PvP K/D") current=loadout_sort param="lsort" numeric=True %}
             {% endif %}
@@ -236,7 +236,7 @@
             {% sort_th "deaths" _("Deaths") current=mod_sort param="msort" numeric=True hint="deaths" %}
             {% sort_th "captures" _("Captures") current=mod_sort param="msort" numeric=True hint="captures" %}
             {% sort_th "elo" _("Average pilot Elo") current=mod_sort param="msort" numeric=True hint="average_elo" %}
-            {% sort_th "kills_per_sortie" _("Air kills per sortie") current=mod_sort param="msort" numeric=True %}
+            {% sort_th "kills_per_sortie" _("PvP air kills per sortie") current=mod_sort param="msort" numeric=True %}
             {% sort_th "kd" _("PvP K/D") current=mod_sort param="msort" numeric=True %}
             {% sort_th "ground_hour" _("Attack proficiency") current=mod_sort param="msort" numeric=True hint="ground_hour" %}
           </tr>

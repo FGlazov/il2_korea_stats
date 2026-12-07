@@ -79,6 +79,7 @@ def test_every_registered_description_is_plain_text_and_every_optional_column_re
         "ground_hour",
         "planes_lost",
     }
+    described |= {"kd_all", "kl_all", "kills_per_hour", "kills_per_hour_all"}  # OQ-38: PvP and incl. AI
     described |= {"assists", "assists_air", "assists_ground", "accuracy", "accuracy_air", "accuracy_ground"}
     described |= {"friendly_kills_air", "friendly_kills_ground", "damage_taken", "time_on_target"}
     for registry in registries:

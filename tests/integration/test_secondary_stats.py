@@ -124,7 +124,7 @@ def test_a_running_mission_shows_no_end_time(client: Client) -> None:
 def test_the_aircraft_page_shows_ratios_shame_and_totals_plainly(client: Client) -> None:
     incidents()
     body = get(client, aircraft_url("MiG-15bis"))
-    assert list(section(body, "Ratios"))[:2] == ["K/D", "K/L"]
+    assert list(section(body, "Ratios"))[:4] == ["K/D", "K/D incl. AI", "K/L", "K/L incl. AI"]  # OQ-38: PvP, then all
     assert section(body, "Hall of shame") == {
         "Taxi/takeoff accidents": "1 16.67%",
         "Botched landings": "2 33.33%",
@@ -154,7 +154,8 @@ PLAYER_LABELS: dict[str, str | None] = {
 }
 AIRCRAFT_LABELS: dict[str, str | None] = {
     "attack_share": "Attack sorties",
-    "kills_per_hour": "Air kills per flight hour",
+    "kills_per_hour": "PvP air kills per flight hour",
+    "kills_per_hour_all": "Air kills per flight hour incl. AI",
     "accuracy_air": None,
     "accuracy_ground": None,
 }

@@ -924,24 +924,6 @@ msgid "Air kills by victim"
 msgstr "Abates aéreos por tipo de alvo"
 
 # llm-draft
-#. Translators: tooltip of the "K/L" column header (kills per loss); a "loss" is a lost aircraft
-msgid ""
-"Air kills divided by aircraft lost. Unlike K/D it also counts aircraft lost when the pilot survived, for example "
-"after a bailout."
-msgstr ""
-"Abates aéreos divididos pelos aviões perdidos. Ao contrário do K/D, também conta os aviões perdidos em que o piloto "
-"sobreviveu, por exemplo após saltar de paraquedas."
-
-# llm-draft
-#. Translators: tooltip of the "K/D" column header (kills per death; a capture counts like a death)
-msgid ""
-"Air kills divided by deaths and captures: the sorties in which the pilot died or was taken prisoner. A dash when "
-"there are none."
-msgstr ""
-"Abates aéreos divididos pelas mortes e capturas: as surtidas em que o piloto morreu ou foi feito prisioneiro. Um "
-"traço se não houver nenhuma."
-
-# llm-draft
 msgid "Air kills in a single sortie."
 msgstr "Abates aéreos em uma única surtida."
 
@@ -967,20 +949,20 @@ msgid "Air kills over your career, all sorties together."
 msgstr "Abates aéreos ao longo da sua carreira, todas as surtidas juntas."
 
 # llm-draft
-msgid "Air kills per flight hour"
-msgstr "Abates aéreos por hora de voo"
+msgid "Air kills per flight hour incl. AI"
+msgstr "Abates aéreos por hora de voo, incl. IA"
 
 # llm-draft
-msgid "Air kills per sortie"
-msgstr "Abates aéreos por surtida"
+msgid "Air kills per sortie incl. AI"
+msgstr "Abates aéreos por surtida, incl. IA"
 
 # llm-draft
 msgid "Air kills within two minutes in one sortie: a double, a triple, a quad."
 msgstr "Abates aéreos em até dois minutos numa mesma surtida: um duplo, um triplo, um quádruplo."
 
 # llm-draft
-msgid "Air kills/h"
-msgstr "Abates aéreos/h"
+msgid "Air kills/h incl. AI"
+msgstr "Abates aéreos/h, incl. IA"
 
 # llm-draft
 #, python-format
@@ -1111,6 +1093,33 @@ msgid "Aircraft destroyed or lost, including those where the pilot survived, for
 msgstr "Aviões destruídos ou perdidos, incluindo aqueles em que o piloto sobreviveu, por exemplo saltando de paraquedas."
 
 # llm-draft
+#. Translators: tooltip of the "K/L" column header (kills per loss); a "loss" is a lost aircraft; PvP = player
+#. versus player
+msgid ""
+"Aircraft flown by other players that were shot down, divided by aircraft lost to any cause. Unlike K/D it also counts"
+" aircraft lost when the pilot survived, for example after a bailout. AI aircraft are not counted."
+msgstr ""
+"Aeronaves pilotadas por outros jogadores que foram abatidas, divididas pelas aeronaves perdidas por qualquer causa. "
+"Ao contrário do K/D, também conta aeronaves perdidas quando o piloto sobreviveu, por exemplo após saltar de "
+"paraquedas. Aeronaves da IA não contam."
+
+# llm-draft
+#. Translators: tooltip of the "K/D" column header (kills per death; a capture counts like a death)
+msgid ""
+"Aircraft flown by other players that were shot down, divided by deaths and captures: the sorties in which the pilot "
+"died or was taken prisoner, whatever the cause. AI aircraft are not counted. A dash when there are no deaths or "
+"captures."
+msgstr ""
+"Aeronaves pilotadas por outros jogadores que foram abatidas, divididas por mortes e capturas: as surtidas em que o "
+"piloto morreu ou foi feito prisioneiro, seja qual for a causa. Aeronaves da IA não contam. Um traço enquanto não "
+"houver mortes nem capturas."
+
+# llm-draft
+#. Translators: tooltip of the "PvP air kills/h" column header of the aircraft list
+msgid "Aircraft flown by other players that were shot down, per hour in the air."
+msgstr "Aeronaves pilotadas por outros jogadores que foram abatidas, por hora de voo."
+
+# llm-draft
 #. Translators: tooltip of the "Air kills (PvP)" column header
 msgid "Aircraft flown by other players that were shot down."
 msgstr "Aeronaves pilotadas por outros jogadores que foram abatidas."
@@ -1138,9 +1147,9 @@ msgid "Aircraft shot down most"
 msgstr "Aviões mais derrubados"
 
 # llm-draft
-#. Translators: tooltip of the "Air kills/h" column header of the aircraft list
-msgid "Aircraft shot down per hour in the air."
-msgstr "Aeronaves abatidas por hora de voo."
+#. Translators: tooltip of the "Air kills/h incl. AI" column header of the aircraft list
+msgid "Aircraft shot down per hour in the air, AI aircraft included."
+msgstr "Aeronaves abatidas por hora de voo, incluindo as da IA."
 
 # llm-draft
 #. Translators: tooltip of the "Air kills" column header
@@ -3621,6 +3630,10 @@ msgid "K/D %(value)s"
 msgstr "K/D %(value)s"
 
 # llm-draft
+msgid "K/D incl. AI"
+msgstr "K/D incl. IA"
+
+# llm-draft
 msgid "K/L"
 msgstr "K/L"
 
@@ -3628,6 +3641,10 @@ msgstr "K/L"
 #, python-format
 msgid "K/L %(value)s"
 msgstr "K/L %(value)s"
+
+# llm-draft
+msgid "K/L incl. AI"
+msgstr "K/L incl. IA"
 
 # llm-draft
 #, python-format
@@ -3831,6 +3848,16 @@ msgstr "Diz a lenda que a pista tem uma marca no formato do avião deste piloto.
 # llm-draft
 msgid "Light mode"
 msgstr "Modo claro"
+
+# llm-draft
+#. Translators: tooltip of the "K/D incl. AI" column header; AI = aircraft flown by the computer
+msgid "Like K/D, but with AI aircraft shot down counted as well."
+msgstr "Como o K/D, mas contando também as aeronaves da IA abatidas."
+
+# llm-draft
+#. Translators: tooltip of the "K/L incl. AI" column header; AI = aircraft flown by the computer
+msgid "Like K/L, but with AI aircraft shot down counted as well."
+msgstr "Como o K/L, mas contando também as aeronaves da IA abatidas."
 
 # llm-draft
 msgid "Limping Home"
@@ -5214,6 +5241,26 @@ msgstr "Roxo"
 #. Translators: column header; player-versus-player air kills per death or capture with this loadout
 msgid "PvP K/D"
 msgstr "K/D em PvP"
+
+# llm-draft
+msgid "PvP air kills per aircraft lost"
+msgstr "abates aéreos em PvP por aeronave perdida"
+
+# llm-draft
+msgid "PvP air kills per death or capture"
+msgstr "abates aéreos em PvP por morte ou captura"
+
+# llm-draft
+msgid "PvP air kills per flight hour"
+msgstr "Abates aéreos em PvP por hora de voo"
+
+# llm-draft
+msgid "PvP air kills per sortie"
+msgstr "Abates aéreos em PvP por surtida"
+
+# llm-draft
+msgid "PvP air kills/h"
+msgstr "Abates aéreos em PvP/h"
 
 msgid "Quicker than the kettle in the ready room. The tea is still brewing."
 msgstr "Mais rápido que a chaleira da sala de prontidão. O chá nem terminou de passar."
@@ -8044,12 +8091,12 @@ msgid "after the pilot left the server"
 msgstr "depois que o piloto saiu do servidor"
 
 # llm-draft
-msgid "air kills per aircraft lost"
-msgstr "abates aéreos por aeronave perdida"
+msgid "air kills of players and AI per aircraft lost"
+msgstr "abates aéreos de jogadores e IA por aeronave perdida"
 
 # llm-draft
-msgid "air kills per death or capture"
-msgstr "abates aéreos por morte ou captura"
+msgid "air kills of players and AI per death or capture"
+msgstr "abates aéreos de jogadores e IA por morte ou captura"
 
 # llm-draft
 msgid "air start"

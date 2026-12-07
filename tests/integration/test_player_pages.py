@@ -1,5 +1,6 @@
 """Player search and profile pages (FR-WEB-3, FR-WEB-4, FR-WEB-13, FR-ADM-3, TD-22). Synthetic data only."""
 
+import re
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
@@ -563,11 +564,11 @@ def test_profile_kd_counts_captures_as_lost_lives(client: Client) -> None:
         mission(
             (
                 replace(
-                    sortie(0, 1, name="Maverick", kills_air=3, is_plane_lost=True),
+                    sortie(0, 1, name="Maverick", kills_air=3, kills_air_pvp=3, is_plane_lost=True),
                     is_captured=True,
                     pilot_status="captured",
                 ),
-                sortie(1, 1, name="Maverick", kills_air=1),
+                sortie(1, 1, name="Maverick", kills_air=1, kills_air_pvp=1),
             )
         ),
         meta("2026-09-19_22-34-13", STARTED_AT),
@@ -604,3 +605,34 @@ def test_profile_survival_counts_captures_and_aircraft_table_has_captures(client
     assert response.context["survived"] == 3
     assert "75% survived" in body  # the sorties tile (100% without the capture)
     assert "sort=-captures" in body or "sort=captures" in body
+
+
+def test_profile_kill_ratios_count_pvp_kills_with_ai_twins(client: Client) -> None:
+    """OQ-38 (applied 2026-12-07): the profile's K/D, K/L and air kills per sortie and hour count PvP air kills only
+    (the tiles and the per-aircraft table too); the ratio list adds an "incl. AI" line under each. 4 air kills, 2 of
+    them AI aircraft, 1 death in 2 sorties: K/D 2.00, incl. AI 4.00."""
+    save(
+        mission(
+            (
+                sortie(0, 1, name="Maverick", kills_air=3, kills_air_pvp=1, kills_air_ai=2, is_death=True),
+                sortie(1, 1, name="Maverick", kills_air=1, kills_air_pvp=1),
+            )
+        ),
+        meta("2026-09-19_22-34-13", STARTED_AT),
+    )
+
+    body = client.get(f"/players/{player_pk(1)}/").content.decode()
+    ratios = body[body.index("air kills per death") - 200 :]
+
+    assert "K/D 2.00" in body
+    assert "K/D 4.00" not in body
+    for label in (
+        "K/D incl. AI",
+        "K/L incl. AI",
+        "Air kills per sortie incl. AI",
+        "Air kills per flight hour incl. AI",
+    ):
+        assert label in ratios, label
+    assert re.search(r"K/D incl\. AI.*?<dd>4\.00", ratios, re.S)
+    assert re.search(r"PvP air kills per sortie.*?<dd>1\.00", ratios, re.S)
+    assert re.search(r"Air kills per sortie incl\. AI.*?<dd>2\.00", ratios, re.S)

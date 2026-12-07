@@ -205,7 +205,12 @@ loss_cause    = none      if nothing was lost
               = self      otherwise (terrain, overstress, collision with nobody to blame, abandoned aircraft)
 is_death      = died or disconnect death
 is_captured   = alive, not forced, and the pilot's bailout / ground-exit / last landing position lies in an enabled influence area
-                (AType 13/14, 2D polygons) of another non-neutral coalition
+                (AType 13/14, 2D polygons) of another non-neutral coalition, and in no enabled area of the own coalition or of
+                nobody (neutral, or a country outside CNTRS): an overlap of the two sides is contested ground and a neutral
+                area no-man's land, neither is a capture [DECIDED] maintainer 2026-12-07 (Advance to the North and No Guts No
+                Glory draw overlaps: 83 of 772 captures in the September 2026 samples, none on Yalu Express; before, an overlap
+                was a capture at depth 0). Outside every area (the 6-16 km strip between the sides on the September missions)
+                is no capture either, as before.
 captured_depth_m = captured: the horizontal distance from that position to the nearest edge of an enabled area of the pilot's own
                 coalition, so how far behind the front; null when the own side has no area. The sortie page shows it as "7.2 km inside
                 enemy territory" (miles for BLUFOR, like altitudes; OQ-135). [PROPOSED] 2026-12-05 (maintainer asked for the line)

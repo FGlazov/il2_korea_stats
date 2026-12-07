@@ -56,6 +56,7 @@ def seed(marks: MarkRules = ONE) -> None:
             i,
             i + 1,
             kills_air=i,
+            kills_air_pvp=i,
             is_death=(i + 1) % 5 == 0,
             is_plane_lost=(i + 1) % 5 == 0,
             outcome="shot_down" if (i + 1) % 5 == 0 else "landed",

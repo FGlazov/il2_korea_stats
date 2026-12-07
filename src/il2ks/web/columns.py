@@ -93,7 +93,7 @@ PLAYER_DEFAULT_COLUMNS: tuple[Column[Player], ...] = (
         _("Attack proficiency"),
         lambda p: display.per_hour(p.score_ground_attack, p.time_on_target_s, 1),
     ),
-    Column("kl", _("K/L"), lambda p: display.ratio(p.kills_air, p.planes_lost)),
+    Column("kl", _("K/L"), lambda p: display.ratio(p.kills_air_pvp, p.planes_lost)),
     Column(
         "streak_kills_air",
         _("Longest kill streak"),
@@ -115,7 +115,9 @@ PLAYER_COLUMNS: tuple[Column[Player], ...] = (
     Column("last_seen", _("Last seen"), lambda p: display.time_element(p.last_seen, "date")),
     Column("elo_jet", _("Elo (jet)"), lambda p: _elo(p.elo_jet, p.elo_jet_games)),
     Column("elo_prop", _("Elo (prop)"), lambda p: _elo(p.elo_prop, p.elo_prop_games)),
-    Column("kd", _("K/D"), lambda p: display.ratio(p.kills_air, p.lives_lost)),
+    Column("kd", _("K/D"), lambda p: display.ratio(p.kills_air_pvp, p.lives_lost)),
+    Column("kd_all", _("K/D incl. AI"), lambda p: display.ratio(p.kills_air, p.lives_lost)),
+    Column("kl_all", _("K/L incl. AI"), lambda p: display.ratio(p.kills_air, p.planes_lost)),
     Column("survival", _("Survival"), lambda p: display.percent(max(p.sorties - p.lives_lost, 0), p.sorties)),
     Column("kills_air_pvp", _("Air kills (PvP)"), lambda p: display.num(p.kills_air_pvp)),
     Column("score_air", _("Air score"), lambda p: display.num(p.score_air)),
@@ -312,7 +314,9 @@ AIRCRAFT_COLUMNS: tuple[Column[AircraftListRow], ...] = (
     Column("deaths", _("Deaths"), lambda a: display.num(a.stats.deaths)),
     Column("captures", _("Captures"), lambda a: display.num(a.stats.captures)),
     Column("planes_lost", _("Aircraft lost"), lambda a: display.num(a.stats.planes_lost)),
-    Column("kd", _("K/D"), lambda a: display.ratio(a.stats.kills_air, a.stats.lives_lost)),
+    Column("kd", _("K/D"), lambda a: display.ratio(a.stats.kills_air_pvp, a.stats.lives_lost)),
+    Column("kd_all", _("K/D incl. AI"), lambda a: display.ratio(a.stats.kills_air, a.stats.lives_lost)),
+    Column("kl_all", _("K/L incl. AI"), lambda a: display.ratio(a.stats.kills_air, a.stats.planes_lost)),
     Column(
         "attack_share",
         _("Share of attack sorties"),
@@ -330,7 +334,14 @@ AIRCRAFT_COLUMNS: tuple[Column[AircraftListRow], ...] = (
         sortable=False,
     ),
     Column("kills_air_pvp", _("Air kills (PvP)"), lambda a: display.num(a.stats.kills_air_pvp)),
-    Column("kills_per_hour", _("Air kills/h"), lambda a: display.per_hour(a.stats.kills_air, a.stats.flight_time_s)),
+    Column(
+        "kills_per_hour", _("PvP air kills/h"), lambda a: display.per_hour(a.stats.kills_air_pvp, a.stats.flight_time_s)
+    ),
+    Column(
+        "kills_per_hour_all",
+        _("Air kills/h incl. AI"),
+        lambda a: display.per_hour(a.stats.kills_air, a.stats.flight_time_s),
+    ),
     Column("assists", _("Assists"), lambda a: display.num(a.stats.assists)),
     Column("bailouts", _("Bailouts"), lambda a: display.num(a.stats.bailouts)),
     Column("friendly_kills_air", _("Friendly-fire air kills"), lambda a: display.num(a.stats.friendly_kills_air)),

@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/aircraft/list.html v3.0 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/aircraft/list.html v3.1 - copy this line along when you override #}
 {% extends "il2ks/base.html" %}{% load i18n static il2ks %}{% comment %}
   Aircraft (FR-WEB-8, FR-WEB-18): one row per aircraft type flown in the selected tour (?tour=, default the current
   tour, `all` = all time; context tours / tour), sortable with ?sort= (a whitelist in the view). View:
@@ -48,7 +48,7 @@
                 </span></td>
                 <td class="num">{{ stats.sorties|num }}</td>
                 <td class="num">{{ row.elo_text }}</td>
-                <td class="num">{{ stats.kills_air|ratio:stats.planes_lost }}</td>
+                <td class="num">{{ stats.kills_air_pvp|ratio:stats.planes_lost }}</td>
                 <td class="num">{{ row.survived|percent:stats.sorties }}</td>
                 <td class="num">{{ stats.score_ground_attack|attack_rate:stats.time_on_target_s }}</td>
                 {% for column in columns %}<td class="num">{{ column|cell:row }}</td>{% endfor %}

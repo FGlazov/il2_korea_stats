@@ -62,7 +62,7 @@ AIRCRAFT_SORTS: Mapping[str, SortSpec] = {
     "aircraft": "aircraft__display_name",
     "sorties": "sorties",
     "elo": Rated("elo", "elo_games"),
-    "kl": Ratio("kills_air", "planes_lost"),
+    "kl": Ratio("kills_air_pvp", "planes_lost"),  # PvP air kills (OQ-38); the `_all` twins count AI kills too
     "survival": Ratio("sorties", "sorties", minus=("deaths", "captures")),
     "ground_hour": Ratio("score_ground_attack", "time_on_target_s", scale=3600.0),
     "pilots": "pilots",
@@ -72,7 +72,9 @@ AIRCRAFT_SORTS: Mapping[str, SortSpec] = {
     "deaths": "deaths",
     "captures": "captures",
     "planes_lost": "planes_lost",
-    "kd": Ratio("kills_air", "deaths", plus="captures"),
+    "kd": Ratio("kills_air_pvp", "deaths", plus="captures"),
+    "kd_all": Ratio("kills_air", "deaths", plus="captures"),
+    "kl_all": Ratio("kills_air", "planes_lost"),
     "attack_share": Ratio("attack_sorties", "sorties"),
     "kills_air_pvp": "kills_air_pvp",
     "assists": "assists",
@@ -85,7 +87,8 @@ AIRCRAFT_SORTS: Mapping[str, SortSpec] = {
     "score_air": "score_air",
     "score_ground": "score_ground",
     "sortie_length": Ratio("flight_time_s", "sorties"),
-    "kills_per_hour": Ratio("kills_air", "flight_time_s", scale=3600.0),
+    "kills_per_hour": Ratio("kills_air_pvp", "flight_time_s", scale=3600.0),
+    "kills_per_hour_all": Ratio("kills_air", "flight_time_s", scale=3600.0),
     "sorties_per_pilot": Ratio("sorties", "pilots"),
     "accuracy": Ratio("accuracy_hits", "accuracy_rounds"),
     "accuracy_air": Ratio("accuracy_air_hits", "accuracy_air_rounds"),
@@ -384,9 +387,9 @@ type EffectivenessRow = AircraftPayload | AircraftMods
 
 @dataclass(frozen=True, slots=True)
 class Measures:
-    """The effectiveness measures of one row (None = a dash): average pilot Elo, air kills per sortie, K/D (PvP air
-    kills per death or capture, a row without either counting its kills) for air superiority; ground score per hour on
-    target for attack."""
+    """The effectiveness measures of one row (None = a dash): average pilot Elo, PvP air kills per sortie and K/D (PvP
+    air kills per death or capture, a row without either counting its kills; OQ-38) for air superiority; ground score
+    per hour on target for attack."""
 
     elo: float | None = None
     kills_per_sortie: float | None = None
@@ -401,7 +404,7 @@ def measures_of(row: EffectivenessRow, rules: LeaderboardConfig) -> Measures:
     if row.combat_role == AircraftRole.AIR_SUPERIORITY:
         if row.sorties < max(rules.min_air_superiority_sorties, 1):
             return Measures()
-        return Measures(row.elo_avg, row.kills_air / row.sorties, row.kills_air_pvp / max(row.lives_lost, 1))
+        return Measures(row.elo_avg, row.kills_air_pvp / row.sorties, row.kills_air_pvp / max(row.lives_lost, 1))
     if row.combat_role == AircraftRole.ATTACK:
         enough = row.sorties >= max(rules.min_attack_sorties, 1) and row.time_on_target_s >= max(
             rules.min_time_on_target_minutes * 60.0, 1.0

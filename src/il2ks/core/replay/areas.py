@@ -46,16 +46,20 @@ def point_in_polygon(x: float, z: float, polygon: tuple[tuple[float, float], ...
 
 
 def on_enemy_territory(pos: Pos, coalition: int, areas: list[Area]) -> bool:
-    """Inside an enabled area of another (non-neutral) coalition.
+    """Inside an enabled area of another (non-neutral) coalition, and not inside an enabled area of the own coalition
+    or of nobody (neutral, or a country outside `CNTRS`): an overlap is contested ground and a neutral area no-man's
+    land, neither is a capture (maintainer 2026-12-07). Outside every area is no capture either.
 
-    # Derived from il2_stats (MIT), see NOTICE: Object.is_on_enemy_territory
+    # Derived from il2_stats (MIT), see NOTICE: Object.is_on_enemy_territory (the overlap and neutral rules are ours)
     """
+    enemy = False
     for area in areas:
-        if not area.enabled or area.coalition in (None, 0, coalition):
+        if not area.enabled or not point_in_polygon(pos.x, pos.z, area.boundary):
             continue
-        if point_in_polygon(pos.x, pos.z, area.boundary):
-            return True
-    return False
+        if area.coalition in (None, 0, coalition):
+            return False
+        enemy = True
+    return enemy
 
 
 def _segment_distance(x: float, z: float, a: tuple[float, float], b: tuple[float, float]) -> float:

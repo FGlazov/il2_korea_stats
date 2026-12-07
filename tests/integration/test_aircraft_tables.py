@@ -150,7 +150,7 @@ def test_a_single_role_page_has_no_tab_and_follows_the_role(client: Client) -> N
 @pytest.mark.usefixtures("list_every_row")
 def test_each_mode_shows_only_its_columns(client: Client) -> None:
     seed((3, 1, AIR, 0), (2, 2, ATTACK, 0))
-    air_only = ("Air kills", "Average pilot Elo", "Air kills per sortie", "PvP K/D")
+    air_only = ("Air kills", "Average pilot Elo", "PvP air kills per sortie", "PvP K/D")
     attack_only = ("Ground kills", "Attack proficiency")
 
     air = section(page(client, "?tour=all&lrole=air_superiority"), "Loadouts", "Modifications")

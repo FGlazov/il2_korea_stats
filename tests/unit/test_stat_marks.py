@@ -68,7 +68,9 @@ def test_unsorted_input_is_fine() -> None:
 
 
 # --- metrics -------------------------------------------------------------------------------------------------------
-TOTALS = Totals(sorties=40, deaths=10, planes_lost=8, kills_air=20, kills_ground=60, flight_time_s=7200.0)
+TOTALS = Totals(
+    sorties=40, deaths=10, planes_lost=8, kills_air=20, kills_ground=60, flight_time_s=7200.0, kills_air_pvp=20
+)
 
 
 def test_metric_values_follow_the_page_ratios() -> None:
@@ -359,10 +361,19 @@ def test_sortie_mark_tag_names_the_tier_and_the_population() -> None:
 def test_kd_counts_captures_as_lost_lives() -> None:
     """Maintainer 2026-12-06: K/D = air kills / (deaths + captures), as in il2_stats; a pilot only ever captured has a
     K/D, not a dash."""
-    captured = Totals(sorties=40, deaths=2, planes_lost=8, kills_air=12, kills_ground=0, flight_time_s=0.0, captures=4)
+    captured = Totals(
+        sorties=40,
+        deaths=2,
+        planes_lost=8,
+        kills_air=12,
+        kills_ground=0,
+        flight_time_s=0.0,
+        captures=4,
+        kills_air_pvp=12,
+    )
     assert metric_value("kd", captured) == 2.0
     only_captured = Totals(
-        sorties=5, deaths=0, planes_lost=1, kills_air=3, kills_ground=0, flight_time_s=0.0, captures=1
+        sorties=5, deaths=0, planes_lost=1, kills_air=3, kills_ground=0, flight_time_s=0.0, captures=1, kills_air_pvp=3
     )
     assert metric_value("kd", only_captured) == 3.0
 
@@ -372,3 +383,28 @@ def test_survival_counts_captures_as_lost_lives() -> None:
     the fight like a dead one)."""
     captured = Totals(sorties=40, deaths=6, planes_lost=10, kills_air=0, kills_ground=0, flight_time_s=0.0, captures=4)
     assert metric_value("survival", captured) == 0.75
+
+
+def test_kill_ratios_count_pvp_kills_and_the_twins_count_ai_kills_too() -> None:
+    """OQ-38 (maintainer 2026-10-03, applied 2026-12-07): K/D, K/L and air kills per sortie and per hour count PvP air
+    kills only; each has an "incl. AI" twin with every air kill. Both divide by the same deaths, losses and time: a
+    death to an AI or to flak still counts in the PvP K/D."""
+    mixed = Totals(
+        sorties=40,
+        deaths=8,
+        planes_lost=10,
+        kills_air=30,
+        kills_ground=0,
+        flight_time_s=7200.0,
+        captures=2,
+        kills_air_pvp=10,
+    )
+    assert metric_value("kd", mixed) == 1.0
+    assert metric_value("kd_all", mixed) == 3.0
+    assert metric_value("kl", mixed) == 1.0
+    assert metric_value("kl_all", mixed) == 3.0
+    assert metric_value("air_per_sortie", mixed) == 0.25
+    assert metric_value("air_per_sortie_all", mixed) == 0.75
+    assert metric_value("air_per_hour", mixed) == 5.0
+    assert metric_value("air_per_hour_all", mixed) == 15.0
+    assert {"kd_all", "kl_all", "air_per_sortie_all", "air_per_hour_all"} <= set(METRICS)

@@ -69,6 +69,7 @@ def seed_players() -> dict[str, Player]:
         "a": make_player(
             1,
             kills_air=8,
+            kills_air_pvp=8,
             deaths=2,
             planes_lost=4,
             elo_jet=1700.0,
@@ -80,6 +81,7 @@ def seed_players() -> dict[str, Player]:
         "b": make_player(
             2,
             kills_air=3,
+            kills_air_pvp=3,
             deaths=3,
             planes_lost=3,
             elo_jet=1450.0,
@@ -88,7 +90,7 @@ def seed_players() -> dict[str, Player]:
             score_ground_attack=3600.0,
             score_ground=4000.0,
         ),
-        "c": make_player(3, kills_air=5, deaths=0, planes_lost=0, elo_jet=1500.0, elo_jet_games=0),
+        "c": make_player(3, kills_air=5, kills_air_pvp=5, deaths=0, planes_lost=0, elo_jet=1500.0, elo_jet_games=0),
         "d": make_player(4, sorties=0),
     }
 
@@ -420,7 +422,9 @@ def test_aircraft_columns_sort_with_undefined_ratios_last(client: Client) -> Non
     AircraftStats.objects.filter(aircraft__log_name="IL-10").update(
         time_on_target_s=3600.0, score_ground_attack=500.0, flight_time_s=0.0
     )
-    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(flight_time_s=7200.0, kills_air=4)
+    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(
+        flight_time_s=7200.0, kills_air=4, kills_air_pvp=4
+    )
 
     # air kills per flight hour: MiG 2/h; the Sabre has kills_air 0 -> 0/h; the Il-10 has no flight time -> undefined
     assert aircraft_order(client, "-kills_per_hour", "kills_per_hour")[0] == "MiG-15bis"
@@ -435,10 +439,10 @@ def test_aircraft_ratio_columns_sort_from_the_counters(client: Client) -> None:
     denominator is undefined and sorts last in both directions."""
     seed_aircraft()
     AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(
-        kills_air=4, deaths=3, planes_lost=1, sorties=4, attack_sorties=0
+        kills_air=4, kills_air_pvp=4, deaths=3, planes_lost=1, sorties=4, attack_sorties=0
     )
     AircraftStats.objects.filter(aircraft__log_name="F-86A-5").update(
-        kills_air=3, deaths=1, planes_lost=0, sorties=2, attack_sorties=1
+        kills_air=3, kills_air_pvp=3, deaths=1, planes_lost=0, sorties=2, attack_sorties=1
     )
     # Il-10: deaths 0 and planes_lost 0 -> K/D and K/L undefined
     assert aircraft_order(client, "-kd", "") == ["F-86A-5", "MiG-15bis", "IL-10"]  # 3.0, 2.0, undefined
@@ -525,9 +529,9 @@ def test_every_sortie_column_is_sortable_and_sorts_both_ways(client: Client) -> 
 def test_player_kd_counts_captures_as_lost_lives(client: Client) -> None:
     """Maintainer 2026-12-06: K/D = air kills / (deaths + captures), as in il2_stats. Pilot1: 6 / (1 + 2) = 2.00 (6.00
     without the captures), Pilot2: 5 / 2 = 2.50; Pilot3 was only captured, so its K/D is defined."""
-    make_player(1, kills_air=6, deaths=1, captures=2)
-    make_player(2, kills_air=5, deaths=2)
-    make_player(3, kills_air=1, deaths=0, captures=1)
+    make_player(1, kills_air=6, kills_air_pvp=6, deaths=1, captures=2)
+    make_player(2, kills_air=5, kills_air_pvp=5, deaths=2)
+    make_player(3, kills_air=1, kills_air_pvp=1, deaths=0, captures=1)
 
     html = client.get("/players/?cols=kd").content.decode()
 
@@ -539,9 +543,13 @@ def test_player_kd_counts_captures_as_lost_lives(client: Client) -> None:
 def test_aircraft_kd_counts_captures_as_lost_lives(client: Client) -> None:
     """Maintainer 2026-12-06: the aircraft list's K/D also divides by deaths plus captures."""
     seed_aircraft()
-    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(kills_air=6, deaths=1, captures=2, sorties=4)
-    AircraftStats.objects.filter(aircraft__log_name="F-86A-5").update(kills_air=5, deaths=2, captures=0, sorties=4)
-    AircraftStats.objects.filter(aircraft__log_name="IL-10").update(kills_air=0, deaths=0, captures=0)
+    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(
+        kills_air=6, kills_air_pvp=6, deaths=1, captures=2, sorties=4
+    )
+    AircraftStats.objects.filter(aircraft__log_name="F-86A-5").update(
+        kills_air=5, kills_air_pvp=5, deaths=2, captures=0, sorties=4
+    )
+    AircraftStats.objects.filter(aircraft__log_name="IL-10").update(kills_air=0, kills_air_pvp=0, deaths=0, captures=0)
 
     html = client.get(reverse("web:aircraft-list"), {"cols": "kd", "tour": "all"}).content.decode()
 
@@ -581,3 +589,49 @@ def test_aircraft_survival_counts_captures_and_captures_is_a_column(client: Clie
     assert re.search(r'<th[^>]*><a href="[^"]*sort=-?captures[^"]*"', html)
     assert aircraft_order(client, "-survival", "") == ["IL-10", "F-86A-5", "MiG-15bis"]
     assert aircraft_order(client, "-captures", "captures")[0] == "MiG-15bis"
+
+
+def test_player_kill_ratios_count_pvp_kills_with_ai_twins(client: Client) -> None:
+    """OQ-38 (applied 2026-12-07): the player list's K/D and K/L count PvP air kills only; "K/D incl. AI" and "K/L incl.
+    AI" are optional, sortable twins with every air kill. Both divide by every death, capture and loss.
+    Pilot1: 2 PvP of 10 kills, 2 deaths, 4 lost -> K/D 1.00, incl. AI 5.00; K/L 0.50, incl. AI 2.50.
+    Pilot2: 6 PvP of 6 kills, 3 deaths, 3 lost -> K/D 2.00 both ways; K/L 2.00 both ways."""
+    make_player(1, kills_air=10, kills_air_pvp=2, kills_air_ai=8, deaths=2, planes_lost=4)
+    make_player(2, kills_air=6, kills_air_pvp=6, deaths=3, planes_lost=3)
+
+    html = client.get("/players/?cols=kd,kd_all,kl_all").content.decode()
+
+    assert ">1.00<" in html
+    assert ">5.00<" in html
+    assert ">0.50<" in html
+    assert ">2.50<" in html
+    assert re.search(r'<th[^>]*><a href="[^"]*sort=-?kd_all[^"]*"', html)
+    assert re.search(r'<th[^>]*><a href="[^"]*sort=-?kl_all[^"]*"', html)
+    assert player_order(client, "-kd", "kd") == ["Pilot2", "Pilot1"]
+    assert player_order(client, "-kd_all", "kd_all") == ["Pilot1", "Pilot2"]
+    assert player_order(client, "-kl", "") == ["Pilot2", "Pilot1"]  # K/L is a default column
+    assert player_order(client, "-kl_all", "kl_all") == ["Pilot1", "Pilot2"]
+
+
+def test_aircraft_kill_ratios_count_pvp_kills_with_ai_twins(client: Client) -> None:
+    """OQ-38 (applied 2026-12-07): the aircraft list's K/D, K/L and air kills per hour count PvP air kills only, with
+    sortable "incl. AI" twins. MiG: 1 PvP of 9 kills; Sabre: 4 PvP of 4 kills; same deaths, losses and hours."""
+    seed_aircraft()
+    shared = {"deaths": 2, "captures": 0, "planes_lost": 2, "sorties": 4, "flight_time_s": 7200.0}
+    AircraftStats.objects.filter(aircraft__log_name="MiG-15bis").update(kills_air=9, kills_air_pvp=1, **shared)
+    AircraftStats.objects.filter(aircraft__log_name="F-86A-5").update(kills_air=4, kills_air_pvp=4, **shared)
+
+    html = client.get(
+        reverse("web:aircraft-list"), {"cols": "kd,kd_all,kl_all,kills_per_hour,kills_per_hour_all", "tour": "all"}
+    ).content.decode()
+
+    assert ">0.50<" in html  # MiG K/D
+    assert ">4.50<" in html  # MiG K/D incl. AI
+    for key in ("kd_all", "kl_all", "kills_per_hour_all"):
+        assert re.search(rf'<th[^>]*><a href="[^"]*sort=-?{key}[^"]*"', html), key
+    assert aircraft_order(client, "-kd", "kd")[:2] == ["F-86A-5", "MiG-15bis"]
+    assert aircraft_order(client, "-kd_all", "kd_all")[:2] == ["MiG-15bis", "F-86A-5"]
+    assert aircraft_order(client, "-kl", "")[:2] == ["F-86A-5", "MiG-15bis"]  # K/L is a default column
+    assert aircraft_order(client, "-kl_all", "kl_all")[:2] == ["MiG-15bis", "F-86A-5"]
+    assert aircraft_order(client, "-kills_per_hour", "kills_per_hour")[:2] == ["F-86A-5", "MiG-15bis"]
+    assert aircraft_order(client, "-kills_per_hour_all", "kills_per_hour_all")[:2] == ["MiG-15bis", "F-86A-5"]

@@ -465,3 +465,33 @@ def test_loadout_kd_counts_captures_as_lost_lives(client: Client) -> None:
     )
     assert (stored.kills_air_pvp, stored.deaths, stored.captures) == (4, 1, 1)
     assert loadouts_of(client, "F-86A-5")["Payload 1"].kd == pytest.approx(2.0)
+
+
+def test_loadout_kills_per_sortie_counts_pvp_kills(client: Client) -> None:
+    """OQ-38 (applied 2026-12-07): the loadout and mod tables' air kills per sortie counts PvP air kills, like the
+    "PvP K/D" next to it. Sabre pilot 5 adds an air superiority sortie on "Payload 1" with 2 AI kills and no PvP kill:
+    the loadout's kills per sortie drops from 1/3 (1 PvP kill in 3 sorties) to 1/4, the AI kills don't count."""
+    history()
+    save(
+        mission(
+            (
+                sortie(
+                    0,
+                    5,
+                    aircraft_type="F-86A-5",
+                    coalition=2,
+                    payload_id=1,
+                    combat_role=AIR,
+                    kills_air=2,
+                    kills_air_pvp=0,
+                ),
+            ),
+            (),
+        ),
+        meta("2026-10-30_22-00-00", OCTOBER + timedelta(days=1)),
+    )
+
+    air = loadouts_of(client, "F-86A-5")["Payload 1"]
+
+    assert (air.payload.sorties, air.payload.kills_air, air.payload.kills_air_pvp) == (4, 3, 1)
+    assert air.kills_per_sortie == pytest.approx(1 / 4)

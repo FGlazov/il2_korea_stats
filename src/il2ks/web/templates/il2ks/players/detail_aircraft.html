@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/players/detail_aircraft.html v1.3 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/players/detail_aircraft.html v1.4 - copy this line along when you override #}
 {% load i18n il2ks il2ks_boards %}{% comment %}
   detail_aircraft.html: the per-aircraft table from PlayerAircraft, sortable with ?sort= (a whitelist in the view). It is the
   page's one results_region, so the sort links swap just this table with htmx. Each row links to the player's sortie
@@ -32,8 +32,8 @@
               <td class="num">{{ row.kills_ground|num }}</td>
               <td class="num">{{ row.deaths|num }}</td>
               <td class="num">{{ row.captures|num }}</td>
-              <td class="num">{{ row.kills_air|ratio:row.lives_lost }}</td>
-              <td class="num">{{ row.kills_air|ratio:row.planes_lost }}</td>
+              <td class="num">{{ row.kills_air_pvp|ratio:row.lives_lost }}</td>
+              <td class="num">{{ row.kills_air_pvp|ratio:row.planes_lost }}</td>
             </tr>
             {% if role == "all" %}{% with build=builds|build_of:row.aircraft_id %}{% include "il2ks/players/detail_aircraft_build.html" %}{% endwith %}{% endif %}
           {% empty %}

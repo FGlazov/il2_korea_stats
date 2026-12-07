@@ -99,8 +99,10 @@ PLAYER_SORTS: Mapping[str, SortSpec] = {
     "streak_kills_ground": "streak_kills_ground",
     "elo_jet": Rated("elo_jet", "elo_jet_games"),
     "elo_prop": Rated("elo_prop", "elo_prop_games"),
-    "kd": Ratio("kills_air", "deaths", plus="captures"),
-    "kl": Ratio("kills_air", "planes_lost"),
+    "kd": Ratio("kills_air_pvp", "deaths", plus="captures"),  # PvP air kills (OQ-38); `kd_all`: incl. AI
+    "kd_all": Ratio("kills_air", "deaths", plus="captures"),
+    "kl": Ratio("kills_air_pvp", "planes_lost"),
+    "kl_all": Ratio("kills_air", "planes_lost"),
     "survival": Ratio("sorties", "sorties", minus=("deaths", "captures")),
     "kills_air_pvp": "kills_air_pvp",
     "score_air": "score_air",

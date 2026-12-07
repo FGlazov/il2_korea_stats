@@ -42,16 +42,22 @@ HINTS: dict[str, Label] = {
         "never lost to that aircraft, and shows a dash while kills plus losses are fewer than 10: too few for a "
         "reliable ratio."
     ),
-    # Translators: tooltip of the "K/L" column header (kills per loss); a "loss" is a lost aircraft
+    # Translators: tooltip of the "K/L" column header (kills per loss); a "loss" is a lost aircraft; PvP = player
+    # versus player
     "kl": _(
-        "Air kills divided by aircraft lost. Unlike K/D it also counts aircraft lost when the pilot survived, for "
-        "example after a bailout."
+        "Aircraft flown by other players that were shot down, divided by aircraft lost to any cause. Unlike K/D it "
+        "also counts aircraft lost when the pilot survived, for example after a bailout. AI aircraft are not counted."
     ),
+    # Translators: tooltip of the "K/L incl. AI" column header; AI = aircraft flown by the computer
+    "kl_all": _("Like K/L, but with AI aircraft shot down counted as well."),
     # Translators: tooltip of the "K/D" column header (kills per death; a capture counts like a death)
     "kd": _(
-        "Air kills divided by deaths and captures: the sorties in which the pilot died or was taken prisoner. A dash "
-        "when there are none."
+        "Aircraft flown by other players that were shot down, divided by deaths and captures: the sorties in which "
+        "the pilot died or was taken prisoner, whatever the cause. AI aircraft are not counted. A dash when there are "
+        "no deaths or captures."
     ),
+    # Translators: tooltip of the "K/D incl. AI" column header; AI = aircraft flown by the computer
+    "kd_all": _("Like K/D, but with AI aircraft shot down counted as well."),
     # Translators: tooltip of the "Longest kill streak" column header of the player list (air ironman run)
     "streak_kills_air": _(
         "The most air kills in one run of air sorties without a death or capture. Losing a ground attacker does not "
@@ -266,8 +272,10 @@ HINTS: dict[str, Label] = {
     "bailouts": _("Sorties in which the pilot bailed out."),
     # Translators: tooltip of the "Pilots" column header of the aircraft list
     "pilots": _("Different pilots who flew this aircraft."),
-    # Translators: tooltip of the "Air kills/h" column header of the aircraft list
-    "kills_per_hour": _("Aircraft shot down per hour in the air."),
+    # Translators: tooltip of the "PvP air kills/h" column header of the aircraft list
+    "kills_per_hour": _("Aircraft flown by other players that were shot down, per hour in the air."),
+    # Translators: tooltip of the "Air kills/h incl. AI" column header of the aircraft list
+    "kills_per_hour_all": _("Aircraft shot down per hour in the air, AI aircraft included."),
     # Translators: tooltip of the "Sorties per pilot" column header of the aircraft list
     "sorties_per_pilot": _("Average number of sorties each pilot flew in this aircraft."),
     # Translators: tooltip of the "Sorties per pilot" column header of the mission list

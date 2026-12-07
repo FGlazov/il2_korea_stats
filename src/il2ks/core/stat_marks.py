@@ -8,6 +8,8 @@ the shape.
 
 Rules:
 - A ratio counts for the population only when it is defined (K/D needs a death, per-hour needs flight time).
+- K/D, K/L and air kills per sortie and per hour count PvP air kills (OQ-38); each has an `_all` twin ("incl. AI")
+  with every air kill. Both divide by every death, capture, loss and flight hour, whatever caused them.
 - Bands, by the value against the stored percentiles, the best tier a value reaches: `top1` above p99 (the best 1%),
   `top5` above p95, `top10` above p90, `top25` above p75, nothing else (2026-10-05: the 5% and 1% tiers were added).
   Strictly above: with ties at a threshold nobody gets a mark they would share with half the field, so the claim
@@ -37,9 +39,13 @@ from typing import Final, Literal
 type Metric = Literal[
     "survival",
     "kd",
+    "kd_all",
     "kl",
+    "kl_all",
     "air_per_sortie",
+    "air_per_sortie_all",
     "air_per_hour",
+    "air_per_hour_all",
     "ground_per_sortie",
     "taxi_per_sortie",
     "botched_per_sortie",
@@ -60,9 +66,13 @@ type SortieMetric = Literal["air_kills", "ground_kills"]
 METRICS: Final[tuple[Metric, ...]] = (
     "survival",
     "kd",
+    "kd_all",
     "kl",
+    "kl_all",
     "air_per_sortie",
+    "air_per_sortie_all",
     "air_per_hour",
+    "air_per_hour_all",
     "ground_per_sortie",
     "taxi_per_sortie",
     "botched_per_sortie",
@@ -124,7 +134,7 @@ class Totals:
     sorties: int
     deaths: int
     planes_lost: int
-    kills_air: int  # air kills only: ground kills include fences and crates (OQ-38)
+    kills_air: int  # every air kill, players and AI (the "incl. AI" twins); ground kills include fences (OQ-38)
     kills_ground: int
     flight_time_s: float
     captures: int = 0  # K/D divides by deaths + captures (maintainer 2026-12-06)
@@ -145,6 +155,7 @@ class Totals:
     kills_tank_attack: int = 0  # tanks destroyed in attack sorties
     attack_sorties: int = 0
     sorties_underdog: int = 0  # counted sorties flown for the side with fewer pilots spawned in (OQ-134)
+    kills_air_pvp: int = 0  # air kills of player aircraft: K/D, K/L and air kills per sortie and hour (OQ-38)
 
 
 type Unit = Literal["sorties", "games", "seconds", "flight_seconds"]
@@ -184,12 +195,20 @@ def metric_value(metric: Metric, totals: Totals) -> float | None:
         case "survival":
             return _div(max(totals.sorties - totals.deaths - totals.captures, 0), totals.sorties)
         case "kd":
+            return _div(totals.kills_air_pvp, totals.deaths + totals.captures)
+        case "kd_all":
             return _div(totals.kills_air, totals.deaths + totals.captures)
         case "kl":
+            return _div(totals.kills_air_pvp, totals.planes_lost)
+        case "kl_all":
             return _div(totals.kills_air, totals.planes_lost)
         case "air_per_sortie":
+            return _div(totals.kills_air_pvp, totals.sorties)
+        case "air_per_sortie_all":
             return _div(totals.kills_air, totals.sorties)
         case "air_per_hour":
+            return _div(totals.kills_air_pvp * SECONDS_PER_HOUR, totals.flight_time_s)
+        case "air_per_hour_all":
             return _div(totals.kills_air * SECONDS_PER_HOUR, totals.flight_time_s)
         case "ground_per_sortie":
             return _div(totals.kills_ground, totals.sorties)

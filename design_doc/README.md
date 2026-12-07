@@ -148,3 +148,5 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-05 (0.8.2: the installer tasks above, released; no decision changed).
   2026-12-06 (K/D counts captures as well as deaths, like il2_stats [DECIDED] maintainer (02 OQ-38, 06, 16); `captures` on the loadout and mod rows, migration 0014; 0.8.3).
   2026-12-07 (survival counts captures as well [DECIDED] maintainer; Captures column next to Deaths wherever a K/D is shown (02 OQ-38, 06); 0.8.4).
+  2026-12-07 (OQ-38 applied: K/D, K/L, air kills per sortie and per hour count PvP air kills, denominators unchanged; "incl. AI" twins as ratio lines, optional columns and stat marks [DECIDED] maintainer (02, 06, 16); 0.8.5).
+  2026-12-07 (no capture where the two sides' areas overlap or inside an area of nobody; the gap between the sides stays no capture [DECIDED] maintainer (13); 0.8.5).

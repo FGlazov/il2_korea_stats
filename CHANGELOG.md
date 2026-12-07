@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.8.5 (2026-12-07)
+
+K/D, K/L and air kills per sortie and per hour now count only kills of aircraft flown by players, as the design always
+intended. Each also has a twin "incl. AI" that counts AI aircraft too. A pilot who comes down where the two sides'
+areas overlap, or in an area that belongs to nobody, is no longer captured.
+
+**Run `il2ks reprocess --all` once after the upgrade** (or press **Reprocess all missions** on the admin's Ingestion
+status page). It applies the capture rule to the missions you already have and recomputes the highlights (Top 25%, ...)
+of the ratios. If you only want the ratio highlights, `il2ks rebuild-aggregates` is faster; the ratios themselves
+change on the pages right away.
+
+- **K/D, K/L, air kills per sortie and air kills per flight hour count PvP kills.** This changes the profile (the tiles,
+  the ratio list and the aircraft table), the player list, the aircraft list and pages, and the air kills per sortie in
+  the loadout and modification tables (their K/D was PvP already). Only the kills change: deaths, captures, aircraft
+  lost and flight hours still count whatever caused them, so a death to an AI or to flak still lowers the K/D.
+- **New "incl. AI" twins** with every air kill: a line under each of the four ratios on the profile and the aircraft
+  pages, with its own highlight; optional, sortable columns "K/D incl. AI" and "K/L incl. AI" on the player list and the
+  aircraft list, and "Air kills/h incl. AI" on the aircraft list. The aircraft list's "Air kills/h" is now
+  "PvP air kills/h".
+- Unchanged, AI kills included: the "Air kills" totals, interception per hour and its board, scores, medals and streaks.
+- **No capture on contested or unowned ground.** Some missions draw the two sides' areas overlapping ("Advance to the
+  North" and "No Guts No Glory", for example: 83 of 772 captures in our September 2026 sample logs). A pilot who bails
+  out, climbs out or lands where the enemy's area overlaps their own side's is no longer captured (before, they were, at
+  "0.0 km inside enemy territory"), nor is one inside an area that belongs to no side. The strip between the two sides
+  that neither area covers was never a capture and still isn't.
+
+### Templates changed (check your custom/ overrides)
+
+No override contract changed. An override of `players/detail_ratios.html` or `aircraft/detail_secondary.html` keeps
+working but shows the old all-kills figures without the "incl. AI" lines; the tiles, the profile's aircraft table, the
+aircraft list and the loadout tables changed which counter they divide.
+
 ## 0.8.4 (2026-12-07)
 
 Survival now counts a capture like a death, as K/D does since 0.8.3, and a Captures column stands next to Deaths.

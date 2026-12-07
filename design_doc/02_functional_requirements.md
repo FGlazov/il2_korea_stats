@@ -184,6 +184,16 @@ people ask). The main use case is **a player reviewing their sortie**.
   same "lives lost" as the ironman streaks. A **Captures** column stands next to every "Deaths" column that sits beside a
   K/D (player list and aircraft list as optional columns, the profile's per-aircraft table, the air loadout and mod tables),
   so the ratios can be followed. The "Deaths" totals, the PvE "caused by" breakdown and the killboards stay deaths only.
+  **Applied everywhere, with "incl. AI" twins** (`[DECIDED]`, maintainer 2026-12-07; the code had drifted to every air kill):
+  K/D, K/L, air kills per sortie and air kills per flight hour count PvP air kills (`kills_air_pvp`) on the profile (tiles,
+  ratio list, per-aircraft table), the player list, the aircraft list and page, the loadout and mod tables, and in their
+  stat marks. Only the kills change: the denominators stay every death, capture, loss and flight hour, whatever caused them
+  (a death to an AI or to flak counts). Each of the four has a twin **"... incl. AI"** with every air kill: a line under it in
+  the profile's and the aircraft page's ratio lists, an optional sortable column (player list: K/D and K/L incl. AI; aircraft
+  list: those and air kills per hour incl. AI) and its own stat mark (`kd_all`, `kl_all`, `air_per_sortie_all`,
+  `air_per_hour_all`). Tiles and the per-aircraft table show the PvP figure only. Unchanged, AI kills included: interception
+  per hour and its board, the "Air kills" totals, the score, achievements and streak kills, the per-tour kills chart, the PvE
+  breakdown; Elo was PvP only already.
 - **Hidden players (OQ-40):** the anonymised "Hidden player" row on mission pages and online now stays (FR-ADM-3 reads that way).
 - **Local times (OQ-42..44):** use **locale-native** date/time formats (the browser's `Intl` default for the page language), not ISO-like.
   The zone is named once in the footer only; don't repeat it in headers. Date-only values use the viewer's local date. With tours,

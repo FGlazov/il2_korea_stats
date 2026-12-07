@@ -1,16 +1,26 @@
-{# il2ks-template: templates/il2ks/players/detail_ratios.html v1.2 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/players/detail_ratios.html v1.3 - copy this line along when you override #}
 {% load i18n il2ks %}{% comment %}
   detail_ratios.html: ratios from the stored counters (TD-22); the dash appears where the denominator is 0.
-  Air-to-air ratios only; K/D and K/L count air kills. The ground kills per sortie moved to detail_ground_scores.html. Context: stats (the player, or their PlayerTour row with ?tour=), survived.
+  Air-to-air ratios only; K/D, K/L and the kill rates count PvP air kills, each with an "incl. AI" line that counts every
+  air kill (OQ-38). The ground kills per sortie moved to detail_ground_scores.html. Context: stats (the player, or their
+  PlayerTour row with ?tour=), survived.
 {% endcomment %}<dl class="kv kv--compact">
-  <dt>{% translate "K/D" %} <small>{% translate "air kills per death or capture" %}</small></dt>
-  <dd>{{ stats.kills_air|ratio:stats.lives_lost }}{% stat_mark "kd" %}</dd>
-  <dt>{% translate "K/L" %} <small>{% translate "air kills per aircraft lost" %}</small></dt>
-  <dd>{{ stats.kills_air|ratio:stats.planes_lost }}{% stat_mark "kl" %}</dd>
-  <dt>{% translate "Air kills per sortie" %}</dt>
-  <dd>{{ stats.kills_air|ratio:stats.sorties }}{% stat_mark "air_per_sortie" %}</dd>
-  <dt>{% translate "Air kills per flight hour" %}</dt>
-  <dd>{{ stats.kills_air|per_hour:stats.flight_time_s }}{% stat_mark "air_per_hour" %}</dd>
+  <dt>{% translate "K/D" %} <small>{% translate "PvP air kills per death or capture" %}</small></dt>
+  <dd>{{ stats.kills_air_pvp|ratio:stats.lives_lost }}{% stat_mark "kd" %}</dd>
+  <dt>{% translate "K/D incl. AI" %} <small>{% translate "air kills of players and AI per death or capture" %}</small></dt>
+  <dd>{{ stats.kills_air|ratio:stats.lives_lost }}{% stat_mark "kd_all" %}</dd>
+  <dt>{% translate "K/L" %} <small>{% translate "PvP air kills per aircraft lost" %}</small></dt>
+  <dd>{{ stats.kills_air_pvp|ratio:stats.planes_lost }}{% stat_mark "kl" %}</dd>
+  <dt>{% translate "K/L incl. AI" %} <small>{% translate "air kills of players and AI per aircraft lost" %}</small></dt>
+  <dd>{{ stats.kills_air|ratio:stats.planes_lost }}{% stat_mark "kl_all" %}</dd>
+  <dt>{% translate "PvP air kills per sortie" %}</dt>
+  <dd>{{ stats.kills_air_pvp|ratio:stats.sorties }}{% stat_mark "air_per_sortie" %}</dd>
+  <dt>{% translate "Air kills per sortie incl. AI" %}</dt>
+  <dd>{{ stats.kills_air|ratio:stats.sorties }}{% stat_mark "air_per_sortie_all" %}</dd>
+  <dt>{% translate "PvP air kills per flight hour" %}</dt>
+  <dd>{{ stats.kills_air_pvp|per_hour:stats.flight_time_s }}{% stat_mark "air_per_hour" %}</dd>
+  <dt>{% translate "Air kills per flight hour incl. AI" %}</dt>
+  <dd>{{ stats.kills_air|per_hour:stats.flight_time_s }}{% stat_mark "air_per_hour_all" %}</dd>
   <dt>{% translate "Survival rate" %} <small>{% translate "sorties without a death or capture" %}</small></dt>
   <dd>{{ survived|percent:stats.sorties }}{% stat_mark "survival" %}</dd>
 </dl>{% stat_mark_note %}

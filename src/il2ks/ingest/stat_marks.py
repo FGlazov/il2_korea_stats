@@ -38,6 +38,7 @@ _FIELDS = (
     "captures",
     "planes_lost",
     "kills_air",
+    "kills_air_pvp",
     "kills_ground",
     "flight_time_s",
     "taxi_accidents",

@@ -85,3 +85,36 @@ def test_distance_to_friendly_territory() -> None:
     disabled = Area(coalition=2, enabled=False, boundary=SQUARE)
     enemy = Area(coalition=1, enabled=True, boundary=SQUARE)
     assert distance_to_friendly_territory(Pos(15_000.0, 0.0, 10_000.0), 2, [disabled, enemy]) is None
+
+
+def test_an_overlap_with_own_territory_is_not_a_capture() -> None:
+    """Maintainer 2026-12-07: where the enemy's area overlaps the pilot's own (Advance to the North, No Guts No Glory),
+    the ground is contested, not enemy territory: no capture."""
+    sc = _bailout_scenario(area_country=501)
+    sc.area(2, 601, ((10_000.0, 8_000.0), (14_000.0, 8_000.0), (14_000.0, 12_000.0), (10_000.0, 12_000.0)))
+    a = by_acct(sc.result(), 1)
+    assert (a.is_captured, a.pilot_status) == (False, "healthy")
+    assert a.captured_depth_m is None
+
+
+def test_an_area_owned_by_nobody_is_not_a_capture() -> None:
+    """Maintainer 2026-12-07: a neutral area (country 0, coalition 0) on top of an enemy one is no-man's land: no
+    capture."""
+    sc = _bailout_scenario(area_country=501)
+    sc.area(2, 0, SQUARE)
+    a = by_acct(sc.result(), 1)
+    assert (a.is_captured, a.pilot_status) == (False, "healthy")
+
+
+def test_the_gap_between_the_sides_is_not_a_capture() -> None:
+    """The strip between the two sides' areas that neither side owns (6 to 16 km wide on the September 2026 sample
+    missions) is no-man's land: no capture, as before."""
+    sc = Scenario()
+    sc.area(1, 501, ((20_000.0, 0.0), (40_000.0, 0.0), (40_000.0, 20_000.0), (20_000.0, 20_000.0)))
+    sc.area(2, 601, ((0.0, 0.0), (8_000.0, 0.0), (8_000.0, 20_000.0), (0.0, 20_000.0)))
+    sc.fly_a()
+    sc.end(110, 0, 101)
+    sc.remove_bot(110, 101, CHUTE)  # x 10 500: between the two areas
+    sc.kill(110.5, -1, 100)
+    a = by_acct(sc.result(), 1)
+    assert (a.is_captured, a.pilot_status) == (False, "healthy")
