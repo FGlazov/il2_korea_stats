@@ -289,7 +289,9 @@ class LiveTracker:
         if self._running is not None:
             self._flush_pending(self._running)  # work owed to level 2 is not dropped with the old replay
         delay_ticks = round(self._cfg.live.delay_minutes * 60 * TICKS_PER_SECOND)
-        replay = LiveReplay(self.catalog, effective_config(self._cfg).replay, delay_ticks=delay_ticks)
+        replay = LiveReplay(
+            self.catalog, effective_config(self._cfg).replay, delay_ticks=delay_ticks, mission_uid=mission.mission_uid
+        )
         self._running = _Running(mission.mission_uid, PartTail(), replay, resolved.started_at)
 
     def _stop(self) -> None:

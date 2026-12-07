@@ -283,8 +283,8 @@ class Scenario:
     def fly_b(self) -> None:
         self.fly(200, 201, 2, aircraft_type="MiG-15bis", country=501)
 
-    def result(self, rules: ReplayRules | None = None) -> MissionResult:
-        return run(self.events, FakeCatalog(), rules)
+    def result(self, rules: ReplayRules | None = None, *, mission_uid: str = "") -> MissionResult:
+        return run(self.events, FakeCatalog(), rules, mission_uid=mission_uid)
 
 
 NO = NO_OBJECT

@@ -81,12 +81,13 @@ class Snapshot:
 class Replay:
     """Feed events one at a time, then `finish()` (TD-07). Deterministic: same events in, same result out."""
 
-    def __init__(self, catalog: Catalog, rules: ReplayRules | None = None) -> None:
+    def __init__(self, catalog: Catalog, rules: ReplayRules | None = None, *, mission_uid: str = "") -> None:
+        """`mission_uid`: the log file's stamp (when the mission was played), which seeds the capture roll."""
         self._catalog = catalog
         self._rules = rules or ReplayRules()
         self._info_cache: dict[str, ObjectInfo] = {}
         self._objects: dict[ObjectId, TrackedObject] = {}
-        self._facts = MissionFacts(catalog=catalog)
+        self._facts = MissionFacts(catalog=catalog, mission_uid=mission_uid)
         self._sortie_by_bot: dict[ObjectId, SortieState] = {}
         self._sortie_by_vehicle: dict[ObjectId, SortieState] = {}
         self._sortie_by_account: dict[AccountUuid, SortieState] = {}
@@ -518,9 +519,11 @@ class Replay:
         self._facts.destroyed.append(target)
 
 
-def run(events: Iterable[LogEvent], catalog: Catalog, rules: ReplayRules | None = None) -> MissionResult:
+def run(
+    events: Iterable[LogEvent], catalog: Catalog, rules: ReplayRules | None = None, *, mission_uid: str = ""
+) -> MissionResult:
     """Batch mode: feed every event, then finish."""
-    replay = Replay(catalog, rules)
+    replay = Replay(catalog, rules, mission_uid=mission_uid)
     for event in events:
         replay.feed(event)
     return replay.finish()

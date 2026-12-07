@@ -71,7 +71,7 @@ class Pipeline:
 
     group: Callable[[Iterable[Path], MissionLogKind], list[MissionLog]]  # (paths, what a plain `[0].txt` is)
     parse: Callable[[MissionLog, ParseStats], Iterable[LogEvent]]
-    replay: Callable[[Iterable[LogEvent]], MissionResult]
+    replay: Callable[[Iterable[LogEvent], str], MissionResult]  # (events, mission UID: seeds the capture roll)
     save: Callable[[MissionResult, MissionMeta], Mission]
     resolve_start: Callable[[str, ZoneInfo, datetime | None], ResolvedStart]
     save_level1: Callable[[MissionResult, MissionMeta], tuple[Mission, set[int]]] | None = None
@@ -90,8 +90,8 @@ def default_pipeline(cfg: Config, *, defer_ratings: bool = False) -> Pipeline:
             catalog.append(load_default_catalog())
         return catalog[0]
 
-    def replay(events: Iterable[LogEvent]) -> MissionResult:
-        return replay_run(events, get_catalog(), effective_config(cfg).replay)
+    def replay(events: Iterable[LogEvent], mission_uid: str) -> MissionResult:
+        return replay_run(events, get_catalog(), effective_config(cfg).replay, mission_uid=mission_uid)
 
     def save(result: MissionResult, meta: MissionMeta) -> Mission:
         rules = effective_config(cfg)  # the admin's applied rules, read per mission: `watch` lives for weeks
@@ -385,7 +385,7 @@ def ingest_mission(
         run.archive_path = target.relative_to(cfg.data_dir).as_posix()
         run.archive_sha256 = archived.sha256
         events = pipeline.parse(MissionLog(uid, "archive", (archived.path,)), stats)
-        result = pipeline.replay(events)
+        result = pipeline.replay(events, uid)
         start = pipeline.resolve_start(uid, cfg.timezone, _first_part_mtime(item))
         meta = MissionMeta(cfg.server_uid, uid, start.started_at, run.archive_path)
         side_warnings = country_side_warnings(result.mission.countries)

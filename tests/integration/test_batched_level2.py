@@ -385,7 +385,7 @@ def _resave(cfg: Config, rules: TourRules) -> list[set[int]]:
     for name, uid in FIXTURES.items():
         started = Mission.objects.get(mission_uid=uid).started_at
         log = MissionLog(uid, "archive", (FIXTURE_LOGS / f"{name}.txt.zip",))
-        result = pipeline.replay(pipeline.parse(log, ParseStats()))
+        result = pipeline.replay(pipeline.parse(log, ParseStats()), uid)
         meta = persist.MissionMeta(cfg.server_uid, uid, started, "")
         reported.append(persist.save_level1(result, meta, load_default_catalog(), rules)[1])
     return reported

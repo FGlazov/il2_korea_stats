@@ -70,17 +70,20 @@ def _segment_distance(x: float, z: float, a: tuple[float, float], b: tuple[float
     return math.hypot(x - ax - t * dx, z - az - t * dz)
 
 
-def distance_to_friendly_territory(pos: Pos, coalition: int, areas: list[Area]) -> float | None:
-    """Metres (horizontal) from `pos` to the nearest edge of an enabled area of `coalition`: how deep inside enemy
-    territory a captured pilot came down. 0 inside a friendly area; None when the coalition has no area."""
-    friendly = [a.boundary for a in areas if a.enabled and a.coalition == coalition and len(a.boundary) >= 3]
-    if not friendly:
+def depth_in_enemy_territory(pos: Pos, coalition: int, areas: list[Area]) -> float | None:
+    """Metres (horizontal) from `pos` to the nearest edge of the enemy area it lies in: how far past the enemy's line
+    the pilot came down (the capture chance and the sortie page's "km inside enemy territory", maintainer 2026-12-07).
+    None when `pos` is not on enemy territory (`on_enemy_territory`: outside, own, contested or nobody's ground)."""
+    if not on_enemy_territory(pos, coalition, areas):
         return None
-    if any(point_in_polygon(pos.x, pos.z, boundary) for boundary in friendly):
-        return 0.0
+    containing = [
+        a.boundary
+        for a in areas
+        if a.enabled and a.coalition not in (None, 0, coalition) and point_in_polygon(pos.x, pos.z, a.boundary)
+    ]
     return min(
         _segment_distance(pos.x, pos.z, boundary[i - 1], boundary[i])
-        for boundary in friendly
+        for boundary in containing
         for i in range(len(boundary))
     )
 

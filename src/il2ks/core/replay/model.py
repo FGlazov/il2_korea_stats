@@ -243,6 +243,7 @@ class MissionFacts:
     """Everything `feed()` recorded about the mission so far."""
 
     start: MissionStartEvent | None = None
+    mission_uid: str = ""  # the log file's stamp, "2026-09-19_22-34-13": when it was played (server clock); "" unknown
     countries: dict[int, int] = field(default_factory=dict[int, int])
     log_version: int | None = None
     last_tick: int = 0

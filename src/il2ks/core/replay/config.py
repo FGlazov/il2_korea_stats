@@ -56,6 +56,11 @@ class ReplayRules:
     # A pilot's final position normally is the AType 16 position. Without one (AType 16 missing, or its position
     # garbage), the bot's latest AType 12 position counts if it was logged within this many seconds of the sortie end.
     pilot_pos_fallback_window_s: float = 5.0
+    # Capture chance (maintainer 2026-12-07): a pilot down on enemy ground (bailed out, climbed out or landed there) is
+    # captured with this chance per km past the edge of the enemy's area, growing smoothly (0.2: 5 m in 0.1%, 1 km 20%,
+    # 5 km and more certain). The roll is seeded by the mission start and the sortie, so a reprocess gives the same
+    # result. 0 switches the chance off: enemy ground is always a capture.
+    capture_chance_per_km: float = 0.2
     # Ammo left (AType 4) is only trustworthy when the sortie ended within this many seconds after the aircraft's
     # destruction (the pilot died with it). Later, the stores of the destroyed aircraft read as 0 (research, 210
     # samples), so "ammo used" is unknown for such a sortie.

@@ -31,9 +31,9 @@ class _Catalog(FakeCatalog):
 
 
 class _Scenario(Scenario):
-    def result(self, rules: ReplayRules | None = None) -> MissionResult:
+    def result(self, rules: ReplayRules | None = None, *, mission_uid: str = "") -> MissionResult:
         catalog: Catalog = _Catalog()
-        return run(self.events, catalog, rules)
+        return run(self.events, catalog, rules, mission_uid=mission_uid)
 
 
 def _shoot(sc: _Scenario, t: float, shooter: int, victim: int) -> None:

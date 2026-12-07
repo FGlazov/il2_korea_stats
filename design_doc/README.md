@@ -150,3 +150,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-07 (survival counts captures as well [DECIDED] maintainer; Captures column next to Deaths wherever a K/D is shown (02 OQ-38, 06); 0.8.4).
   2026-12-07 (OQ-38 applied: K/D, K/L, air kills per sortie and per hour count PvP air kills, denominators unchanged; "incl. AI" twins as ratio lines, optional columns and stat marks [DECIDED] maintainer (02, 06, 16); 0.8.5).
   2026-12-07 (no capture where the two sides' areas overlap or inside an area of nobody; the gap between the sides stays no capture [DECIDED] maintainer (13); 0.8.5).
+  2026-12-07 (capture on enemy ground is a seeded chance, `[replay] capture_chance_per_km` 0.2 per km past the enemy area's edge, seeded on when the mission was played (the mission UID) [DECIDED] maintainer; seed details and depth measure [PROPOSED] (13); 0.8.5).

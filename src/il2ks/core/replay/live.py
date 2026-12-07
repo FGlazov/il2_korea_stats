@@ -93,8 +93,10 @@ def _state_of(sortie: SortieResult, is_open: bool) -> LiveState:
 class LiveReplay:
     """Feed it lines as they appear; ask for a `LiveView` whenever one is wanted."""
 
-    def __init__(self, catalog: Catalog, rules: ReplayRules | None = None, *, delay_ticks: int = 0) -> None:
-        self._replay = Replay(catalog, rules)
+    def __init__(
+        self, catalog: Catalog, rules: ReplayRules | None = None, *, delay_ticks: int = 0, mission_uid: str = ""
+    ) -> None:
+        self._replay = Replay(catalog, rules, mission_uid=mission_uid)
         self._online: dict[AccountUuid, _Presence] = {}
         self._countries: dict[int, int] = {}  # country -> coalition, from the mission start (CNTRS)
         self._delay_ticks = delay_ticks

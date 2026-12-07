@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 
 from il2ks.core.logparse.events import Pos
-from il2ks.core.replay.areas import at_friendly_airfield, distance_to_friendly_territory, on_enemy_territory
+from il2ks.core.replay.areas import at_friendly_airfield, depth_in_enemy_territory
+from il2ks.core.replay.capture import capture_chance, capture_roll, capture_seed
 from il2ks.core.replay.config import ReplayRules
 from il2ks.core.replay.credit import is_self_attack, unit_objects
 from il2ks.core.replay.damage import counted_damage, damage_at_end, damage_at_repairs, sortie_repairs
@@ -78,7 +79,7 @@ class Verdict:
     active_end_tick: int  # the sortie end, or the loss tick when the aircraft was destroyed first (flight stops there)
     landing_damage: float = 0.0  # the most damage carried into a landing: a repaired one or the final one (`damage.py`)
     repairs: tuple[int, ...] = ()  # landings that are followed by a takeoff: the assumed repairs (`damage.py`)
-    captured_depth_m: float | None = None  # captured: metres from the capture position to the own side's nearest area
+    captured_depth_m: float | None = None  # captured: metres from the capture position to the enemy area's edge
 
 
 def _landing_pos(sortie: SortieState, end_tick: int) -> Pos | None:
@@ -185,12 +186,13 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
         elif off and not airframe.airborne_at(end):
             status_pos = _landing_pos(sortie, end) or airframe.pos
     areas = list(facts.areas.values())
-    captured = status_pos is not None and on_enemy_territory(status_pos, sortie.coalition, areas)
-    captured_depth = (
-        distance_to_friendly_territory(status_pos, sortie.coalition, areas)
-        if captured and status_pos is not None
-        else None
+    # On enemy ground the capture is a seeded roll against a chance that grows with the depth past the enemy's line
+    # (maintainer 2026-12-07, `capture.py`); contested, nobody's and own ground is never a capture.
+    depth = depth_in_enemy_territory(status_pos, sortie.coalition, areas) if status_pos is not None else None
+    captured = depth is not None and capture_roll(capture_seed(facts, sortie)) < capture_chance(
+        depth, rules.capture_chance_per_km
     )
+    captured_depth = depth if captured else None
 
     # OQ-115: capped sums; a destroyed aircraft or a dead pilot is at 100% whatever the damage lines say
     # Maintainer 2026-10-05: per flight leg, a landing followed by a takeoff repairs (only with `resupply_allowed`)

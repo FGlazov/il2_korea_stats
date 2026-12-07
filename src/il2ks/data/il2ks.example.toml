@@ -139,6 +139,10 @@
 # its position is garbage, the pilot's latest position from a re-declaration within this many seconds of the sortie's end
 # is used instead.
 #pilot_pos_fallback_window_s = 5.0
+# Capture: a pilot who comes down on enemy ground (bails out, climbs out or lands there) is captured with this chance per
+# km past the edge of the enemy's area, growing smoothly: 0.2 = 0.1% at 5 m, 20% at 1 km, certain from 5 km on. The roll
+# is fixed per sortie, so reprocessing gives the same result. 0 = always captured on enemy ground.
+#capture_chance_per_km = 0.2
 # Ammo left: a pilot who leaves a destroyed aircraft (bails out, climbs out) reports its weapon stores as empty. A sortie
 # that ended more than this many seconds after its aircraft's destruction has its ammo "used" counted as unknown.
 #ammo_left_after_loss_s = 1.0

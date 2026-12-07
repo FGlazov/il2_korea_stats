@@ -27,7 +27,7 @@ def _catalog() -> Catalog:
 def parse_and_replay(mission_uid: str, archive: Path, rules: ReplayRules) -> tuple[MissionResult, ParseStats]:
     stats = ParseStats()
     events = parse_mission(MissionLog(mission_uid, "archive", (archive,)), stats)
-    return replay_run(events, _catalog(), rules), stats
+    return replay_run(events, _catalog(), rules, mission_uid=mission_uid), stats
 
 
 def lower_priority() -> None:

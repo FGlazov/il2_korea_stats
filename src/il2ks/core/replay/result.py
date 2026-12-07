@@ -202,7 +202,7 @@ class SortieResult:
     # Accuracy (doc 13): gun rounds fired, None when unknown (resupply, no or unreliable AType 4, gunner sorties); the
     # gun hits (bullets and shells, no ordnance) by target are exact. Accuracy only counts the sorties with a number.
     pilot_damage: float = 0.0  # 0..1, damage to the pilot (or gunner) bot, clamped; 1 when it died (health = 1 - this)
-    captured_depth_m: float | None = None  # captured: metres to the own side's nearest area; None otherwise or unknown
+    captured_depth_m: float | None = None  # captured: metres past the enemy area's edge; None otherwise or unknown
     rounds_fired: int | None = None
     gun_hits_air: int = 0  # on aircraft (with their crews)
     gun_hits_ground: int = 0  # on anything else (vehicles, ships, statics, ...)

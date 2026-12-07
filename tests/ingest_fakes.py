@@ -91,7 +91,7 @@ def make_pipeline(steps: FakeSteps) -> Pipeline:
         stats.warnings.append("a bad line")
         return iter(())
 
-    def replay(events: Iterable[LogEvent]) -> MissionResult:
+    def replay(events: Iterable[LogEvent], mission_uid: str) -> MissionResult:
         return mission(countries=steps.countries)
 
     def save(result: MissionResult, meta: MissionMeta) -> Mission:

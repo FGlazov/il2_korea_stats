@@ -4,10 +4,11 @@
 
 K/D, K/L and air kills per sortie and per hour now count only kills of aircraft flown by players, as the design always
 intended. Each also has a twin "incl. AI" that counts AI aircraft too. A pilot who comes down where the two sides'
-areas overlap, or in an area that belongs to nobody, is no longer captured.
+areas overlap, or in an area that belongs to nobody, is no longer captured, and one who comes down just past the enemy's
+line has a good chance to get away.
 
 **Run `il2ks reprocess --all` once after the upgrade** (or press **Reprocess all missions** on the admin's Ingestion
-status page). It applies the capture rule to the missions you already have and recomputes the highlights (Top 25%, ...)
+status page). It applies the capture rules to the missions you already have and recomputes the highlights (Top 25%, ...)
 of the ratios. If you only want the ratio highlights, `il2ks rebuild-aggregates` is faster; the ratios themselves
 change on the pages right away.
 
@@ -25,6 +26,13 @@ change on the pages right away.
   out, climbs out or lands where the enemy's area overlaps their own side's is no longer captured (before, they were, at
   "0.0 km inside enemy territory"), nor is one inside an area that belongs to no side. The strip between the two sides
   that neither area covers was never a capture and still isn't.
+- **Capture is a chance that grows with the depth.** On enemy ground a pilot is captured with 20% per km past the edge
+  of the enemy's area: 5 m in is a 0.1% chance, 1 km 20%, 2.5 km 50%, from 5 km on certain. The dice are fixed per
+  sortie (seeded on the time the mission was played, from the log file's name, and the sortie), so a reprocess gives
+  the same result every time. Change it
+  with `capture_chance_per_km` in the `[replay]` section of `il2ks.toml` or on the admin's game rules page; 0 means
+  always captured, as before. "km inside enemy territory" on the sortie page is now measured from the enemy area's
+  edge too, not from your own side's nearest area.
 
 ### Templates changed (check your custom/ overrides)
 

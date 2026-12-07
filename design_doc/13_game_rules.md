@@ -211,9 +211,18 @@ is_captured   = alive, not forced, and the pilot's bailout / ground-exit / last 
                 Glory draw overlaps: 83 of 772 captures in the September 2026 samples, none on Yalu Express; before, an overlap
                 was a capture at depth 0). Outside every area (the 6-16 km strip between the sides on the September missions)
                 is no capture either, as before.
-captured_depth_m = captured: the horizontal distance from that position to the nearest edge of an enabled area of the pilot's own
-                coalition, so how far behind the front; null when the own side has no area. The sortie page shows it as "7.2 km inside
-                enemy territory" (miles for BLUFOR, like altitudes; OQ-135). [PROPOSED] 2026-12-05 (maintainer asked for the line)
+                On enemy ground the capture is a chance, not certain [DECIDED] maintainer 2026-12-07: `[replay]
+                capture_chance_per_km` (default 0.2) per km of depth (below), growing smoothly and capped at 1 (5 m in 0.1%,
+                1 km 20%, from 5 km on certain); 0 = always captured (the rule before 0.8.5). The roll is seeded on when
+                the mission was played, the mission UID (the log file's real-time stamp, not the in-game date) [DECIDED]
+                maintainer 2026-12-07: blake2b(mission UID | account | spawn tick | pilot bot) / 2^64, captured when
+                roll < chance [PROPOSED] (the sortie parts make each sortie roll once, identically on every reprocess and in
+                live ingest).
+captured_depth_m = on enemy ground: the horizontal distance from that position to the nearest edge of the enabled enemy area(s) it
+                lies in, so how far past the enemy's line (2026-12-07; until then it was measured to the own side's nearest
+                area, which counted the no-man's strip between the sides). Stored only when captured. The sortie page shows it as
+                "7.2 km inside enemy territory" (miles for BLUFOR, like altitudes; OQ-135). [PROPOSED] 2026-12-05 (maintainer
+                asked for the line)
 pilot_status  = dead > captured > wounded (pilot bot took any damage) > healthy
 aircraft_status = destroyed (loss) > damaged (damage_taken > 0) > unharmed;  damage_taken = the aircraft's own damage lines up to the loss, per flight leg (see "Damage per flight leg"), capped at 1; 1 when destroyed
 ```
