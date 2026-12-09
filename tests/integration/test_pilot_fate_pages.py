@@ -131,6 +131,29 @@ def test_sortie_page_says_how_far_inside_enemy_territory_the_pilot_was_captured(
     """Maintainer 2026-12-05: kilometres for REDFOR, miles for BLUFOR (the sides' units, OQ-135)."""
     seed()
     captured = PlayerSortie.objects.get(spawn_tick=2000)
-    PlayerSortie.objects.filter(pk=captured.pk).update(captured_depth_m=7_234.0, country=country)
+    PlayerSortie.objects.filter(pk=captured.pk).update(enemy_depth_m=7_234.0, country=country)
     html = client.get(f"/sorties/{captured.pk}/").content.decode()
     assert f"{shown} inside enemy territory" in html
+
+
+@pytest.mark.parametrize(("country", "shown"), [(501, "90\N{NO-BREAK SPACE}m"), (601, "98\N{NO-BREAK SPACE}yd")])
+def test_sortie_page_says_how_far_inside_enemy_territory_a_pilot_escaped_capture(
+    client: Client, country: int, shown: str
+) -> None:
+    """Maintainer 2026-12-09 (Yalu sortie 2184: down 90 m inside BLUE, not captured): the page shows the depth when the
+    capture roll let the pilot get away as well; under 1 km in metres, under 1 mile in yards."""
+    seed()
+    escaped = PlayerSortie.objects.get(spawn_tick=3000)  # bailed out, survived
+    assert not escaped.is_captured
+    PlayerSortie.objects.filter(pk=escaped.pk).update(enemy_depth_m=90.0, country=country)
+    html = client.get(f"/sorties/{escaped.pk}/").content.decode()
+    assert "Escaped capture" in html
+    assert f"{shown} inside enemy territory" in html
+
+
+def test_sortie_page_has_no_enemy_territory_line_on_own_ground(client: Client) -> None:
+    seed()
+    home = PlayerSortie.objects.get(spawn_tick=3000)  # bailed out, survived, no depth stored
+    html = client.get(f"/sorties/{home.pk}/").content.decode()
+    assert "inside enemy territory" not in html
+    assert "Escaped capture" not in html

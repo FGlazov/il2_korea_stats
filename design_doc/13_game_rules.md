@@ -218,11 +218,14 @@ is_captured   = alive, not forced, and the pilot's bailout / ground-exit / last 
                 maintainer 2026-12-07: blake2b(mission UID | account | spawn tick | pilot bot) / 2^64, captured when
                 roll < chance [PROPOSED] (the sortie parts make each sortie roll once, identically on every reprocess and in
                 live ingest).
-captured_depth_m = on enemy ground: the horizontal distance from that position to the nearest edge of the enabled enemy area(s) it
+enemy_depth_m = on enemy ground: the horizontal distance from that position to the nearest edge of the enabled enemy area(s) it
                 lies in, so how far past the enemy's line (2026-12-07; until then it was measured to the own side's nearest
-                area, which counted the no-man's strip between the sides). Stored only when captured. The sortie page shows it as
-                "7.2 km inside enemy territory" (miles for BLUFOR, like altitudes; OQ-135). [PROPOSED] 2026-12-05 (maintainer
-                asked for the line)
+                area, which counted the no-man's strip between the sides). Stored whenever the pilot came down alive on enemy
+                ground, captured or not (maintainer 2026-12-09, Yalu sortie 2184: down 90 m inside BLUE and got away; until
+                then only for captures, column `captured_depth_m`). The sortie page shows it as "7.2 km inside enemy territory"
+                under "Captured", or under "Escaped capture" when the roll let the pilot go (miles for BLUFOR, like altitudes;
+                OQ-135; below 1 km in whole metres, below 1 mile in whole yards, "90 m" / "98 yd") [PROPOSED] 2026-12-05/09
+                (maintainer asked for the line, and for it on escapes)
 pilot_status  = dead > captured > wounded (pilot bot took any damage) > healthy
 aircraft_status = destroyed (loss) > damaged (damage_taken > 0) > unharmed;  damage_taken = the aircraft's own damage lines up to the loss, per flight leg (see "Damage per flight leg"), capped at 1; 1 when destroyed
 ```

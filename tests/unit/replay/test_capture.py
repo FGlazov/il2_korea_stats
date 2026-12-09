@@ -46,14 +46,14 @@ def test_a_capture_records_how_far_inside_enemy_territory_it_was() -> None:
     with_own = by_acct(beside.result(ALWAYS), 1)
     assert alone.is_captured
     assert with_own.is_captured
-    assert alone.captured_depth_m == pytest.approx(2_500.0)
-    assert with_own.captured_depth_m == pytest.approx(2_500.0)
+    assert alone.enemy_depth_m == pytest.approx(2_500.0)
+    assert with_own.enemy_depth_m == pytest.approx(2_500.0)
 
 
 def test_bailout_over_own_territory_is_not_captured() -> None:
     a = by_acct(_bailout_scenario(area_country=601).result(ALWAYS), 1)
     assert (a.is_captured, a.pilot_status) == (False, "healthy")
-    assert a.captured_depth_m is None
+    assert a.enemy_depth_m is None
 
 
 def test_landing_on_enemy_territory_is_captured() -> None:
@@ -107,7 +107,7 @@ def test_an_overlap_with_own_territory_is_not_a_capture() -> None:
     sc.area(2, 601, ((10_000.0, 8_000.0), (14_000.0, 8_000.0), (14_000.0, 12_000.0), (10_000.0, 12_000.0)))
     a = by_acct(sc.result(ALWAYS), 1)
     assert (a.is_captured, a.pilot_status) == (False, "healthy")
-    assert a.captured_depth_m is None
+    assert a.enemy_depth_m is None
 
 
 def test_an_area_owned_by_nobody_is_not_a_capture() -> None:
@@ -172,6 +172,16 @@ def test_deep_in_enemy_territory_is_always_a_capture_and_the_edge_almost_never()
     again = by_acct(_bailout_scenario(501, at=edge, polygon=ENEMY_EAST).result(), 1)
     assert first.is_captured == again.is_captured
     assert not first.is_captured  # this sortie's roll is above 0.001 (a fixed hash, so this never flips)
+
+
+def test_a_pilot_who_escapes_capture_still_records_how_far_inside_enemy_territory_they_were() -> None:
+    """Maintainer 2026-12-09 (Yalu sortie 2184: down 90 m inside BLUE and not captured): the sortie page says how far
+    in the pilot came down when the roll let them get away, too, so the depth is stored for every sortie that ends on
+    enemy ground, captured or not."""
+    edge = Pos(8_090.0, FAR.y - 1500, 10_000.0)  # 90 m in: 1.8%
+    a = by_acct(_bailout_scenario(501, at=edge, polygon=ENEMY_EAST).result(), 1)
+    assert not a.is_captured
+    assert a.enemy_depth_m == pytest.approx(90.0)
 
 
 def test_the_roll_is_seeded_on_when_the_mission_was_played() -> None:

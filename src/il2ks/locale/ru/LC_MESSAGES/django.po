@@ -2347,8 +2347,18 @@ msgid "Display name"
 msgstr "Отображаемое название"
 
 # llm-draft
-msgid "Distance from where the pilot was captured to the nearest friendly territory"
-msgstr "Расстояние от места, где пилот попал в плен, до ближайшей своей территории"
+msgid ""
+"Distance from where the pilot came down to the edge of the enemy's territory. The deeper inside, the likelier a "
+"capture."
+msgstr "Расстояние от места, где пилот оказался на земле, до границы вражеской территории. Чем глубже, тем вероятнее плен."
+
+# llm-draft
+msgid ""
+"Distance from where the pilot came down to the edge of the enemy's territory. The deeper inside, the likelier a "
+"capture: this pilot got away."
+msgstr ""
+"Расстояние от места, где пилот оказался на земле, до границы вражеской территории. Чем глубже, тем вероятнее плен: "
+"этому пилоту удалось уйти."
 
 # llm-draft
 msgid "Ditched"
@@ -2562,6 +2572,10 @@ msgstr "Равные права для всех: этот пилот не дел
 # llm-draft
 msgid "Error"
 msgstr "Ошибка"
+
+# llm-draft
+msgid "Escaped capture"
+msgstr "Избежал плена"
 
 # llm-draft
 msgid ""

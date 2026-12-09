@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **The sortie page shows how far inside enemy territory a pilot came down who escaped capture**, too: "Escaped
+  capture: 90 m inside enemy territory", next to the "Captured: 7.2 km inside enemy territory" line of 0.8.0. Short
+  distances read in metres (yards for BLUFOR) instead of "0.1 km". **Run `il2ks reprocess --all`** to fill the line in
+  for the sorties you already have.
+
 ## 0.8.5 (2026-12-07)
 
 K/D, K/L and air kills per sortie and per hour now count only kills of aircraft flown by players, as the design always

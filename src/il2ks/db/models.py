@@ -596,9 +596,9 @@ class PlayerSortie(models.Model):
     is_death = models.BooleanField(default=False)
     is_plane_lost = models.BooleanField(default=False)
     is_captured = models.BooleanField(default=False)
-    # Captured: metres from the capture position to the nearest area of the pilot's own side (doc 13). NULL when not
-    # captured, when the side has no area, or for sorties ingested before 0.8 (`reprocess --all` fills it).
-    captured_depth_m = models.FloatField(null=True, default=None)
+    # Down on enemy ground, captured or not: metres past the edge of the enemy's area (doc 13). NULL when the pilot did
+    # not come down alive on enemy ground, or for sorties ingested before 0.8.6 (`reprocess --all` fills it).
+    enemy_depth_m = models.FloatField(null=True, default=None)
     loss_cause = models.CharField(max_length=10, choices=LossCause.choices)
     suspected_structural_failure = models.BooleanField(default=False)
     kills_air = models.PositiveIntegerField(default=0)

@@ -72,7 +72,7 @@ PlayerSortie   (a sortie in which nothing happened has no row, and creates no `P
                                                    -- most air kills in one burst window, highest Elo held after a win in the sortie (`ingest.ratings`)
                kills_air_intercept   -- air kills of bombers, attackers and transports (part of kills_air; doc 13 "Interception and tank busting")
                is_death, is_plane_lost, is_captured (bool: rules resolved once in replay, level 2 only sums them, doc 13)
-               captured_depth_m (float, null: how far inside enemy territory a captured pilot came down, doc 13; reprocess fills old rows)
+               enemy_depth_m (float, null: how far inside enemy territory a pilot came down alive, captured or not, doc 13; was captured_depth_m until migration 0015; reprocess fills old rows)
                loss_class (who is behind the loss; '' = nothing lost), kills_air_pvp, kills_air_ai   -- FR-WEB-21, doc 13
                kills_ground_<category> (9 categories) + kills_ground_static                           -- they sum to kills_ground (OQ-33)
                underdog (bool: the pilot's side had strictly fewer pilots spawned in than the other, averaged over the pilot's own sortie

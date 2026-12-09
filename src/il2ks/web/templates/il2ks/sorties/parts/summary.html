@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/sorties/parts/summary.html v1.3 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/sorties/parts/summary.html v1.4 - copy this line along when you override #}
 {% load i18n il2ks %}{% comment %}
   Summary: the flight (left) and the result (right). Context: sortie, detail (lost_to: who is behind the loss, FR-WEB-21).
   Labels follow doc 13: "left the server" is the `disconnected` flag (also set after a landing), never "disconnected in
@@ -23,12 +23,19 @@
   <dl class="kv">
     <dt>{% translate "Outcome" %}</dt><dd>{% outcome_badge sortie.outcome %}</dd>
     <dt>{% translate "Pilot fate" %}</dt><dd>{% pilot_fate_badge sortie detail=True %}{% if sortie.pilot_fate_source == "inferred" %} <small>{% translate "inferred from the log" %}</small>{% elif sortie.pilot_fate_source == "event" %} <small>{% translate "from a log event" %}</small>{% endif %}</dd>
-    {% if detail.captured_depth %}
-      <dt>{% translate "Captured" %}</dt>
-      {# translators: tooltip of "7.2 km inside enemy territory" on the sortie page #}
-      <dd title="{% translate "Distance from where the pilot was captured to the nearest friendly territory" %}">
-      {# translators: distance is "7.2 km" or "4.5 mi": how far behind enemy lines the pilot was captured #}
-      {% blocktranslate with distance=detail.captured_depth %}{{ distance }} inside enemy territory{% endblocktranslate %}</dd>
+    {% if detail.enemy_depth %}
+      {% if sortie.is_captured %}
+        <dt>{% translate "Captured" %}</dt>
+        {# translators: tooltip of "7.2 km inside enemy territory" on the sortie page of a captured pilot #}
+        <dd title="{% translate "Distance from where the pilot came down to the edge of the enemy's territory. The deeper inside, the likelier a capture." %}">
+      {% else %}
+        {# translators: label on the sortie page: the pilot came down alive on enemy ground but was not taken prisoner #}
+        <dt>{% translate "Escaped capture" %}</dt>
+        {# translators: tooltip of "90 m inside enemy territory" on the sortie page of a pilot who was not captured #}
+        <dd title="{% translate "Distance from where the pilot came down to the edge of the enemy's territory. The deeper inside, the likelier a capture: this pilot got away." %}">
+      {% endif %}
+      {# translators: distance is "7.2 km", "90 m", "4.5 mi" or "98 yd": how far behind enemy lines the pilot came down #}
+      {% blocktranslate with distance=detail.enemy_depth %}{{ distance }} inside enemy territory{% endblocktranslate %}</dd>
     {% endif %}
     {% if not sortie.is_death and not sortie.is_captured and sortie.pilot_status != "dead" and sortie.pilot_status != "captured" %}<dt>{% translate "Pilot status" %}</dt><dd>{% status_badge sortie.pilot_status %}</dd>{% endif %}
     <dt>{% translate "Aircraft status" %}</dt><dd>{% aircraft_badge sortie.aircraft_status %}</dd>

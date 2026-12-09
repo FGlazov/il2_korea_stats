@@ -2347,8 +2347,20 @@ msgid "Display name"
 msgstr "Anzeigename"
 
 # llm-draft
-msgid "Distance from where the pilot was captured to the nearest friendly territory"
-msgstr "Entfernung vom Ort der Gefangennahme bis zum nächsten eigenen Gebiet"
+msgid ""
+"Distance from where the pilot came down to the edge of the enemy's territory. The deeper inside, the likelier a "
+"capture."
+msgstr ""
+"Entfernung vom Ort, an dem der Pilot herunterkam, bis zum Rand des Feindgebiets. Je tiefer drinnen, desto "
+"wahrscheinlicher die Gefangennahme."
+
+# llm-draft
+msgid ""
+"Distance from where the pilot came down to the edge of the enemy's territory. The deeper inside, the likelier a "
+"capture: this pilot got away."
+msgstr ""
+"Entfernung vom Ort, an dem der Pilot herunterkam, bis zum Rand des Feindgebiets. Je tiefer drinnen, desto "
+"wahrscheinlicher die Gefangennahme: Dieser Pilot ist entkommen."
 
 # llm-draft
 msgid "Ditched"
@@ -2564,6 +2576,10 @@ msgstr "Gleichberechtigte Schießkunst: Dieser Pilot macht keinen Unterschied zw
 # llm-draft
 msgid "Error"
 msgstr "Fehler"
+
+# llm-draft
+msgid "Escaped capture"
+msgstr "Gefangennahme entgangen"
 
 # llm-draft
 msgid ""

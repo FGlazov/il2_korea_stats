@@ -468,7 +468,7 @@ _SORTIE_FIELDS = [
     "is_death",
     "is_plane_lost",
     "is_captured",
-    "captured_depth_m",
+    "enemy_depth_m",
     "loss_cause",
     "suspected_structural_failure",
     "kills_air",
@@ -622,7 +622,7 @@ def _fill_sortie(
     row.is_death = s.is_death
     row.is_plane_lost = s.is_plane_lost
     row.is_captured = s.is_captured
-    row.captured_depth_m = s.captured_depth_m
+    row.enemy_depth_m = s.enemy_depth_m
     row.loss_cause = s.loss_cause
     row.suspected_structural_failure = s.suspected_structural_failure
     row.kills_air = s.kills_air

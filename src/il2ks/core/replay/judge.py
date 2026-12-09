@@ -79,7 +79,7 @@ class Verdict:
     active_end_tick: int  # the sortie end, or the loss tick when the aircraft was destroyed first (flight stops there)
     landing_damage: float = 0.0  # the most damage carried into a landing: a repaired one or the final one (`damage.py`)
     repairs: tuple[int, ...] = ()  # landings that are followed by a takeoff: the assumed repairs (`damage.py`)
-    captured_depth_m: float | None = None  # captured: metres from the capture position to the enemy area's edge
+    enemy_depth_m: float | None = None  # down on enemy ground (captured or not): metres to the enemy area's edge
 
 
 def _landing_pos(sortie: SortieState, end_tick: int) -> Pos | None:
@@ -192,7 +192,6 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
     captured = depth is not None and capture_roll(capture_seed(facts, sortie)) < capture_chance(
         depth, rules.capture_chance_per_km
     )
-    captured_depth = depth if captured else None
 
     # OQ-115: capped sums; a destroyed aircraft or a dead pilot is at 100% whatever the damage lines say
     # Maintainer 2026-10-05: per flight leg, a landing followed by a takeoff repairs (only with `resupply_allowed`)
@@ -273,7 +272,7 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
         cutoff_tick=damage_cutoff,
         repairs=repairs,
         ended_by_mission_end=forced,
-        captured_depth_m=captured_depth,
+        enemy_depth_m=depth,
     )
 
 

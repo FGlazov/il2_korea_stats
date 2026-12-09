@@ -198,12 +198,18 @@ def altitude(value: object, side: Side | None) -> tuple[str, str]:
 
 
 METRES_PER_MILE = 1609.344
+METRES_PER_YARD = 0.9144
 
 
 def distance(metres: float, side: Side | None) -> str:
-    """A ground distance in the sortie side's unit, one decimal: miles for BLUFOR, kilometres otherwise (OQ-135)."""
+    """A ground distance in the sortie side's unit: miles for BLUFOR, kilometres otherwise (OQ-135), one decimal; below
+    one mile in whole yards, below one kilometre in whole metres ("90 m", maintainer 2026-12-09: 0.1 km hides it)."""
     if side == "blufor":
+        if metres < METRES_PER_MILE:
+            return f"{display.num(metres / METRES_PER_YARD, 0)}{NBSP}yd"
         return f"{display.num(metres / METRES_PER_MILE, 1)}{NBSP}mi"
+    if metres < 1000:
+        return f"{display.num(metres, 0)}{NBSP}m"
     return f"{display.num(metres / 1000, 1)}{NBSP}km"
 
 
@@ -845,7 +851,7 @@ class Detail:
     ram_with: str = ""  # the aircraft this sortie collided with ("" when it had no ram), for the header badge
     ended: bool = True  # False for a sortie still going in a running mission: `ended_at` is only the last pass then
     has_ram: bool = False
-    captured_depth: str = ""  # captured: how far inside enemy territory, in the side's unit ("7.2 km"); "" unknown
+    enemy_depth: str = ""  # down on enemy ground, captured or not: how far in, in the side's unit ("7.2 km"); "" none
 
 
 def build_highlights(sortie: PlayerSortie, lookup: Lookup) -> Highlights:
@@ -905,8 +911,8 @@ def build_detail(sortie: PlayerSortie, made: Sequence[Kill], suffered: Sequence[
         highlights=build_highlights(sortie, lookup),
         ram_with=partner or "",
         has_ram=partner is not None,
-        captured_depth=distance(sortie.captured_depth_m, display.side_of(sortie.country))
-        if sortie.is_captured and sortie.captured_depth_m is not None
+        enemy_depth=distance(sortie.enemy_depth_m, display.side_of(sortie.country))
+        if sortie.enemy_depth_m is not None and not sortie.is_death
         else "",
     )
 
