@@ -544,7 +544,66 @@ OQ-102, OQ-103). Both are per-hour rates of stored counters, computed at read ti
 - A **game** = one PvP kill credit (not an assist, not friendly) where killer and victim are both pilot sorties with role `air_superiority`.
   Kills by AI, AA or the environment have no `Kill` row and never count. A player killing their own other sortie is ignored. So a fighter carrying bombs or rockets (an `attack`
   sortie) gives no game for its killer, and a pilot with 5+ air kills can have no Elo. The list column shows Elo from 1 game while the profile tile asks for `min_elo_games`. Both are
-  intended (maintainer 2026-11-02, OQ-146).
+  intended (maintainer 2026-11-02, OQ-146). Planned exception: a fighter-type attack sortie that stayed around after its attack (next item).
+- **Post-attack air-to-air** `[PROPOSED]`, not built (maintainer's idea and model of the two bomber cases, 2026-12-13; the rule's details
+  `[PROPOSED]`; the threshold OQ-160). An `attack` sortie of a **fighter** type that dropped its ordnance and then **stayed around** plays Elo
+  games from then on, as if it were an air superiority sortie. Fighter type = catalog class `fighter` (today F-80C, F-84E, F-51D, F-86A,
+  MiG-15bis); never the IL-10 (`attacker`), never a type the catalog doesn't know (`unknown`: it could be a dedicated attacker). Why: some pilots
+  bomb first and then fight; in the Combat Box sample 76% of the air kills of attack sorties came after their last release. Only the Elo games
+  change (pilot, per-type and aircraft type Elo); the sortie's role, its counters, interception and the matchups stay as they are.
+  ```
+  phase(sortie, kill tick t)          a game needs FIGHTER on both sides
+    role air_superiority                             -> FIGHTER
+    type not a known fighter                         -> BOMBER
+    no bomb or rocket release (drop tanks excluded)  -> BOMBER
+    A = the sortie's LAST ground attack: its last release (AType 25/26 with a release_key, i.e. not a drop tank) or its
+        last damage line on an enemy ground object (AType 2, the aircraft as attacker); tick and position
+    t <= A                                           -> BOMBER   (the fight came before or during the attack)
+    E = the sortie's first air contact after A, at or before t: an AType 2 line between it and an enemy aircraft,
+        either direction; tick and position
+    no E                                             -> BOMBER
+    progress = max over friendly airfields f of (dist(A, f) - dist(E, f))     km, toward ANY friendly field
+    expected = progress / v(type) + (overhead(type) if E is within post_attack_pattern_km of a friendly airfield)
+    extra    = (E - A) - expected                                              minutes
+    extra >= post_attack_extra_min                   -> FIGHTER  (stayed around)
+    otherwise                                        -> BOMBER   (bounced at the target, or intercepted flying home)
+  ```
+  - **The two cases it keeps out** (maintainer's model): (1) bounced at the target: the bombs go because enemy fighters (or AA) arrive, or just
+    before they do, and the pilot goes down soon and near the drop point, or wins; (2) intercepted on the flight home, won or lost. Both have
+    little extra time. The phase is fixed at the engagement's start E, before anyone knows the outcome; neither the outcome nor who hit first
+    matters, so a pilot can't keep the wins and drop the losses.
+  - **Rejected on the sample**: every sortie after its last release (+1,157 games, 65% of the new victims were bombers flying home that never
+    fired); counting it once the pilot lands a hit on an enemy aircraft, or unless the enemy hit first (gameable: take a fighter with bombs, drop
+    them when a fight starts, and a loss without a hit still reads as a bomber; maintainer, 2026-12-13); a fixed time after the drop (20 minutes
+    keeps 7% of the post-drop kills and still rates bombers flying home in 26% of them; every cut trades one error for the other); the homeward
+    direction from the sparse positions alone, measured at the kill (fights and egress look alike: most interceptions happen on the way home).
+  - **Positions**: A is the carrier's own position (a release) or its target's, within gun range (ground damage); E is the aircraft's own
+    position (damage taken) or its target's, within gun range (damage given). No track is needed (there is none, doc 12): both points are always logged.
+  - **Home**: jets land at the airfield nearest their attack only 60–75% of the time, and at the nearest airfield their own type flies from
+    63–77% (IL-10 and F-51D: 92%). So the destination is not guessed: progress counts toward whichever friendly airfield (AType 9, or where
+    friendly aircraft took off or landed in the mission) the pilot got closer to, the benefit of the doubt.
+  - **Home model** (`v`, `overhead`): fitted per type on flights home without air contact (last ground attack → first landing), a median quantile
+    fit of minutes = overhead + km / v against the airfield actually landed at. Combat Box sample: F-80C 164 m/s + 2.2 min, F-84E 179 + 1.8,
+    F-51D 116 + 1.9, F-86A 246 + 4.0, MiG-15bis 160 + 1.6 (IL-10 108 + 1.2). Time grows linearly with distance above 20 km for every type.
+    Shipped in the catalog, blank for a type without data (doc 14 "Catalog"): the propulsion default then (jet 160 m/s + 2 min, prop 110 + 2),
+    no propulsion → the prop default. A guess that is too slow errs toward BOMBER (fewer games), never toward rating a pilot flying home.
+  - **Threshold**: `post_attack_extra_min` = 3 minutes (OQ-160: 3 or 4), `post_attack_pattern_km` = 10. The IL-10's flights home stay within
+    3.5 minutes of its median 9 times in 10, so "3–4 extra minutes" reads as "slower than 9 in 10 real flights home".
+  - **Samples** (Combat Box, 210 missions, 812 games today): at 3 minutes +179 games (the fighter-bombers won 31, lost 150), 4% of IL-10
+    engagements would pass (the stand-in for bombers that never meant to fight), 25% of the fighter types' post-attack engagements are rated;
+    at 4 minutes +149, 3%, 21%.
+  - **Expect fighter-bombers to lose rating.** Those that stayed won about 1 PvP air fight in 4 (counting every victim, rated or not). Partly
+    matchups (MiG-15bis killing F-80C is 80 of 196 losses). MiG-15bis and F-86A pilots after an attack went 35:49, against 63–64% wins on their
+    air superiority sorties. The difference is the jump: they were bounced (the enemy landed the first hit) in 49–65% of their fights against
+    30–32% normally, at the same altitude, ammunition and AA damage; bounced or not, they then won as often as on a fighter sortie. Elo scores
+    it as it scores a patrolling fighter caught by surprise.
+  - **Known gaps**: a drop tank released after the attack (loadouts with tanks and bombs, 19% of attack sorties; the F-80C/F-84E tip tanks) can
+    be A, and napalm fire keeps logging damage for a while after the release; both only move A later (toward BOMBER). A pilot can strafe a
+    ground target just before a fight to reset A and opt out of that fight, wins included: an opt-out, not a way to keep only the wins.
+  - **Where** (TECHNICAL `[PROPOSED]`): `core.replay` measures `extra` per kill and side (all game rules live there); the `Kill` row stores it
+    (doc 06; null = not eligible); `ingest.rating_games` takes a kill as a game when each side is air superiority or has `extra` ≥ the threshold.
+    So the threshold is a `[ratings]` key that applies with `il2ks rebuild-aggregates`; the pattern radius and the home model are replay inputs
+    and need `il2ks reprocess`.
 - Each player has a **prop** and a **jet** rating (pool = the propulsion of the aircraft flown in that sortie), starting at `start` (1500).
 - Same pool: standard Elo. Expected E = 1 / (1 + 10^((R_loser − R_winner) / 400)); the winner gains K × (1 − E) and the loser loses the same
   (K = `k`, 32).

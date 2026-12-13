@@ -326,7 +326,9 @@ from iteration 1** (combat role, time on target, Elo), so pages needed no reproc
   (drop tanks allowed) is **air superiority**; the IL-10 is always attack. Several types fly both roles (F-51D, F-80C, F-84E, sometimes
   MiG-15bis and F-86A-5), so a fixed role per aircraft type would be wrong.
 - **Air-to-air Elo** (FR-WEB-19) `[DECIDED]` (OQ-28): a rating updated per PvP kill between two **air-superiority** sorties only (attack
-  sorties would be easy prey). **Separate prop and jet ratings.** **Jet handicap** `[DECIDED]` (maintainer, 2026-12-05; replaced the
+  sorties would be easy prey). **After the attack** `[PROPOSED]`, not built (maintainer, 2026-12-13): a fighter-type attack sortie that
+  stayed around after its last ground attack plays too, from its next engagement on; one bounced at the target or intercepted flying home
+  doesn't (doc 13 "Post-attack air-to-air", OQ-160). **Separate prop and jet ratings.** **Jet handicap** `[DECIDED]` (maintainer, 2026-12-05; replaced the
   double K of 2026-10-03): when a prop meets a jet, the jet counts as `[ratings] jet_handicap` (150) points stronger, and both ratings move
   as in standard Elo. A prop killing a jet gains a lot and the jet loses the same; a jet killing a prop gains a little and the prop loses the
   same. 150 fits the Combat Box logs (doc 13). The K-factor and the handicap are config values.

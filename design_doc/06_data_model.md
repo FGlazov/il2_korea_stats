@@ -92,6 +92,9 @@ Kill           id, mission, tick, time, killer_sortie → PlayerSortie, victim_s
                -- unique (victim_sortie, killer_sortie) [DECIDED 2026-10-03]: a sortie is lost once; a killer gets the kill or an assist.
                -- **PvP only** [DECIDED 2026-10-02]: both killer and victim are player sorties. Kills of or by AI, and AI vs AI,
                --    get no Kill rows. Player kills of AI and ground targets are counters on PlayerSortie and entries in its timeline.
+               -- [PROPOSED] not built: killer_extra_min, victim_extra_min (float, null) for post-attack air-to-air (doc 13): minutes a
+               --    fighter-type attack sortie spent past a direct flight home between its last ground attack and the engagement's start;
+               --    null = not eligible (air superiority, not a fighter type, no release, or the fight was before or during the attack).
 PlayerMission  player, mission, coalition, + counters     -- only for players with a pilot sortie in the mission
 MissionAircraftAmmo  mission, aircraft, combat_role, weapon_mods, ammo, kills, hits
                -- FR-WEB-18: gun hits that destroyed aircraft of a type in one mission, from kills where all the damage came from one attacker

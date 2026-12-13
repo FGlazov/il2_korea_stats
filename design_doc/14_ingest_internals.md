@@ -63,6 +63,13 @@ How iteration 1 actually parses, catalogs, discovers, archives and stores missio
 
 - Data ships in `core/catalog/data/`: `objects.csv` (log name, display name, class, playable), `payloads.csv`, `payload_aliases.csv`
   (`F-86A-5` → `f-86a`). Duplicate names (case-insensitive) are a load error.
+- **Home model** `[PROPOSED]`, not built (post-attack air-to-air, doc 13): two `objects.csv` columns for aircraft, `home_speed_ms` and
+  `home_overhead_min`, the effective speed home and the circuit-and-landing minutes of a type's flights home. Blank (a new type, or one without
+  enough data) means the propulsion default in code (jet 160 m/s + 2 min, prop 110 + 2; no propulsion: the prop default). Filled from logs by
+  `il2ks dev fit-home-model <logs>` `[PROPOSED]`: the median quantile fit of minutes = overhead + km / v on flights home without air contact
+  (last ground attack → first landing, km to the airfield landed at), printed per type with its number of flights and the change against the
+  CSV; a type gets values once it has about 100 such flights (the Combat Box sample's smallest type had about 190). A change needs
+  `il2ks reprocess`. Adding a type: the `update-object-catalog` skill.
 - **Name lookup** (`canonical_type_name`) strips static block suffixes `[group,index]` (`GAZ_63[64606,0]` → `GAZ_63`) and parachute suffixes
   (`CParachute_<n>`), ignores case, and keeps the original case as `log_name`. An unknown type's display name is that canonical name.
 - **Classes**: `fighter`, `attacker`, `bomber`, `transport`, `gunner`, `tank`, `vehicle`, `aaa`, `ship`, `static`, `ordnance`, **`crew`**
@@ -94,6 +101,8 @@ How iteration 1 actually parses, catalogs, discovers, archives and stores missio
 - **Server UID** (TD-17): `[server] uid`, else `<data dir>/server_uid.txt` (generated once).
 - **Ratings** (FR-WEB-19): `[ratings] start` (1500), `k` (32), `jet_handicap` (150, fitted on the Combat Box sample, doc 13, 2026-12-05;
   it replaced `cross_pool_weight`, which an old file may still carry and is ignored). `start` and `k` are first guesses (maintainer, 2026-10-03); a change takes effect with `il2ks rebuild-aggregates`, no reprocess needed.
+  `[PROPOSED]`, not built: `post_attack_extra_min` (3, OQ-160), the extra minutes after which a fighter-type attack sortie plays Elo games
+  (doc 13 "Post-attack air-to-air"), also applied with `rebuild-aggregates`; its replay input `[replay] post_attack_pattern_km` (10) needs a reprocess.
 - **Other level-2 rule sections**, also applied with `il2ks rebuild-aggregates`: `[score]` (points, `penalty_*_pct`, flat penalties, leaderboard
   minimums; doc 13), `[marks]` (stat highlights), `[killboard] assists`. `[rules]` (`credit_rams`, the ram thresholds, doc 13) changes kills and
   deaths themselves, so it needs `il2ks reprocess --all` (or `--since`). Replaced or removed keys (`[score] penalty_*`, `[rules] parachute_deaths`) are

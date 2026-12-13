@@ -463,6 +463,11 @@ The maintainer chose these from a brainstorm over the design docs. The features 
   tooltip. Only on a tour view (all time has no "previous"); no arrow when either tour is below the board minimum. One extra read.
 - **Iteration 3 (maintainer, 2026-10-06: "probably also a good idea, maybe for iteration 3")**: outbound integrations and more APIs, see
   the iteration 3 section below.
+- ⏳ **Post-attack air-to-air in Elo** (maintainer, 2026-12-13; doc 13 "Post-attack air-to-air", OQ-160): a fighter-type attack sortie that
+  stayed around after its last ground attack plays Elo games. Replay measures `extra` per kill and side, stored on `Kill` (migration);
+  `rating_games` reads it with `[ratings] post_attack_extra_min`; the `objects.csv` home-model columns with the propulsion defaults; the
+  `il2ks dev fit-home-model` command; a CHANGELOG note asking owners to run `il2ks reprocess --all`. Tests: the two bomber cases, the
+  stayed case, an unknown type, a drop-tank-only loadout.
 
 ## Right after the release: visual assets
 **Visual assets** ([15_visual_assets.md](15_visual_assets.md)): replace the placeholder icons, aircraft silhouettes, logo, link-preview

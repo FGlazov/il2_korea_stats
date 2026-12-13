@@ -15,6 +15,12 @@ Rufus's rule checks the pilot's teardown height against a heightmap; il2ks has n
 
 ## Needs the maintainer's review
 
+**OQ-160 Post-attack air-to-air: the threshold and two defaults** (doc 13 "Post-attack air-to-air", FR-WEB-19, 2026-12-13)
+A fighter-type attack sortie plays Elo games once it spent `post_attack_extra_min` past a direct flight home between its last ground attack and
+a fight. (1) **3 or 4 minutes?** On the Combat Box sample 3 adds 179 games and wrongly rates 4% of IL-10 engagements (the stand-in for bombers that never meant to fight); 4 adds
+149 and wrongly rates 3%. Default 3. (2) A type the catalog doesn't know **never switches** (it could be a dedicated attacker), until someone adds it. (3) Only
+the Elo games change; the sortie's role, interception and the matchups stay as they are.
+
 **OQ-156 `il2ks service systemd` and root** (doc 16 "Operations", security audit 2026-11-14)
 Applied in 0.7.5: without `--user` the unit runs as the account that called `sudo`; when that is root (logged in as root, no sudo) the command stops and
 asks for `--user NAME`; `--user root` typed out still works, with a warning. Should root be refused outright, or is the explicit escape right for

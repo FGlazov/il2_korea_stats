@@ -105,6 +105,9 @@ The maintainer asked whether to use Claude skills or something else. Recommendat
    Skills are packaged instructions loaded on demand, so they keep `CLAUDE.md` small. Write one after doing a task twice, not before.
    - **Exists now:** `design-doc-sync` (`.claude/skills/design-doc-sync/`). It checks `design_doc/` for changes since the last review
      (including uncommitted edits by the maintainer) before design-relevant work, and writes decisions back afterwards.
+   - **Exists now:** `update-object-catalog` (`.claude/skills/update-object-catalog/`, maintainer, 2026-12-13): new aircraft and objects after a
+     game patch, every catalog file, the tests that list aircraft by name, the post-attack home model (blank = propulsion default, fitted
+     once a type has data), and the `il2ks reprocess` existing installs need.
 5. **Review**: use `/code-review` on branches before merging, and a `/security-review` pass before releases.
 
 ## Conventions `[PROPOSED]`
