@@ -156,3 +156,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-19 (Yalu sortie 5745: a ditching is a lost aircraft and a kill for whoever damaged it, FR-ING-26 (02, 13); a ground spawn of the own side counts as a friendly airfield for landed/ditched, an inactive field is a ditching (13)).
   2026-12-19 (Yalu sortie 5744: a mission's parts are read in header-tick order, and an archive rebuilt for late parts is written in part order (12, 02 FR-ING-18)).
   2026-12-19 (0.9.0 released: ditching = loss + kill (FR-ING-26), parts in header-tick order, escaped-capture depth on the sortie page).
+  2026-12-19 (0.9.1: a pilot out of his aircraft ends the timeline at his AType 16 position, not at the zero position of AType 4 `PLID:0` (12, 13); Windows Python build 20261215).

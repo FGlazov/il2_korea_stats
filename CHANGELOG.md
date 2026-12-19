@@ -1,13 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.9.1 (2026-12-19)
 
-- **Fixed: the sortie timeline put a pilot who climbed out of his aircraft at "x 0, z 0".** The game writes no position
-  when a pilot ends a sortie outside his aircraft, and the timeline showed that as the place the sortie ended, while
-  "Left the server" showed the aircraft. Both rows now show where the pilot actually was, so a walk away from a ditched
-  aircraft shows on the page (it always counted for the capture check). **Run `il2ks reprocess --all`** to fix the
+The sortie timeline now shows where a pilot who left his aircraft actually ended up, instead of "x 0, z 0". **Run
+`il2ks reprocess --all`** after the upgrade to fix the sorties you already have (it also applies 0.9.0's changes, if
+you haven't reprocessed since).
+
+- **Fixed: the sortie timeline put a pilot who left his aircraft (bailed out or climbed out) at "x 0, z 0".** The game
+  writes no position when a pilot ends a sortie outside his aircraft, and the timeline showed that as the place the
+  sortie ended, while "Left the server" showed the aircraft. Both rows now show where the pilot actually was, so a walk
+  away from a ditched aircraft shows on the page (it always counted for the capture check). **Run `il2ks reprocess --all`** to fix the
   sorties you already have.
-
 - Updated: the Windows installer's Python is a newer build of the same 3.13.18, with OpenSSL 3.5.10 and expat 2.11.0
   (both security releases; neither fix is reachable through il2ks: Caddy handles TLS, and the only XML il2ks reads is an
   SVG an admin uploads). Also a2wsgi 1.10.11 and, in the Docker image, uv 0.13.16.
