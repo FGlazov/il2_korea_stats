@@ -184,6 +184,30 @@ def test_late_part_after_originals_moved_extends_the_archive(env: Env) -> None:
     assert Mission.objects.filter(mission_uid=A).count() == 1
 
 
+def test_a_late_part_from_the_middle_goes_into_its_place_in_the_archive(env: Env) -> None:
+    """Yalu mission 215 (2026-12-18): parts 1-9 arrived after later ones. The rebuilt archive appended them at its end,
+    so a takeoff came before the spawn it belonged to and sortie 5744 "never took off". The archive keeps part order."""
+    for n, body in ((0, b"T:0 AType:15 VER:18\r\nT:0 AType:0\r\n"), (2, b"T:2 AType:15 VER:18\r\nT:2 AType:7\r\n")):
+        path = env.logs / part_name(A, n)
+        path.write_bytes(body)
+        set_mtime(path, T0 - timedelta(seconds=600))
+    env.ingest()
+    late = env.logs / part_name(A, 1)
+    late.write_bytes(b"T:1 AType:15 VER:18\r\nT:1 AType:5\r\n")
+    set_mtime(late, T0 - timedelta(seconds=700))
+
+    summary = env.ingest()
+
+    assert summary.ok == [A]
+    new = b"".join(iter_source_bytes(env.archive_of(A)))
+    assert new == (
+        b"T:0 AType:15 VER:18\r\nT:0 AType:0\r\n"
+        b"T:1 AType:15 VER:18\r\nT:1 AType:5\r\n"
+        b"T:2 AType:15 VER:18\r\nT:2 AType:7\r\n"
+    )
+    assert env.runs(A)[-1].files == [part_name(A, 0), part_name(A, 1), part_name(A, 2)]
+
+
 def test_failure_is_recorded_with_backoff_and_does_not_block_the_next_mission(env: Env) -> None:
     parts_a = env.add(A)
     env.add(B)

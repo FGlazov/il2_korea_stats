@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Fixed: a takeoff, a hit or a kill could be lost when a mission's log parts arrived out of order.** When parts
+  turned up late after the earlier ones were archived and moved, the rebuilt archive put them at its end, so an event
+  could come before the spawn of its aircraft and be dropped: a pilot who flew for 25 minutes "never took off", his
+  disconnect under fire was no death, and the pilot who shot him up got no kill. il2ks now reads every mission's parts
+  in the order the server wrote them, and writes rebuilt archives in that order. **Run `il2ks reprocess --all`** to
+  repair the missions you already have.
 - **A ditching is a lost aircraft, and a kill for whoever damaged it.** An aircraft that comes down away from a friendly
   airfield was only labelled "Ditched" so far: the game writes no destruction line for it, so nothing was lost and the
   pilot who shot it up got no credit. Now it counts as an aircraft lost (the pilot lives, or is captured), and the

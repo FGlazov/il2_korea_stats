@@ -55,6 +55,12 @@ def mission_uid_from_name(name: str) -> str | None:
     return None if m is None else m.group(1)
 
 
+def part_number(name: str) -> int:
+    """`missionReport(2026-09-19_22-34-13)[3].txt` -> 3; -1 for a name that doesn't match (sorts first)."""
+    m = _NAME_RE.fullmatch(name)
+    return -1 if m is None else int(m.group(2))
+
+
 def _span_key(bound: SpanBound) -> str:
     """The start of a mission UID that a span's end compares with: `2026-09-19`, or `2026-09-19_22-34` with a time."""
     return bound.strftime("%Y-%m-%d_%H-%M") if isinstance(bound, datetime) else bound.isoformat()
@@ -164,11 +170,68 @@ def _read_file_lines(path: Path) -> Iterator[str]:
             yield from _decode_lines(raw)
 
 
+PART_HEADER = " AType:15 "
+"""Every part the server writes starts with `T:<n> AType:15 VER:18` (doc 12); `<n>` grows with the part number."""
+
+_HEADER_SEARCH_END = 24  # "T:" + a tick of up to 12 digits + PART_HEADER: never searched past this
+
+
+def part_header_tick(line: str) -> int | None:
+    """The tick of a part header line (`T:12654 AType:15 VER:18`), else `None`. Line endings may be attached."""
+    at = line.find(PART_HEADER, 0, _HEADER_SEARCH_END)
+    if at < 3 or not line.startswith("T:"):
+        return None
+    digits = line[2:at]
+    return int(digits) if digits.isdigit() else None
+
+
+def in_part_order(lines: Iterable[str]) -> Iterator[str]:
+    """The lines with the mission's parts in the order the server wrote them, by their header ticks (stable).
+
+    An archive can hold parts out of order (Yalu mission 215, 2026-12-18: an archive rebuilt for late parts had them
+    at its end), and a line read before the event that created its object is lost (sortie 5744's takeoff). No part can
+    be passed on before the whole mission is read, since a lower part can still come last; so one pass collects the
+    lines into one list and notes the part headers (a bounded `str.find` per line). In order, as every sample mission
+    but one is, that list is yielded as it is; only a scrambled mission is sorted, by slices of the list.
+
+    A header tick that comes twice is no scramble but the same mission twice (a feeder that appended it again): it is
+    left as it is, so the replay still meets every sortie twice and the ingest refuses the log ("same sortie twice")."""
+    buffered: list[str] = []
+    headers: list[tuple[int, int]] = []  # (header tick, index of the header line in `buffered`)
+    seen: set[int] = set()
+    ordered = True
+    repeated = False
+    previous = -1
+    for line in lines:
+        if line.find(PART_HEADER, 0, _HEADER_SEARCH_END) != -1:
+            tick = part_header_tick(line)
+            if tick is not None:
+                ordered = ordered and tick >= previous
+                repeated = repeated or tick in seen
+                seen.add(tick)
+                previous = tick
+                headers.append((tick, len(buffered)))
+        buffered.append(line)
+    if ordered or repeated:
+        yield from buffered
+        return
+    yield from buffered[: headers[0][1]]  # lines before the first header stay first
+    bounds = [*(start for _, start in headers), len(buffered)]
+    parts = sorted(range(len(headers)), key=lambda i: headers[i][0])
+    for i in parts:
+        yield from buffered[bounds[i] : bounds[i + 1]]
+
+
 def read_mission_lines(log: MissionLog) -> Iterator[str]:
-    """Yield the mission's lines in order, without line endings. Reads `.txt.zip` archives without extracting them.
+    """Yield the mission's lines in part order (`in_part_order`), without line endings. Reads `.txt.zip` archives
+    without extracting them.
 
     A UTF-8 byte order mark at the start of a file is dropped. Raises `ValueError` for a zip that doesn't hold
     exactly one `.txt`."""
+    return in_part_order(_read_lines_as_stored(log))
+
+
+def _read_lines_as_stored(log: MissionLog) -> Iterator[str]:
     for path in log.files:
         lines = _read_file_lines(path)
         for first in lines:

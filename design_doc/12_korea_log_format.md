@@ -20,6 +20,13 @@ The maintainer's theory is confirmed:
 - **DServer writes plain, unzipped `.txt` files**: `missionReport(<local start time>)[N].txt`, with `N` = 0, 1, 2, …
   A new part starts every ~15 s (based on BoS docs and the old loader's comment that "new logs appear at least every 30 s").
   Evidence in the samples: `T:<n> AType:15 VER:18` appears about 690 times per mission. It's the header line of every part.
+  Its tick grows with `N` (every part of the 235 sample and 7 Yalu missions of 2026-12-18 but one), and the events of a part can
+  tick a little before its header (the header is written when the part is). **il2ks reads a mission's parts in header-tick order**
+  (`files.in_part_order`, stable), whatever order a file holds them in `[DECIDED]` (maintainer, 2026-12-19): Yalu mission 215 had
+  parts 1-9 stored after later ones in its archive, so a takeoff came before its aircraft's spawn and was lost (sortie 5744 "never
+  took off"). An ordered file is passed on as read; only a scrambled one is sorted (+22 ms on a 194k-line mission, 7% of its parse).
+  A header tick that comes twice means the same mission twice (a feeder appended it again), not a scramble: that file is left as
+  it is, so the ingest still refuses it ("same sortie twice").
 - **Zips are made by post-processing**. `il2_stats/src/stats/stats_whore.py::backup_log` concatenates all parts into
   one file named after part `[0]` and writes `<name>.txt.zip` (`ZIP_LZMA`, under `backup/YYYY/M/D/`). The samples follow
   the same convention but use DEFLATE and per-month folders, so the server's own tooling produced them, not stock il2_stats.

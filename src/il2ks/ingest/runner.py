@@ -25,7 +25,7 @@ from il2ks import __version__
 from il2ks.config import AfterArchive, Config
 from il2ks.core.catalog.loader import Catalog, country_side_warnings, load_default_catalog
 from il2ks.core.logparse.events import LogEvent
-from il2ks.core.logparse.files import MissionLog, MissionLogKind, group_mission_files, parse_mission
+from il2ks.core.logparse.files import MissionLog, MissionLogKind, group_mission_files, parse_mission, part_number
 from il2ks.core.logparse.parser import ParseStats
 from il2ks.core.replay.result import MissionResult
 from il2ks.core.replay.state import run as replay_run
@@ -318,6 +318,7 @@ class SourcePlan:
     sources: tuple[Path, ...]  # what goes into the archive, in order
     names: tuple[str, ...]  # file names the archive will hold (recorded on IngestRun.files)
     warnings: tuple[str, ...] = ()
+    in_part_order: bool = False  # the sources' lines need putting in part order (`write_archive(in_part_order=)`)
 
 
 def plan_sources(item: Found, previous: IngestRun | None, data_dir: Path) -> SourcePlan:
@@ -339,7 +340,10 @@ def plan_sources(item: Found, previous: IngestRun | None, data_dir: Path) -> Sou
     reappeared = [p.name for p in current if p.name in known]
     if reappeared:
         warnings = (f"{len(reappeared)} part(s) reappeared after archiving; kept the archived copy: {reappeared[:5]}",)
-    return SourcePlan((archive, *new), (*previous.files, *(p.name for p in new)), warnings)
+    # A late part can belong anywhere, not only after the archived ones (Yalu mission 215: parts 1-9 came after 10-28):
+    # the archive is rewritten in part order, and its file list too.
+    names = sorted((*previous.files, *(p.name for p in new)), key=part_number)
+    return SourcePlan((archive, *new), tuple(names), warnings, in_part_order=True)
 
 
 def _first_part_mtime(item: Found) -> datetime | None:
@@ -379,7 +383,11 @@ def ingest_mission(
         first = item.files[0].mtime if item.files else None
         target = archive_path_for(cfg.archive_dir, uid)
         archived = write_archive(
-            plan.sources, target, uid, datetime.fromtimestamp(first) if first is not None else None
+            plan.sources,
+            target,
+            uid,
+            datetime.fromtimestamp(first) if first is not None else None,
+            in_part_order=plan.in_part_order,
         )
         run.files = list(plan.names)
         run.archive_path = target.relative_to(cfg.data_dir).as_posix()

@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 from il2ks.config import AfterArchive
+from il2ks.core.logparse.files import in_part_order as order_parts
 
 log = logging.getLogger(__name__)
 
@@ -87,13 +88,42 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _concatenated(sources: Sequence[Path]) -> Iterator[bytes]:
+    """The sources' bytes one after the other, with a line break between two when one doesn't end with one."""
+    last = b"\n"
+    for source in sources:
+        if not last.endswith(b"\n"):
+            yield b"\r\n"
+        for chunk in iter_source_bytes(source):
+            yield chunk
+            last = chunk
+
+
+def _in_part_order(chunks: Iterator[bytes]) -> Iterator[bytes]:
+    """The whole log with its parts in the order the server wrote them (`files.in_part_order`). Latin-1 maps every byte
+    to one character and back, so the bytes stay exactly what they were, whatever the log's encoding."""
+    text = b"".join(chunks).decode("latin-1")
+    pieces = text.split("\n")  # not `splitlines`: it would also split at \x85, \x1c and others
+    lines = [piece + "\n" for piece in pieces[:-1]]
+    if pieces[-1]:
+        lines.append(pieces[-1] + "\r\n")  # a last line without its break may move into the middle
+    yield "".join(order_parts(lines)).encode("latin-1")
+
+
 def write_archive(
-    sources: Sequence[Path], target: Path, mission_uid: str, entry_time: datetime | None = None
+    sources: Sequence[Path],
+    target: Path,
+    mission_uid: str,
+    entry_time: datetime | None = None,
+    *,
+    in_part_order: bool = False,
 ) -> ArchiveResult:
     """Concatenate `sources` into `target` (zip, one entry) and verify it. Replaces an existing archive atomically.
 
     A line break is inserted between sources when one doesn't end with one, so parts never merge lines.
-    `entry_time` (local time, as zip stores it) defaults to now; callers pass part [0]'s mtime (TD-15 hint)."""
+    `entry_time` (local time, as zip stores it) defaults to now; callers pass part [0]'s mtime (TD-15 hint).
+    `in_part_order`: put the parts in order by their header lines (an old archive plus late parts, FR-ING-18); this
+    reads the whole mission into memory, which only that rare rebuild does."""
     if not sources:
         raise ArchiveError(f"{mission_uid}: no source files")
     if not target.parent.is_dir():  # a stat is cheaper than `mkdir(exist_ok=True)`, which fails first
@@ -110,17 +140,11 @@ def write_archive(
             zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as zf,
             zf.open(info, "w", force_zip64=True) as out,
         ):
-            last = b"\n"
-            for source in sources:
-                if not last.endswith(b"\n"):
-                    out.write(b"\r\n")
-                    digest.update(b"\r\n")
-                    size += 2
-                for chunk in iter_source_bytes(source):
-                    out.write(chunk)
-                    digest.update(chunk)
-                    size += len(chunk)
-                    last = chunk
+            chunks = _concatenated(sources)
+            for chunk in _in_part_order(chunks) if in_part_order else chunks:
+                out.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
         content_sha = digest.hexdigest()
         verify_archive(tmp, content_sha)
         zip_sha = file_sha256(tmp)
