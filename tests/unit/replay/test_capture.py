@@ -69,8 +69,8 @@ def test_landing_far_from_a_friendly_airfield_is_a_ditching() -> None:
     sc = Scenario()
     sc.airfield(1, 601, Pos(50_000.0, 10.0, 50_000.0))
     sc.fly_a()
-    sc.land(100, 100)
-    sc.end(110, 100, 101)
+    sc.land(100, 100, FAR)  # not at the own spawn point: a ground spawn proves a field (2026-12-19)
+    sc.end(110, 100, 101, FAR)
     assert by_acct(sc.result(), 1).outcome == "ditched"
 
 

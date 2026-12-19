@@ -715,6 +715,8 @@ def timeline_text(sortie: PlayerSortie, kind: str, detail: str) -> str:
             return _("Crashed landing at an airfield")
         if detail == "strafed":
             return _("Destroyed on the ground")
+        if detail == "ditched":
+            return _("Came down away from a friendly airfield")
     if kind == "sortie_end":  # the outcome and the pilot's displayed fate: "Landed · Survived"
         fate = display.badge_spec(display.PILOT_FATES, display.pilot_fate_key(sortie))[0]
         return f"{display.badge_spec(display.OUTCOMES, detail)[0]} · {fate}"

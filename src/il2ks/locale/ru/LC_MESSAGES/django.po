@@ -1814,6 +1814,9 @@ msgstr "По игрокам"
 msgid "Calendar weeks in a row (Monday to Sunday, UTC) with at least one sortie."
 msgstr "Календарные недели подряд (с понедельника по воскресенье, UTC), в которых был хотя бы один вылет."
 
+msgid "Came down away from a friendly airfield"
+msgstr "Вынужденная посадка вне своего аэродрома"
+
 # llm-draft
 msgid "Cannon shells"
 msgstr "Снаряды пушек"

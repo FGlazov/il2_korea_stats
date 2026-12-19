@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **A ditching is a lost aircraft, and a kill for whoever damaged it.** An aircraft that comes down away from a friendly
+  airfield was only labelled "Ditched" so far: the game writes no destruction line for it, so nothing was lost and the
+  pilot who shot it up got no credit. Now it counts as an aircraft lost (the pilot lives, or is captured), and the
+  attackers get the kill and assists by the usual damage-based credit, in K/L, Elo, the PvE breakdown and the scores. The
+  sortie's timeline shows it as "Came down away from a friendly airfield". A landing where your own side spawns in that
+  mission counts as an airfield even when the log doesn't list one; a field that isn't active in the mission is a
+  ditching. **Run `il2ks reprocess --all`** to apply it to the missions you already have.
 - **The sortie page shows how far inside enemy territory a pilot came down who escaped capture**, too: "Escaped
   capture: 90 m inside enemy territory", next to the "Captured: 7.2 km inside enemy territory" line of 0.8.0. Short
   distances read in metres (yards for BLUFOR) instead of "0.1 km". **Run `il2ks reprocess --all`** to fill the line in

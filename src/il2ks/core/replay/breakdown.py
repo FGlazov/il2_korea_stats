@@ -253,6 +253,10 @@ def timeline(
             else ""
         )
         entries.append(TimelineEntry(loss.tick, kind, detail, loss.pos, counterpart, ram=rammed))
+    elif verdict.ditch_tick is not None:  # lost by a ditching: no AType 3, the touchdown away from a friendly airfield
+        kind = "shot_down" if verdict.loss_cause == "attacker" else "destroyed"
+        pos = next((p for t, p in airframe.landings if t == verdict.ditch_tick), None)
+        entries.append(TimelineEntry(verdict.ditch_tick, kind, "ditched", pos, counterpart))
     elif verdict.died_tick is not None:  # the crew member died but the aircraft wasn't lost
         crew = crew_death(sortie)
         kind = "killed" if verdict.loss_cause == "attacker" else "died"

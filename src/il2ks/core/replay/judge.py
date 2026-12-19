@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from il2ks.core.logparse.events import Pos
-from il2ks.core.replay.areas import at_friendly_airfield, depth_in_enemy_territory
+from il2ks.core.replay.areas import Airfield, at_friendly_airfield, depth_in_enemy_territory
 from il2ks.core.replay.capture import capture_chance, capture_roll, capture_seed
 from il2ks.core.replay.config import ReplayRules
 from il2ks.core.replay.credit import is_self_attack, unit_objects
@@ -34,7 +34,7 @@ from il2ks.core.replay.fate import (
     takeoff_accident,
     took_off,
 )
-from il2ks.core.replay.model import MissionFacts, Party, SortieState
+from il2ks.core.replay.model import MissionFacts, Party, SortieState, is_plausible_pos
 from il2ks.core.replay.result import (
     AircraftStatus,
     LossCause,
@@ -80,6 +80,7 @@ class Verdict:
     landing_damage: float = 0.0  # the most damage carried into a landing: a repaired one or the final one (`damage.py`)
     repairs: tuple[int, ...] = ()  # landings that are followed by a takeoff: the assumed repairs (`damage.py`)
     enemy_depth_m: float | None = None  # down on enemy ground (captured or not): metres to the enemy area's edge
+    ditch_tick: int | None = None  # lost by a ditching (no AType 3): the touchdown away from a friendly airfield
 
 
 def _landing_pos(sortie: SortieState, end_tick: int) -> Pos | None:
@@ -155,6 +156,13 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
     damage_cutoff = min(cutoff, mission_end - 1) if forced and mission_end is not None else cutoff
     off = took_off(sortie, active_end)  # same bound as the takeoffs and flight time that `resolve` reports
     lost = loss is not None or died is not None or bailout or disc_death
+    # Maintainer 2026-12-19: an aircraft that comes down away from a friendly airfield is lost, AType 3 or not, and the
+    # usual damage-based credit gives the kill (`kills._victims`). The pilot lives; the outcome stays `ditched`.
+    unlost = _outcome(sortie, facts, end, lost=False, attacker_cause=False, off=off, forced=forced)
+    ditch_tick = (
+        _ditch_tick(sortie, facts, end) if not lost and sortie.role == "pilot" and unlost == "ditched" else None
+    )
+    lost = lost or ditch_tick is not None
     attacker_cause = lost and (shot_down_directly or rammer is not None or attacker_involved(sortie, cutoff))
     loss_cause: LossCause = "none" if not lost else ("attacker" if attacker_cause else "self")
     structural = loss is not None and lost and structural_failure(sortie, loss, attacker_cause, rules)
@@ -223,7 +231,11 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
         active_end=active_end,
         cutoff_tick=damage_cutoff,
     )
-    outcome = _outcome(sortie, facts, end, lost=lost, attacker_cause=attacker_cause, off=off, forced=forced)
+    outcome = (
+        "ditched"
+        if ditch_tick is not None
+        else _outcome(sortie, facts, end, lost=lost, attacker_cause=attacker_cause, off=off, forced=forced)
+    )
     # Maintainer 2026-10-05: a landing made with damage counts for the damaged-landing medal and quips even when a
     # repair and more flying follow. The final landing carries the damage the sortie ends with.
     landing_damage = max(damage_at_repairs(counted, repairs), damage_taken if outcome == "landed" else 0.0)
@@ -273,6 +285,7 @@ def judge(sortie: SortieState, facts: MissionFacts, rules: ReplayRules, *, final
         repairs=repairs,
         ended_by_mission_end=forced,
         enemy_depth_m=depth,
+        ditch_tick=ditch_tick,
     )
 
 
@@ -307,6 +320,14 @@ def _outcome(
     return _landed_or_ditched(sortie, facts, end)
 
 
+def _ditch_tick(sortie: SortieState, facts: MissionFacts, end: int) -> int | None:
+    """The touchdown that made the outcome `ditched`: the last landing, up to the mission end for a forced sortie."""
+    mission_end = facts.first_mission_end
+    upto = min(end, mission_end) if mission_end is not None else end
+    landings = [t for t, _ in sortie.airframe.landings if sortie.spawn_tick <= t <= upto]
+    return landings[-1] if landings else None
+
+
 def _landed_or_ditched(sortie: SortieState, facts: MissionFacts, end: int) -> Outcome:
     pos = _landing_pos(sortie, end)
     if pos is None:
@@ -314,4 +335,11 @@ def _landed_or_ditched(sortie: SortieState, facts: MissionFacts, end: int) -> Ou
     airfields = list(facts.airfields.values())
     if not any(a.coalition == sortie.coalition for a in airfields):
         return "landed"  # no friendly airfield logged: can't tell, so don't call it a ditching
+    # A ground spawn of the own side proves an active friendly field even without its AType 9. A landing at a field that
+    # is not active in this mission (no AType 9, nobody spawns there) is a ditching (maintainer 2026-12-19).
+    airfields += [
+        Airfield(s.coalition, s.spawn_pos)
+        for s in facts.sorties
+        if s.role == "pilot" and s.spawn_type != "air" and is_plausible_pos(s.spawn_pos)
+    ]
     return "landed" if at_friendly_airfield(pos, sortie.coalition, airfields) else "ditched"

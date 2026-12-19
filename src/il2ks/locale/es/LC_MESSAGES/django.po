@@ -1809,6 +1809,9 @@ msgstr "Por jugador"
 msgid "Calendar weeks in a row (Monday to Sunday, UTC) with at least one sortie."
 msgstr "Semanas naturales seguidas (de lunes a domingo, UTC) con al menos una salida."
 
+msgid "Came down away from a friendly airfield"
+msgstr "Aterrizaje forzoso lejos de un aeródromo propio"
+
 # llm-draft
 msgid "Cannon shells"
 msgstr "Proyectiles de cañón"

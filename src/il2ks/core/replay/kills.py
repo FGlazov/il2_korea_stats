@@ -81,6 +81,10 @@ def _victims(facts: MissionFacts, verdicts: list[Verdict], rules: ReplayRules) -
         loss = verdict.loss
         if loss is not None:
             victims.append(_Victim(airframe, sortie, loss.tick, loss.pos, loss.by, _via(sortie, verdict, loss.by)))
+        elif verdict.ditch_tick is not None:
+            # Lost by a ditching (maintainer 2026-12-19): credited at the touchdown, whatever the pilot did afterwards
+            pos = next((p for t, p in airframe.landings if t == verdict.ditch_tick), None)
+            victims.append(_Victim(airframe, sortie, verdict.ditch_tick, pos or airframe.pos, None, "direct"))
         elif verdict.is_plane_lost and (verdict.disconnect_death or verdict.bailout or verdict.died_tick is not None):
             # Lost without an AType 3 for the aircraft: pilot killed, abandoned or disconnected aircraft
             bot = sortie.bot

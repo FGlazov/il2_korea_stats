@@ -194,11 +194,18 @@ fate disconnected without a disconnect death, without an attacker's kill line an
               → no loss, no death (the abandoned aircraft's later crash is ignored)
 fate disconnected and an attacker's kill line after the exit → the aircraft is lost and credited (FR-ING-22);
               a death only by the two rules above
+ditched loss  = `[DECIDED]` (maintainer 2026-12-19, Yalu sortie 5745: an IL-10 shot up by an F-80 put down in a field, no AType 3,
+              no kill): a pilot sortie that nothing above lost and whose outcome is `ditched` (see Outcome: the aircraft came to rest
+              away from a friendly airfield; also when the mission end forced the sortie, or the pilot left the server afterwards)
+              → the aircraft is lost at that touchdown (`Verdict.ditch_tick`), the pilot lives (or is captured). Kill credit as for
+              any loss (Kills and credit), the victim record sits at the touchdown. A field not active in the mission (no AType 9,
+              nobody of the own side spawns there) is no friendly airfield: landing there is a ditching (maintainer). In the 235
+              sample missions 321 of 324 ditchings became losses: 134 to attackers (72 player kills, 18 assists), 187 of their own
 destroyed BEFORE the disconnect (any time; OQ-36, maintainer 2026-10-03: "exit server" instead of "end sortie" is fine to press)
               → a normal loss of the sortie (outcome, cause and credit as usual), and a death by the same rule as a normal end:
                 only when the aircraft was not on the ground at the end
 
-is_plane_lost = loss, or died, or bailed out, or disconnect death
+is_plane_lost = loss, or died, or bailed out, or disconnect death, or ditched loss
 loss_cause    = none      if nothing was lost
               = attacker  if the kill line names an attacker other than the sortie itself,
                           or any attacker hit or damage on the aircraft or crew came before the loss
@@ -318,7 +325,7 @@ sortie that flies on after repair; those 89 crashes stay out of both stats (late
 
 ```
 Was the aircraft lost (is_plane_lost)?
-├─ yes → shot_down if loss_cause = attacker, else crashed
+├─ yes → ditched if it is a ditched loss, else shot_down if loss_cause = attacker, else crashed
 └─ no: Did it ever take off?
    ├─ no  → not_taken_off
    └─ yes: Forced by mission end?            (the state the mission end found it in; flag ended_by_mission_end)
@@ -330,8 +337,9 @@ Was the aircraft lost (is_plane_lost)?
             └─ no: Airborne at the end (despawned in the air, or a gunner who left a flying aircraft)?
                ├─ yes → unknown          (in_flight is only for sorties still open in a snapshot)
                └─ no  → landed / ditched:
-                        landed  if the last landing was within 4 km of a friendly airfield,
-                                or no landing / no friendly airfield was logged (can't tell)
+                        landed  if the last landing was within 4 km of a friendly airfield (an AType 9 airfield of the own
+                                coalition, or a ground spawn of the own side in this mission, 2026-12-19: the game does not
+                                always write the AType 9), or no landing / no friendly AType 9 was logged (can't tell)
                         ditched otherwise
 ```
 
@@ -351,6 +359,8 @@ Was the aircraft lost (is_plane_lost)?
   page's note "after the pilot bailed out" would be false (Yalu sortie 2175, 2026-12-05). A bailout always stays `abandoned_aircraft`:
   its AType 4 comes when the player quits, often under the parachute after the aircraft crashed (doc 12), so the order says nothing.
 - A disconnect or bailout without an AType 3 for the aircraft still creates the victim record (at sortie end), so damage-based credit applies.
+  So does a ditched loss (at the touchdown, `via` `direct`; maintainer 2026-12-19). The victim's timeline shows it as `shot_down` / `destroyed`
+  with detail `ditched` ("Came down away from a friendly airfield").
 - **Victims**: every destroyed object except crew, equipment (parachutes, ejection seats, spotters, vehicle turrets), gunner turrets and
   ordnance. **Static objects count as
   ground kills** (maintainer: keep everything, score them low later).
