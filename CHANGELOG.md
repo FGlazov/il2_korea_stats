@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 (2026-12-19)
+
+An aircraft that comes down away from a friendly airfield now counts as lost, and the pilots who damaged it get the
+kill. Missions whose log parts reached il2ks out of order are read in the right order again, so no takeoff, hit or kill
+gets lost on the way. The sortie page also says how far inside enemy territory a pilot came down who escaped capture.
+
+**Run `il2ks reprocess --all` once after the upgrade** (or press **Reprocess all missions** on the admin's Ingestion
+status page). It applies the ditching rule and the part order to the missions you already have, and fills in the
+escaped-capture distance.
 
 - **Fixed: a takeoff, a hit or a kill could be lost when a mission's log parts arrived out of order.** When parts
   turned up late after the earlier ones were archived and moved, the rebuilt archive put them at its end, so an event
@@ -19,6 +27,11 @@
   capture: 90 m inside enemy territory", next to the "Captured: 7.2 km inside enemy territory" line of 0.8.0. Short
   distances read in metres (yards for BLUFOR) instead of "0.1 km". **Run `il2ks reprocess --all`** to fill the line in
   for the sorties you already have.
+
+### Templates changed (check your custom/ overrides)
+
+No override contract changed. `sorties/parts/summary.html` has the new "Escaped capture" line; an override without it
+keeps working but does not show it.
 
 ## 0.8.5 (2026-12-07)
 
