@@ -130,3 +130,21 @@ def test_final_result_is_not_provisional_without_atype16() -> None:
     (snap,) = replay.snapshot().sorties
     assert snap.pilot_fate == "in_aircraft"
     assert replay.finish().sorties[0].pilot_fate == "unknown"
+
+
+def test_a_ground_exit_shows_where_the_pilot_walked_to_not_a_zero_position() -> None:
+    """Yalu sortie 5786 (mission 215, 2026-12-18): an F-86 ditched, the pilot climbed out and walked 440 m. The AType 4
+    `PLID:0` line carries (0, 0, 0), and the timeline showed "Sortie ended" at x 0, z 0 and "Left the server" at the
+    aircraft; where the pilot ended up (AType 16), the position the capture check uses, showed nowhere."""
+    landed, walked = Pos(20_000.0, 50.0, 20_000.0), Pos(19_600.0, 50.0, 20_100.0)
+    sc = Scenario()
+    sc.fly_a()
+    sc.land(100, 100, landed)
+    sc.end(180, 0, 101)  # PLID:0: the zero position the game writes
+    sc.remove_bot(180.1, 101, walked)
+    sc.disconnect(193, 1)
+    a = by_acct(sc.result(), 1)
+    rows = {e.kind: e.pos for e in a.timeline}
+    assert rows["landing"] == landed
+    assert rows["sortie_end"] == walked
+    assert rows["disconnect"] == walked

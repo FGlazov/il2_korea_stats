@@ -374,12 +374,13 @@ class Replay:
         if sortie.end_tick is None:
             sortie.end_tick = event.tick
             sortie.airborne_at_end = sortie.airframe.airborne
-        sortie.end_aircraft_id = event.aircraft_id
-        sortie.end_pos = event.pos
-        sortie.ended_by_removal = False
         # `PLID:0` (the pilot was out of the aircraft) is an empty record: zero ammunition and a zero position on every
-        # such line (doc 12). Reading it as "nothing left" made every bailout and ground exit fire its whole load.
+        # such line (doc 12). Reading it as "nothing left" made every bailout and ground exit fire its whole load, and
+        # its position put the sortie's end at x 0, z 0 (Yalu sortie 5786): the pilot's AType 16 says where he was.
         seated = event.aircraft_id != 0
+        sortie.end_aircraft_id = event.aircraft_id
+        sortie.end_pos = event.pos if seated else None
+        sortie.ended_by_removal = False
         sortie.ammo_left = AmmoCounts(event.bullets, event.shells, event.bombs, event.rockets) if seated else None
 
     def _on_bot_removed(self, event: BotRemovedEvent) -> None:

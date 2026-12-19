@@ -269,9 +269,13 @@ def timeline(
             TimelineEntry(tick if tick is not None else end, "bailout", pos=bot.removed_pos or bot.bailout_pos)
         )
     if verdict.disconnect_tick is not None or verdict.fate == "disconnected":
+        # A pilot who had left the aircraft (AType 4 `PLID:0`) leaves the server where he stood, not where it stands
+        left = sortie.bot.removed_pos if sortie.end_aircraft_id == 0 else None
         entries.append(
             TimelineEntry(
-                verdict.disconnect_tick if verdict.disconnect_tick is not None else end, "disconnect", pos=airframe.pos
+                verdict.disconnect_tick if verdict.disconnect_tick is not None else end,
+                "disconnect",
+                pos=left or airframe.pos,
             )
         )
     going = not final and sortie.is_open and not verdict.ended_by_mission_end and verdict.outcome in STILL_GOING
