@@ -158,4 +158,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-19 (Yalu sortie 5744: a mission's parts are read in header-tick order, and an archive rebuilt for late parts is written in part order (12, 02 FR-ING-18)).
   2026-12-19 (0.9.0 released: ditching = loss + kill (FR-ING-26), parts in header-tick order, escaped-capture depth on the sortie page).
   2026-12-19 (0.9.1: a pilot out of his aircraft ends the timeline at his AType 16 position, not at the zero position of AType 4 `PLID:0` (12, 13); Windows Python build 20261215).
-  2026-12-20 (maps: doc 18, FR-WEB-30..34, FR-OPS-8, TD-29, OQ-161; `Mission.map_areas`/`map_airfields`, the `MissionMapEvent` table; map data from Combat Box, never shipped; the "Hot spots" entry moved into the History menu).
+  2026-12-20 (maps: doc 18, FR-WEB-30..34, FR-OPS-8, TD-29, OQ-161; `Mission.map_areas`/`map_airfields`, the `MissionMapEvent` table; map data from Combat Box, never shipped; the "Hot spots" entry moved into the History menu; sortie replay FR-WEB-35).
