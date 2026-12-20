@@ -27,7 +27,7 @@ from il2ks.queries.paging import ROW_PAGE_SIZE
 from il2ks.queries.stat_marks import sortie_thresholds
 from il2ks.queries.tours import is_quiet_tour, pilot_absence, tour_choice_from, tour_id_query, tour_query
 from il2ks.rule_settings import effective_rules
-from il2ks.web import columns, display, object_names
+from il2ks.web import columns, display, mappack, object_names
 from il2ks.web.admin_rules import base_rules
 from il2ks.web.context_processors import site_row
 from il2ks.web.sortie_view import (
@@ -36,6 +36,8 @@ from il2ks.web.sortie_view import (
     counterpart_object_types,
     counterpart_sortie_ids,
     sortie_marks,
+    timeline_entries,
+    timeline_position,
 )
 
 DAMAGE_PARAM = "page_damage"
@@ -266,6 +268,9 @@ def sortie_detail(request: HttpRequest, pk: int) -> HttpResponse:
             "damage_page": damage_page,
             "damage_param": DAMAGE_PARAM,
             "damage_open": DAMAGE_PARAM in request.GET,
+            # FR-WEB-31: the sortie map, only with a map pack and at least one event that has a position
+            "show_map": mappack.active_pack() is not None
+            and any(timeline_position(entry) is not None for entry in timeline_entries(sortie)),
             "sortie_marks": marks,
             "ram_note": ram_note(request) if detail.has_ram else "",
             "penalty_notes": penalty_notes(request, sortie),

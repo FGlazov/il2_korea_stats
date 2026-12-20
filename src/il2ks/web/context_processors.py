@@ -20,6 +20,7 @@ from django.utils.safestring import SafeString
 from il2ks import __version__
 from il2ks.db.models import NavIcon, NoticeLevel, SiteSettings
 from il2ks.db.validators import validate_http_url
+from il2ks.web import mappack
 from il2ks.web.branding_images import background_css, has_background, icon_urls
 from il2ks.web.caching import request_data_version
 from il2ks.web.feature_image import HomeFeatureView, home_feature_view
@@ -112,6 +113,8 @@ def site(request: HttpRequest) -> dict[str, object]:
     - `bg_css`, `home_bg`, `header_bg`: the `:root` custom properties of the optional banner/header background pictures
       and whether each is set (`web.branding_images`); `icon_url`, `apple_touch_icon_url`: the uploaded tab icon ('' =
       the built-in favicon).
+    - `map_pack`: the installed map pack (`web.mappack.active_pack()`, no query) or None: pages show maps and the
+      "Hot spots" navigation entry only with one (doc 18).
     - `home_feature`: the large front-page image (`HomeFeatureView`) when the admin turned it on and it is usable,
       else None (`web.feature_image`; no query: it comes from the settings row).
     """
@@ -139,6 +142,7 @@ def site(request: HttpRequest) -> dict[str, object]:
         "site": row,
         "site_notice": site_notice(row, timezone.now()),
         "home_feature": feature,
+        "map_pack": mappack.active_pack(),
         "logo_url": logo_url,
         "nav_links": links,
         "site_links": [(link.label, link.url) for link in links],

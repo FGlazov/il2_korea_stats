@@ -896,6 +896,10 @@ msgid "Air assists"
 msgstr "Assistências aéreas"
 
 # llm-draft
+msgid "Air kill"
+msgstr "Abate aéreo"
+
+# llm-draft
 msgid "Air kill, a player's aircraft (points)"
 msgstr "Abate aéreo, aeronave de um jogador (pontos)"
 
@@ -3409,6 +3413,10 @@ msgid "Hot Streak"
 msgstr "Pegando Fogo"
 
 # llm-draft
+msgid "Hot spots"
+msgstr "Pontos quentes"
+
+# llm-draft
 msgid "Hours Aloft"
 msgstr "Horas de Voo"
 
@@ -3468,6 +3476,10 @@ msgstr "Como o HTTPS deve ser tratado?"
 #. Translators: tooltip of the "Outcome" column header of the sortie tables
 msgid "How the sortie ended for the aircraft: landed, shot down, crashed and so on."
 msgstr "Como a surtida terminou para a aeronave: pousou, foi abatida, caiu e assim por diante."
+
+# llm-draft
+msgid "How the sortie unfolded"
+msgstr "Como a surtida se desenrolou"
 
 # llm-draft
 msgid "Humanist sans-serif"
@@ -3677,6 +3689,10 @@ msgstr "Chave (AType:KEY)"
 # llm-draft
 msgid "Kill"
 msgstr "Abate"
+
+# llm-draft
+msgid "Kill hot spots"
+msgstr "Pontos quentes dos abates"
 
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
@@ -3997,6 +4013,22 @@ msgstr "Cartuchos de metralhadora"
 # llm-draft
 msgid "Main"
 msgstr "Principal"
+
+# llm-draft
+msgid "Map of the events of this sortie"
+msgstr "Mapa dos eventos desta surtida"
+
+# llm-draft
+msgid "Map of the front"
+msgstr "Mapa da frente"
+
+# llm-draft
+msgid "Map of where kills happened"
+msgstr "Mapa de onde ocorreram os abates"
+
+# llm-draft
+msgid "Map of where the kills of this mission happened"
+msgstr "Mapa de onde ocorreram os abates desta missão"
 
 # llm-draft
 msgid "Marks for the best pilots: sorties a pilot needs to be compared"
@@ -5791,6 +5823,11 @@ msgid "Showing %(first)s–%(last)s of %(all)s"
 msgstr "Exibindo %(first)s–%(last)s de %(all)s"
 
 # llm-draft
+#, python-format
+msgid "Showing the newest %(n)s kills of this range."
+msgstr "Mostrando os %(n)s abates mais recentes deste período."
+
+# llm-draft
 msgid "Shown"
 msgstr "Exibido"
 
@@ -6651,6 +6688,20 @@ msgid "The friendly side of the map has seen a lot of this pilot, from the sky t
 msgstr "O lado amigo do mapa já viu muito este piloto, do céu ao acampamento e à pista."
 
 # llm-draft
+msgid "The front"
+msgstr "A frente"
+
+# llm-draft
+#, python-format
+msgid "The front at the end of the last mission: <a href=\"%(url)s\">%(name)s</a>"
+msgstr "A frente no fim da última missão: <a href=\"%(url)s\">%(name)s</a>"
+
+# llm-draft
+#, python-format
+msgid "The front in the current mission: <a href=\"%(url)s\">%(name)s</a>"
+msgstr "A frente na missão atual: <a href=\"%(url)s\">%(name)s</a>"
+
+# llm-draft
 msgid "The fuel dump has filed a complaint. It has also filed an evacuation plan."
 msgstr "O depósito de combustível registrou uma queixa. E também um plano de evacuação."
 
@@ -7337,6 +7388,10 @@ msgstr[1] ""
 "as estatísticas e classificações."
 
 # llm-draft
+msgid "This tour"
+msgstr "Esta temporada"
+
+# llm-draft
 msgid "This tour has no missions."
 msgstr "Esta temporada não tem missões."
 
@@ -7952,6 +8007,10 @@ msgid "When this pilot last flew here."
 msgstr "Quando este piloto voou aqui pela última vez."
 
 # llm-draft
+msgid "Where the kills happened over many missions. Zoom in to see single kills."
+msgstr "Onde os abates aconteceram ao longo de muitas missões. Aproxime o zoom para ver cada abate."
+
+# llm-draft
 msgid "Where to find it:"
 msgstr "Onde encontrar:"
 
@@ -8076,6 +8135,10 @@ msgstr "Sim, reprocessar todas as missões"
 # llm-draft
 msgid "Yes, reprocess these missions"
 msgstr "Sim, reprocessar estas missões"
+
+# llm-draft
+msgid "Yesterday"
+msgstr "Ontem"
 
 # llm-draft
 msgid "You wore those targets down and somebody else finished them. Next time, the last shot is yours."

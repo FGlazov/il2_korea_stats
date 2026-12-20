@@ -910,6 +910,10 @@ msgid "Air assists"
 msgstr "Содействия в воздухе"
 
 # llm-draft
+msgid "Air kill"
+msgstr "Воздушная победа"
+
+# llm-draft
 msgid "Air kill, a player's aircraft (points)"
 msgstr "Воздушная победа над самолётом игрока (очки)"
 
@@ -3426,6 +3430,10 @@ msgid "Hot Streak"
 msgstr "В ударе"
 
 # llm-draft
+msgid "Hot spots"
+msgstr "Горячие точки"
+
+# llm-draft
 msgid "Hours Aloft"
 msgstr "Налёт"
 
@@ -3485,6 +3493,10 @@ msgstr "Как организовать HTTPS?"
 #. Translators: tooltip of the "Outcome" column header of the sortie tables
 msgid "How the sortie ended for the aircraft: landed, shot down, crashed and so on."
 msgstr "Чем закончился вылет для самолёта: посадка, сбит, авария и так далее."
+
+# llm-draft
+msgid "How the sortie unfolded"
+msgstr "Как проходил вылет"
 
 # llm-draft
 msgid "Humanist sans-serif"
@@ -3695,6 +3707,10 @@ msgstr "Ключ (AType:KEY)"
 # llm-draft
 msgid "Kill"
 msgstr "Победа"
+
+# llm-draft
+msgid "Kill hot spots"
+msgstr "Горячие точки побед"
 
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
@@ -4015,6 +4031,22 @@ msgstr "Пулемётные патроны"
 # llm-draft
 msgid "Main"
 msgstr "Основное"
+
+# llm-draft
+msgid "Map of the events of this sortie"
+msgstr "Карта событий этого вылета"
+
+# llm-draft
+msgid "Map of the front"
+msgstr "Карта линии фронта"
+
+# llm-draft
+msgid "Map of where kills happened"
+msgstr "Карта мест побед"
+
+# llm-draft
+msgid "Map of where the kills of this mission happened"
+msgstr "Карта мест побед в этой миссии"
 
 # llm-draft
 msgid "Marks for the best pilots: sorties a pilot needs to be compared"
@@ -5808,6 +5840,11 @@ msgid "Showing %(first)s–%(last)s of %(all)s"
 msgstr "Показано %(first)s–%(last)s из %(all)s"
 
 # llm-draft
+#, python-format
+msgid "Showing the newest %(n)s kills of this range."
+msgstr "Показаны %(n)s самых недавних побед за этот период."
+
+# llm-draft
 msgid "Shown"
 msgstr "Показано"
 
@@ -6671,6 +6708,20 @@ msgid "The friendly side of the map has seen a lot of this pilot, from the sky t
 msgstr "Наша сторона карты видела этого пилота много: от неба до лагеря и до полосы."
 
 # llm-draft
+msgid "The front"
+msgstr "Линия фронта"
+
+# llm-draft
+#, python-format
+msgid "The front at the end of the last mission: <a href=\"%(url)s\">%(name)s</a>"
+msgstr "Линия фронта в конце последней миссии: <a href=\"%(url)s\">%(name)s</a>"
+
+# llm-draft
+#, python-format
+msgid "The front in the current mission: <a href=\"%(url)s\">%(name)s</a>"
+msgstr "Линия фронта в текущей миссии: <a href=\"%(url)s\">%(name)s</a>"
+
+# llm-draft
 msgid "The fuel dump has filed a complaint. It has also filed an evacuation plan."
 msgstr "Склад ГСМ подал жалобу. А заодно и план эвакуации."
 
@@ -7339,6 +7390,10 @@ msgstr[2] ""
 "рейтинги."
 
 # llm-draft
+msgid "This tour"
+msgstr "Этот тур"
+
+# llm-draft
 msgid "This tour has no missions."
 msgstr "В этом туре нет миссий."
 
@@ -7953,6 +8008,10 @@ msgid "When this pilot last flew here."
 msgstr "Когда этот пилот вылетал здесь в последний раз."
 
 # llm-draft
+msgid "Where the kills happened over many missions. Zoom in to see single kills."
+msgstr "Где происходили победы за много миссий. Приблизьте карту, чтобы увидеть каждую победу."
+
+# llm-draft
 msgid "Where to find it:"
 msgstr "Где его найти:"
 
@@ -8077,6 +8136,10 @@ msgstr "Да, заново обработать все миссии"
 # llm-draft
 msgid "Yes, reprocess these missions"
 msgstr "Да, заново обработать эти миссии"
+
+# llm-draft
+msgid "Yesterday"
+msgstr "Вчера"
 
 # llm-draft
 msgid "You wore those targets down and somebody else finished them. Next time, the last shot is yours."
