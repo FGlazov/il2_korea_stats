@@ -98,6 +98,10 @@ be on a drive that needs your login (mapped network drives are per user; use a U
 Grant it with `icacls "D:\maps" /grant "NT SERVICE\il2ks:(OI)(CI)R"` as administrator. `il2ks doctor` checks the file.
 Details: [customizing.md](customizing.md#a-large-image-on-the-front-page).
 
+## Maps
+
+The map pages need a map pack from the il2ks maintainer. Open **il2ks command prompt** and run `il2ks map install <path of the zip>`. See [maps.md](maps.md).
+
 ## Upgrading
 
 Download the newer `il2ks-setup-<version>.exe` and run it over the old install. It notices the existing install and

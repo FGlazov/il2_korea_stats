@@ -30,7 +30,7 @@ PLANNED: dict[str, tuple[str, str]] = {}
 """Subcommands that exist only as stubs: name -> (requirement that plans it, one-line description)."""
 
 OPS_COMMANDS = frozenset(
-    {"setup", "createadmin", "admin", "doctor", "backup", "restore"}
+    {"setup", "createadmin", "admin", "doctor", "backup", "restore", "map"}
 )  # handlers: il2ks.ops.commands
 
 log = logging.getLogger("il2ks.cli")
@@ -178,6 +178,24 @@ def _add_ops_parsers(sub: SubParsers) -> None:
     restore.add_argument(
         "--force", action="store_true", help="restore even though il2ks seems to be running (stop it first if you can)"
     )
+
+    map_tools = sub.add_parser(
+        "map",
+        help="install, check or remove the map pack (the map data the maintainer hands out; FR-OPS-8)",
+        description=(
+            "The map pages need a map pack: a zip with the map data, which is not part of il2ks. Get it from the "
+            "il2ks maintainer and install it with 'il2ks map install <zip>'. Works while the site runs."
+        ),
+    ).add_subparsers(dest="map_command", required=True)
+    map_install = map_tools.add_parser(
+        "install",
+        help="install a map pack zip (replaces the installed one)",
+        description="Checks the zip, unpacks it "
+        "into <data dir>/map/, makes it the active pack and deletes older packs.",
+    )
+    map_install.add_argument("zip", type=Path, help="the map pack zip")
+    map_tools.add_parser("status", help="show the installed map pack")
+    map_tools.add_parser("remove", help="delete the installed map pack (the map pages then show no map)")
 
 
 def _add_translation_parsers(dev: SubParsers) -> None:
@@ -518,6 +536,7 @@ def _main(argv: Sequence[str] | None) -> int:
             "doctor": commands.cmd_doctor,
             "backup": commands.cmd_backup,
             "restore": commands.cmd_restore,
+            "map": commands.cmd_map,
         }
         return handlers[command](ns)
     print(f"il2ks {command}: not implemented yet (planned: {PLANNED[command][0]})", file=sys.stderr)
