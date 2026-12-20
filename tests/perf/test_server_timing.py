@@ -110,8 +110,21 @@ def test_every_public_page_has_a_budget() -> None:
 
 WIRE_BUDGET_KB_BY_URL_NAME: dict[str, int] = {}
 """Pages allowed past `WIRE_MAX_KB` (`tests.wire_size`), each with the reason."""
-NOT_HTML = frozenset({"healthz", "robots", "sitemap", "sitemap-site", "sitemap-missions", "sitemap-players"})
-"""Not read by people in a browser: a crawler or a monitor does not wait on the first round trip."""
+NOT_HTML = frozenset(
+    {
+        "healthz",
+        "robots",
+        "sitemap",
+        "sitemap-site",
+        "sitemap-missions",
+        "sitemap-players",
+        "mission-map",
+        "sortie-map",
+        "hotspots-map",
+    }
+)
+"""Not read by people in a browser: a crawler or a monitor does not wait on the first round trip; the map GeoJSON is
+    fetched by `map.js` after the page is shown."""
 
 
 @pytest.mark.parametrize("spec", [s for s in PAGES if s.url_name not in NOT_HTML], ids=_id)

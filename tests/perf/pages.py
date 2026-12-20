@@ -49,6 +49,13 @@ PAGES: tuple[PageSpec, ...] = (
     PageSpec(
         "aircraft-detail", lambda w: f"/aircraft/{w.aircraft_pk}/", 12
     ),  # + the tour tiles, the ammo mixes, the mods table
+    PageSpec("mission-map", lambda w: f"/missions/{w.mission_pk}/map.geojson", 3),
+    PageSpec("sortie-map", lambda w: f"/sorties/{w.sortie_pk}/map.geojson", 2),
+    PageSpec("hotspots-map", lambda w: "/hotspots/map.geojson", 4),
+    PageSpec("hotspots-map", lambda w: "/hotspots/map.geojson?range=yesterday", 4),
+    PageSpec("hotspots-map", lambda w: "/hotspots/map.geojson?range=30d", 4),
+    PageSpec("hotspots-map", lambda w: "/hotspots/map.geojson?range=tour", 5),
+    PageSpec("hotspots", lambda w: "/hotspots/", 2),
     PageSpec("live", lambda w: "/live/", 4, max_ms=250.0),
     PageSpec("page", lambda w: f"/p/{w.page_slug}/", 3, max_ms=250.0),  # settings, data version, the page row
     PageSpec("healthz", lambda w: "/healthz", 1, max_ms=100.0),  # the one-row database read, nothing else
