@@ -1,0 +1,4 @@
+/* il2ks-template: static/il2ks/map.css v1.0 - copy this line along when you override */
+/* Maps (doc 18): filled in by the map frontend work. */
+.map { min-height: 420px; }
+.map--big { min-height: 60vh; }

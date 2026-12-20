@@ -80,6 +80,21 @@
         ]
       }
     },
+    "static/il2ks/map.css": {
+      "version": "1.0",
+      "sha256": "989254b0d55d67e9086ccc19e56827bc65d87bc31a288637715298cf477a4489",
+      "contract": {
+        "defines": [
+          ".map",
+          ".map--big"
+        ]
+      }
+    },
+    "static/il2ks/map.js": {
+      "version": "1.0",
+      "sha256": "b84d8bdd5f1701cc2b3f57cf69ed525a622fd82785ca57d46f9fc16a8296cc6a",
+      "contract": {}
+    },
     "static/il2ks/missions.css": {
       "version": "2.2",
       "sha256": "2dac7a14d0d6a94889b9880d880c764145c946b13d1609b79f835bf7bb09e4ea",
