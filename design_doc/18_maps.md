@@ -127,3 +127,20 @@ Written by the ingest (level 1, like `Kill`), live saves included; old missions 
 - **No sortie map table**: the sortie map reads `PlayerSortie.timeline`, which already holds every key event with its position
   (TD-08). A table would only copy it (maintainer suggested one; declined `[PROPOSED]`).
 - The hot spots page reads at most 20 000 events per range (newest first) and says so when it cut.
+
+## Overlay GeoJSON (contract between the views and map.js) `[PROPOSED]`
+
+A `FeatureCollection` in lon/lat. Every feature has `properties.layer`; `side` is `"redfor"` (coalition 1), `"blufor"` (2) or
+`"none"`. Text in `title` is already translated by the server; map.js shows it, never builds sentences itself.
+
+| `layer` | Geometry | Properties |
+|---|---|---|
+| `area` | Polygon | `side` |
+| `airfield` | Point | `side` |
+| `kill` | Point | `kind` (`air` / `ground`), `side` (the killer's), `title` (optional, for the popup) |
+| `event` | Point | `kind` (the timeline kind: `spawn`, `takeoff`, `landing`, `kill`, `assist`, `hit_given`, `hit_taken`, `damaged`, `shot_down`, `killed`, `died`, `bailout`, `sortie_end`, ...), `group` (the marker style: `start`, `land`, `air_kill`, `ground_kill`, `assist`, `hit_given`, `hit_taken`, `loss`, `bailout`, `end`), `t` (`"mm:ss"` since spawn, `"h:mm:ss"` past an hour), `title`, `side` |
+| `track` | LineString | `side` (the pilot's): the events with a position joined in time order; not a flight path |
+
+A top-level foreign member `"il2ks": {"fit": [west, south, east, north] or null, "note": "..." or null}`: the box the map
+first shows (null: the pack bounds) and an optional note shown under the map (for example that the hot spots were cut at
+20 000 kills).
