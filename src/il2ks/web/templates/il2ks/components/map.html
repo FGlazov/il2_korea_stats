@@ -1,8 +1,45 @@
-{# il2ks-template: templates/il2ks/components/map.html v1.0 - copy this line along when you override #}
-{% load i18n %}{% comment %}
+{# il2ks-template: templates/il2ks/components/map.html v2.0 - copy this line along when you override #}
+{% load i18n static %}{% comment %}
   map.html: a map (doc 18). Include it only when `map_pack` is set (an installed pack, web.mappack.active_pack()).
   Context: map_pack (MapPack), map_mode ("front", "sortie" or "hotspots"), map_overlay_url (the page's overlay GeoJSON),
   map_label (the region's accessible name), map_size ("big" or "normal", default "normal").
   The page sends only this placeholder; static/il2ks/map.js loads MapLibre, the pack and the overlay when it scrolls into view.
+  The data-map-lib-* / data-map-glyphs-* attributes are the concrete static URLs (hashed names in production), so a CDN-free
+  and hash-safe setup works: map.js never builds a static path itself. The <template> holds every text map.js shows
+  (legend, credit, control labels): map.js hard-codes no English. Keys are the data-k values.
 {% endcomment %}<div class="map map--{{ map_size|default:'normal' }}" role="region" aria-label="{{ map_label }}"
-  data-map-mode="{{ map_mode }}" data-map-pack="{{ map_pack.base_url }}" data-map-overlay="{{ map_overlay_url }}"></div>
+  data-map-mode="{{ map_mode }}" data-map-pack="{{ map_pack.base_url }}" data-map-overlay="{{ map_overlay_url }}"
+  data-map-lib-js="{% static 'il2ks/vendor/maplibre/maplibre-gl.js' %}" data-map-lib-css="{% static 'il2ks/vendor/maplibre/maplibre-gl.css' %}"
+  data-map-glyphs-regular="{% static 'il2ks/vendor/fonts/open-sans/OpenSans-Regular-0-255.pbf' %}"
+  data-map-glyphs-bold="{% static 'il2ks/vendor/fonts/open-sans/OpenSans-Bold-0-255.pbf' %}"><template class="map__i18n">
+  <span data-k="loading">{% translate "Loading the map…" %}</span>
+  <span data-k="error">{% translate "The map could not be loaded." %}</span>
+  <span data-k="credit">{% translate "This map is based on work done by the Combat Box team." %}</span>
+  <span data-k="zoom_in">{% translate "Zoom in" %}</span>
+  <span data-k="zoom_out">{% translate "Zoom out" %}</span>
+  <span data-k="gesture_desktop">{% translate "Use Ctrl + scroll to zoom the map" %}</span>
+  <span data-k="gesture_mac">{% translate "Use ⌘ + scroll to zoom the map" %}</span>
+  <span data-k="gesture_mobile">{% translate "Use two fingers to move the map" %}</span>
+  <span data-k="legend">{% translate "Legend" %}</span>
+  <span data-k="redfor">{% translate "REDFOR area" %}</span>
+  <span data-k="blufor">{% translate "BLUFOR area" %}</span>
+  <span data-k="airfield">{% translate "Airfield, coloured by owner" %}</span>
+  {% if map_mode == "sortie" %}
+  <span data-k="start">{% translate "Start" %}</span>
+  <span data-k="land">{% translate "Landing" %}</span>
+  <span data-k="air_kill">{% translate "Air kill" %}</span>
+  <span data-k="ground_kill">{% translate "Ground kill" %}</span>
+  <span data-k="assist">{% translate "Assist" %}</span>
+  <span data-k="hit_given">{% translate "Hit given" %}</span>
+  <span data-k="hit_taken">{% translate "Hit taken" %}</span>
+  <span data-k="loss">{% translate "Shot down or died" %}</span>
+  <span data-k="bailout">{% translate "Bailout" %}</span>
+  <span data-k="end">{% translate "End of sortie" %}</span>
+  <span data-k="track">{% translate "The dashed line joins the key events in order. It is not the flight path." %}</span>
+  {% elif map_mode == "hotspots" %}
+  <span data-k="heat">{% translate "More kills" %}</span>
+  <span data-k="dot_air">{% translate "Air kill" %}</span>
+  <span data-k="dot_ground">{% translate "Ground kill" %}</span>
+  <span data-k="zoom_hint">{% translate "Zoom in to see single kills." %}</span>
+  {% endif %}
+</template></div>

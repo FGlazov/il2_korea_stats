@@ -901,6 +901,10 @@ msgid "Air assists"
 msgstr "Asistencias aéreas"
 
 # llm-draft
+msgid "Air kill"
+msgstr "Derribo aéreo"
+
+# llm-draft
 msgid "Air kill, a player's aircraft (points)"
 msgstr "Derribo aéreo, aeronave de un jugador (puntos)"
 
@@ -1177,6 +1181,10 @@ msgstr "Aviones, depósitos de munición, siempre que sean nuestros: este piloto
 # llm-draft
 msgid "Aircraft, meet meadow. Meadow, aircraft. It was short, but the introductions were firm."
 msgstr "Avión, prado; prado, avión. Las presentaciones fueron breves, pero el apretón fue firme."
+
+# llm-draft
+msgid "Airfield, coloured by owner"
+msgstr "Aeródromo, coloreado según su dueño"
 
 # llm-draft
 msgid "All"
@@ -1532,6 +1540,10 @@ msgid "BLUFOR"
 msgstr "BLUFOR"
 
 # llm-draft
+msgid "BLUFOR area"
+msgstr "Zona BLUFOR"
+
+# llm-draft
 msgid "BLUFOR labels"
 msgstr "etiquetas de BLUFOR"
 
@@ -1578,6 +1590,10 @@ msgstr "Mala suerte, no mal pilotaje: el avión nunca tuvo ocasión de demostrar
 # llm-draft
 msgid "Bailed out"
 msgstr "Saltó en paracaídas"
+
+# llm-draft
+msgid "Bailout"
+msgstr "Salto en paracaídas"
 
 # llm-draft
 msgid "Bailouts"
@@ -2520,6 +2536,10 @@ msgstr ""
 "derribado."
 
 # llm-draft
+msgid "End of sortie"
+msgstr "Fin de la salida"
+
+# llm-draft
 msgid "Ended"
 msgstr "Fin"
 
@@ -3378,6 +3398,14 @@ msgid "Hit (taken)"
 msgstr "Impacto (recibido)"
 
 # llm-draft
+msgid "Hit given"
+msgstr "Impacto causado"
+
+# llm-draft
+msgid "Hit taken"
+msgstr "Impacto recibido"
+
+# llm-draft
 msgid "Hits dealt"
 msgstr "Impactos dados"
 
@@ -3760,6 +3788,10 @@ msgid "Landed by parachute, collected by the other side. The war goes on without
 msgstr "Aterrizó en paracaídas y lo recogió el otro bando. La guerra sigue sin este piloto, por ahora."
 
 # llm-draft
+msgid "Landing"
+msgstr "Aterrizaje"
+
+# llm-draft
 msgid "Landing was the easy part. The taxiway had a visitor with other plans."
 msgstr "El aterrizaje fue lo fácil. En la calle de rodaje esperaba una visita con otros planes."
 
@@ -3876,6 +3908,10 @@ msgid "Left the server"
 msgstr "Salió del servidor"
 
 # llm-draft
+msgid "Legend"
+msgstr "Leyenda"
+
+# llm-draft
 msgid "Legend has it the tower flinches whenever this callsign comes over the radio."
 msgstr "Dicen que al controlador le empieza a temblar el ojo en cuanto oye este indicativo por la radio."
 
@@ -3925,6 +3961,10 @@ msgstr "En curso"
 #. Translators: ammunition table columns, rounds loaded at take-off / rounds still left at the end / rounds fired (used)
 msgid "Loaded"
 msgstr "Cargado"
+
+# llm-draft
+msgid "Loading the map…"
+msgstr "Cargando el mapa…"
 
 # llm-draft
 msgid "Loadout"
@@ -4092,6 +4132,10 @@ msgstr "Monoespaciada"
 # llm-draft
 msgid "More hole than airplane, and still back on the ground. Hats off."
 msgstr "Más agujero que avión, y aun así de vuelta en tierra. Me quito el sombrero."
+
+# llm-draft
+msgid "More kills"
+msgstr "Más derribos"
 
 # llm-draft
 msgid "Most dangerous part of the mission: the first hundred meters."
@@ -5358,6 +5402,10 @@ msgid "REDFOR"
 msgstr "REDFOR"
 
 # llm-draft
+msgid "REDFOR area"
+msgstr "Zona REDFOR"
+
+# llm-draft
 msgid "REDFOR labels"
 msgstr "etiquetas de REDFOR"
 
@@ -5805,6 +5853,10 @@ msgid "Shot down most"
 msgstr "Más veces derribado"
 
 # llm-draft
+msgid "Shot down or died"
+msgstr "Derribado o muerto"
+
+# llm-draft
 msgid "Show assists in their own column of the killboard"
 msgstr "Mostrar las asistencias en su propia columna del registro de derribos"
 
@@ -6174,6 +6226,10 @@ msgstr "Apareció"
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
 msgstr "Impecable. Los mecánicos casi desconfían."
+
+# llm-draft
+msgid "Start"
+msgstr "Inicio"
 
 # llm-draft
 msgid "Start a new tour now"
@@ -6594,6 +6650,10 @@ msgid "The crew chief will have opinions about this one."
 msgstr "El jefe de mecánicos va a tener opiniones sobre este."
 
 # llm-draft
+msgid "The dashed line joins the key events in order. It is not the flight path."
+msgstr "La línea discontinua une los sucesos clave en orden. No es la trayectoria de vuelo."
+
+# llm-draft
 msgid "The database is busy. Nothing was saved; try again in a moment."
 msgstr "La base de datos está ocupada. No se guardó nada; inténtalo de nuevo en un momento."
 
@@ -6843,6 +6903,10 @@ msgid ""
 msgstr ""
 "El registro de la munición restante no coincide con la cargada, por ejemplo porque una carga se cuenta en unidades "
 "distintas al cargarla y al final (bombas de racimo)."
+
+# llm-draft
+msgid "The map could not be loaded."
+msgstr "No se pudo cargar el mapa."
 
 # llm-draft
 msgid "The map has two sides for a reason. The tents down there were on ours."
@@ -7329,6 +7393,10 @@ msgstr "Esta ubicación es una carpeta; indica la ruta del propio archivo de ima
 # llm-draft
 msgid "This location is not a regular file."
 msgstr "Esta ubicación no es un archivo normal."
+
+# llm-draft
+msgid "This map is based on work done by the Combat Box team."
+msgstr "Este mapa se basa en el trabajo del equipo de Combat Box."
 
 # llm-draft
 msgid "This mission is still running."
@@ -7832,12 +7900,24 @@ msgid "Uploaded fonts"
 msgstr "Fuentes subidas"
 
 # llm-draft
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Usa Ctrl + rueda del ratón para hacer zoom en el mapa"
+
+# llm-draft
 msgid "Use it anyway if it does not exist yet"
 msgstr "Usarla de todos modos si aún no existe"
 
 # llm-draft
 msgid "Use the uploaded font for"
 msgstr "Usar la fuente subida para"
+
+# llm-draft
+msgid "Use two fingers to move the map"
+msgstr "Usa dos dedos para mover el mapa"
+
+# llm-draft
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Usa ⌘ + rueda del ratón para hacer zoom en el mapa"
 
 # llm-draft
 msgid "Used"
@@ -8150,6 +8230,18 @@ msgstr ""
 # llm-draft
 msgid "Zero scrapes, zero misfires at friends. Wingmen sleep well around this one."
 msgstr "Ni un golpe, ni un disparo a los suyos. Con este piloto al lado, el punto vuela tranquilo."
+
+# llm-draft
+msgid "Zoom in"
+msgstr "Acercar"
+
+# llm-draft
+msgid "Zoom in to see single kills."
+msgstr "Acerca el mapa para ver cada derribo."
+
+# llm-draft
+msgid "Zoom out"
+msgstr "Alejar"
 
 # llm-draft
 msgid "after the pilot bailed out"

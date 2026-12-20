@@ -81,19 +81,65 @@
       }
     },
     "static/il2ks/map.css": {
-      "version": "1.0",
-      "sha256": "989254b0d55d67e9086ccc19e56827bc65d87bc31a288637715298cf477a4489",
+      "version": "3.0",
+      "sha256": "4a461d848c40dd986962b410769faebfb9fcca361dc5db3dfdf276d6242a0dc7",
       "contract": {
         "defines": [
           ".map",
-          ".map--big"
+          ".map--big",
+          ".map--normal",
+          ".map-legend",
+          ".map-legend__list--wide",
+          ".map-legend__swatch",
+          ".map-legend__swatch--area",
+          ".map-legend__swatch--blufor",
+          ".map-legend__swatch--heat",
+          ".map-legend__swatch--line",
+          ".map-legend__swatch--redfor",
+          ".map-popup__time",
+          ".map__note",
+          ".map__status",
+          ".maplibregl-cooperative-gesture-screen",
+          ".maplibregl-ctrl",
+          ".maplibregl-ctrl-attrib",
+          ".maplibregl-ctrl-group",
+          ".maplibregl-ctrl-icon",
+          ".maplibregl-ctrl-scale",
+          ".maplibregl-popup-anchor-bottom",
+          ".maplibregl-popup-anchor-bottom-left",
+          ".maplibregl-popup-anchor-bottom-right",
+          ".maplibregl-popup-anchor-left",
+          ".maplibregl-popup-anchor-right",
+          ".maplibregl-popup-anchor-top",
+          ".maplibregl-popup-anchor-top-left",
+          ".maplibregl-popup-anchor-top-right",
+          ".maplibregl-popup-close-button",
+          ".maplibregl-popup-content",
+          ".maplibregl-popup-tip",
+          "[data-theme]"
         ]
       }
     },
     "static/il2ks/map.js": {
-      "version": "1.0",
-      "sha256": "b84d8bdd5f1701cc2b3f57cf69ed525a622fd82785ca57d46f9fc16a8296cc6a",
-      "contract": {}
+      "version": "2.1",
+      "sha256": "5998a0229832876b5dccebd2258f3b554dd99d83d611b80d7b35b9f013c9d149",
+      "contract": {
+        "selectors": [
+          ".map",
+          ".map__i18n",
+          "[data-k]",
+          "[data-map-glyphs-bold]",
+          "[data-map-glyphs-regular]",
+          "[data-map-lib-css]",
+          "[data-map-lib-js]",
+          "[data-map-mode]",
+          "[data-map-overlay]",
+          "[data-map-pack]",
+          "[data-map-ready]",
+          "[data-map-started]",
+          "[data-theme]"
+        ]
+      }
     },
     "static/il2ks/missions.css": {
       "version": "2.2",
@@ -219,8 +265,8 @@
       }
     },
     "static/il2ks/site.css": {
-      "version": "8.2",
-      "sha256": "ab60a63159befae123c1fe2d1823401e2d01c0f46484a2b9cb2f3df0264e31bf",
+      "version": "9.0",
+      "sha256": "63286ef8d036b356a778ea20aead3b3d42e777ae8f2b920efe9ca4981f18952e",
       "contract": {
         "defines": [
           "--icon",
@@ -270,6 +316,20 @@
           "--il2-table-max-height",
           "--il2-teal",
           "--il2-text",
+          "--map-coast",
+          "--map-earth",
+          "--map-grid",
+          "--map-grid-text",
+          "--map-halo",
+          "--map-industrial",
+          "--map-land",
+          "--map-paved",
+          "--map-place",
+          "--map-rail",
+          "--map-road",
+          "--map-sea",
+          "--map-urban",
+          "--map-water",
           "--medal",
           "--pico-accordion-active-summary-color",
           "--pico-accordion-border-color",
@@ -2229,14 +2289,26 @@
       }
     },
     "templates/il2ks/components/map.html": {
-      "version": "1.0",
-      "sha256": "01ceaa32d7dab52c03e4bd78e5217fde6a7a728f59ab6217cb21ec82ed3c728b",
+      "version": "2.0",
+      "sha256": "d6bafd153ee508956344667de31e56639f27f4f19a05bf1c530f425078cf1c93",
       "contract": {
         "markers": [
           ".map",
+          ".map__i18n",
+          "[data-k]",
+          "[data-map-glyphs-bold]",
+          "[data-map-glyphs-regular]",
+          "[data-map-lib-css]",
+          "[data-map-lib-js]",
           "[data-map-mode]",
           "[data-map-overlay]",
           "[data-map-pack]"
+        ],
+        "static": [
+          "il2ks/vendor/fonts/open-sans/OpenSans-Bold-0-255.pbf",
+          "il2ks/vendor/fonts/open-sans/OpenSans-Regular-0-255.pbf",
+          "il2ks/vendor/maplibre/maplibre-gl.css",
+          "il2ks/vendor/maplibre/maplibre-gl.js"
         ],
         "variables": [
           "map_label",

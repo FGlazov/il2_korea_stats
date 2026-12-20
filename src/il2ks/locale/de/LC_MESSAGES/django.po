@@ -904,6 +904,10 @@ msgid "Air assists"
 msgstr "Luft-Assists"
 
 # llm-draft
+msgid "Air kill"
+msgstr "Luftsieg"
+
+# llm-draft
 msgid "Air kill, a player's aircraft (points)"
 msgstr "Luftabschuss, Flugzeug eines Spielers (Punkte)"
 
@@ -1185,6 +1189,10 @@ msgstr "Flugzeuge, Munitionslager, Hauptsache eigene: Bei der Zielwahl ist diese
 # llm-draft
 msgid "Aircraft, meet meadow. Meadow, aircraft. It was short, but the introductions were firm."
 msgstr "Flugzeug, das ist die Wiese. Wiese, das ist das Flugzeug. Kurzes Kennenlernen, aber ein fester Händedruck."
+
+# llm-draft
+msgid "Airfield, coloured by owner"
+msgstr "Flugplatz, nach Besitzer eingefärbt"
 
 # llm-draft
 msgid "All"
@@ -1540,6 +1548,10 @@ msgid "BLUFOR"
 msgstr "BLUFOR"
 
 # llm-draft
+msgid "BLUFOR area"
+msgstr "BLUFOR-Gebiet"
+
+# llm-draft
 msgid "BLUFOR labels"
 msgstr "BLUFOR-Beschriftungen"
 
@@ -1586,6 +1598,10 @@ msgstr "Pech, nicht schlechtes Fliegen: Die Maschine hatte nie die Chance, sich 
 # llm-draft
 msgid "Bailed out"
 msgstr "Mit Fallschirm ausgestiegen"
+
+# llm-draft
+msgid "Bailout"
+msgstr "Absprung"
 
 # llm-draft
 msgid "Bailouts"
@@ -2525,6 +2541,10 @@ msgid "Encounters: kills between two players in air superiority sorties, counted
 msgstr "Begegnungen: Abschüsse zwischen zwei Spielern in Luftüberlegenheitseinsätzen, gezählt für Schützen und Opfer."
 
 # llm-draft
+msgid "End of sortie"
+msgstr "Ende des Einsatzes"
+
+# llm-draft
 msgid "Ended"
 msgstr "Ende"
 
@@ -3387,6 +3407,14 @@ msgid "Hit (taken)"
 msgstr "Treffer (erhalten)"
 
 # llm-draft
+msgid "Hit given"
+msgstr "Treffer erzielt"
+
+# llm-draft
+msgid "Hit taken"
+msgstr "Treffer erhalten"
+
+# llm-draft
 msgid "Hits dealt"
 msgstr "Verteilte Treffer"
 
@@ -3773,6 +3801,10 @@ msgid "Landed by parachute, collected by the other side. The war goes on without
 msgstr "Per Fallschirm gelandet, von der Gegenseite abgeholt. Der Krieg läuft vorerst ohne diesen Piloten weiter."
 
 # llm-draft
+msgid "Landing"
+msgstr "Landung"
+
+# llm-draft
 msgid "Landing was the easy part. The taxiway had a visitor with other plans."
 msgstr "Die Landung war der leichte Teil. Auf dem Rollweg wartete Besuch mit anderen Plänen."
 
@@ -3887,6 +3919,10 @@ msgid "Left the server"
 msgstr "Server verlassen"
 
 # llm-draft
+msgid "Legend"
+msgstr "Legende"
+
+# llm-draft
 msgid "Legend has it the tower flinches whenever this callsign comes over the radio."
 msgstr "Gerüchten zufolge fängt beim Fluglotsen das Auge an zu zucken, sobald dieses Rufzeichen im Funk kommt."
 
@@ -3936,6 +3972,10 @@ msgstr "Läuft"
 #. Translators: ammunition table columns, rounds loaded at take-off / rounds still left at the end / rounds fired (used)
 msgid "Loaded"
 msgstr "Mitgeführt"
+
+# llm-draft
+msgid "Loading the map…"
+msgstr "Karte wird geladen …"
 
 # llm-draft
 msgid "Loadout"
@@ -4103,6 +4143,10 @@ msgstr "Festbreitschrift"
 # llm-draft
 msgid "More hole than airplane, and still back on the ground. Hats off."
 msgstr "Mehr Loch als Flugzeug, und trotzdem wieder unten. Hut ab."
+
+# llm-draft
+msgid "More kills"
+msgstr "Mehr Abschüsse"
 
 # llm-draft
 msgid "Most dangerous part of the mission: the first hundred meters."
@@ -5339,6 +5383,10 @@ msgid "REDFOR"
 msgstr "REDFOR"
 
 # llm-draft
+msgid "REDFOR area"
+msgstr "REDFOR-Gebiet"
+
+# llm-draft
 msgid "REDFOR labels"
 msgstr "REDFOR-Beschriftungen"
 
@@ -5786,6 +5834,10 @@ msgid "Shot down most"
 msgstr "Am häufigsten abgeschossen"
 
 # llm-draft
+msgid "Shot down or died"
+msgstr "Abgeschossen oder gestorben"
+
+# llm-draft
 msgid "Show assists in their own column of the killboard"
 msgstr "Assists in einer eigenen Spalte der Abschussliste zeigen"
 
@@ -6155,6 +6207,10 @@ msgstr "Gespawnt"
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
 msgstr "Makellos. Das Bodenpersonal ist schon fast misstrauisch."
+
+# llm-draft
+msgid "Start"
+msgstr "Start"
 
 # llm-draft
 msgid "Start a new tour now"
@@ -6573,6 +6629,10 @@ msgid "The crew chief will have opinions about this one."
 msgstr "Der Crew Chief wird dazu seine Meinung haben."
 
 # llm-draft
+msgid "The dashed line joins the key events in order. It is not the flight path."
+msgstr "Die gestrichelte Linie verbindet die wichtigen Ereignisse der Reihe nach. Es ist nicht die Flugbahn."
+
+# llm-draft
 msgid "The database is busy. Nothing was saved; try again in a moment."
 msgstr "Die Datenbank ist beschäftigt. Es wurde nichts gespeichert; versuche es gleich noch einmal."
 
@@ -6823,6 +6883,10 @@ msgid ""
 msgstr ""
 "Die im Log erfasste Restmunition passt nicht zur geladenen Menge, zum Beispiel weil eine Bewaffnung beim Laden und am"
 " Ende in verschiedenen Einheiten gezählt wird (Streubomben)."
+
+# llm-draft
+msgid "The map could not be loaded."
+msgstr "Die Karte konnte nicht geladen werden."
 
 # llm-draft
 msgid "The map has two sides for a reason. The tents down there were on ours."
@@ -7306,6 +7370,10 @@ msgstr "Dieser Ort ist ein Ordner; gib den Pfad der Bilddatei selbst an."
 # llm-draft
 msgid "This location is not a regular file."
 msgstr "Dieser Ort ist keine gewöhnliche Datei."
+
+# llm-draft
+msgid "This map is based on work done by the Combat Box team."
+msgstr "Diese Karte basiert auf der Arbeit des Combat-Box-Teams."
 
 # llm-draft
 msgid "This mission is still running."
@@ -7814,12 +7882,24 @@ msgid "Uploaded fonts"
 msgstr "Hochgeladene Schriften"
 
 # llm-draft
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Strg + Scrollen zum Zoomen der Karte"
+
+# llm-draft
 msgid "Use it anyway if it does not exist yet"
 msgstr "Trotzdem verwenden, falls er noch nicht existiert"
 
 # llm-draft
 msgid "Use the uploaded font for"
 msgstr "Hochgeladene Schrift verwenden für"
+
+# llm-draft
+msgid "Use two fingers to move the map"
+msgstr "Zum Verschieben der Karte zwei Finger benutzen"
+
+# llm-draft
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "⌘ + Scrollen zum Zoomen der Karte"
 
 # llm-draft
 msgid "Used"
@@ -8132,6 +8212,18 @@ msgstr ""
 # llm-draft
 msgid "Zero scrapes, zero misfires at friends. Wingmen sleep well around this one."
 msgstr "Keine Beule, kein Schuss auf die eigenen Leute. Neben diesem Piloten fliegt es sich entspannt."
+
+# llm-draft
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+# llm-draft
+msgid "Zoom in to see single kills."
+msgstr "Zoomen, um einzelne Abschüsse zu sehen."
+
+# llm-draft
+msgid "Zoom out"
+msgstr "Verkleinern"
 
 # llm-draft
 msgid "after the pilot bailed out"

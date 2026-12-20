@@ -1,4 +1,4 @@
-/* il2ks-template: static/il2ks/site.css v8.2 - copy this line along when you override */
+/* il2ks-template: static/il2ks/site.css v9.0 - copy this line along when you override */
 /*
  * il2ks site theme, layered on Pico CSS v2 (vendor/pico.min.css).
  *
@@ -57,6 +57,22 @@
   --il2-grey: light-dark(#4e5c67, #9aa8b4);
   --il2-redfor: light-dark(#a12824, #f47a73);
   --il2-blufor: light-dark(#1b56a0, #70a9f4);
+
+  /* Map base colours (doc 18, map.js reads them; not in the theme editor: the map keeps its own look). */
+  --map-sea: light-dark(#b9d1dc, #0b1822);
+  --map-land: light-dark(#ebe7d4, #1d251a);
+  --map-coast: light-dark(#7e9aa8, #4b6577);
+  --map-water: light-dark(#96bdd3, #1b4258);
+  --map-urban: light-dark(#d6cdb3, #343c2b);
+  --map-industrial: light-dark(#cbc2ca, #3b3542);
+  --map-road: light-dark(#bf9a63, #7a6542);
+  --map-rail: light-dark(#5e5a52, #a29f94);
+  --map-paved: light-dark(#8c8d88, #6b6e69);
+  --map-earth: light-dark(#cdbf93, #4a4630);
+  --map-grid: light-dark(#6f7d5c, #6f8062);
+  --map-grid-text: light-dark(#6f7d5c, #8fa07e);
+  --map-place: light-dark(#2f3326, #d4dcc6);
+  --map-halo: light-dark(#f6f3e6, #10150e);
 
   /* Achievement medal tiers (FR-WEB-26). */
   --il2-medal-bronze: light-dark(#a8642c, #d99358);
