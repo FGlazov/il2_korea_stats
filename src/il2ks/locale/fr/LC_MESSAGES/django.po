@@ -3745,11 +3745,12 @@ msgstr "Points chauds des victoires"
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
 msgid ""
-"Kill: the attacker did the most damage. Assist: the attacker damaged it but someone else destroyed it. Friendly fire:"
-" both were on the same side."
+"Kill: the game log named this attacker as the killer or, when it named nobody, this attacker did the most damage. "
+"Assist: the attacker damaged it but someone else got the kill. Friendly fire: both were on the same side."
 msgstr ""
-"Victoire : l'attaquant a infligé le plus de dégâts. Assistance : l'attaquant l'a endommagé, mais quelqu'un d'autre "
-"l'a détruit. Tir fratricide : les deux étaient du même camp."
+"Victoire : le journal du jeu a désigné cet attaquant comme auteur de la victoire ou, s'il ne désignait personne, cet "
+"attaquant a infligé le plus de dégâts. Assistance : l'attaquant l'a endommagé, mais la victoire est revenue à "
+"quelqu'un d'autre. Tir fratricide : les deux étaient du même camp."
 
 # llm-draft
 msgid "Killboard"

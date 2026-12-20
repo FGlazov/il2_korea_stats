@@ -164,6 +164,16 @@ def test_the_descriptions_say_what_the_rules_do() -> None:
         assert "you" not in str(hint[key]).lower().split()
 
 
+def test_the_credit_hint_puts_the_kill_line_before_the_damage() -> None:
+    """Yalu sortie 6064 (2026-12-20): the kill line named the 37% attacker, so the 63% one got the assist, while the
+    tooltip said the killer "did the most damage". Doc 13, Kills and credit: the AID of the kill line wins; the most
+    damage decides only when the line names nobody."""
+    credit = str(column_hints.HINTS["credit"])
+
+    assert "named" in credit
+    assert "Kill: the attacker did the most damage." not in credit
+
+
 def test_the_attack_share_of_an_aircraft_says_it_is_a_share() -> None:
     share = next(column for column in columns.AIRCRAFT_COLUMNS if column.key == "attack_share")
 

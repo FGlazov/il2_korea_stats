@@ -3738,11 +3738,12 @@ msgstr "Puntos calientes de las victorias"
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
 msgid ""
-"Kill: the attacker did the most damage. Assist: the attacker damaged it but someone else destroyed it. Friendly fire:"
-" both were on the same side."
+"Kill: the game log named this attacker as the killer or, when it named nobody, this attacker did the most damage. "
+"Assist: the attacker damaged it but someone else got the kill. Friendly fire: both were on the same side."
 msgstr ""
-"Derribo: el atacante causó más daño. Asistencia: el atacante lo dañó, pero lo destruyó otro. Fuego amigo: ambos eran "
-"del mismo bando."
+"Derribo: el registro del juego nombró a este atacante como autor del derribo o, si no nombró a nadie, este atacante "
+"causó más daño. Asistencia: el atacante lo dañó, pero el derribo fue para otro. Fuego amigo: ambos eran del mismo "
+"bando."
 
 # llm-draft
 msgid "Killboard"

@@ -154,8 +154,9 @@ HINTS: dict[str, Label] = {
     ),
     # Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
     "credit": _(
-        "Kill: the attacker did the most damage. Assist: the attacker damaged it but someone else destroyed it. "
-        "Friendly fire: both were on the same side."
+        "Kill: the game log named this attacker as the killer or, when it named nobody, this attacker did the most "
+        "damage. Assist: the attacker damaged it but someone else got the kill. Friendly fire: both were on the "
+        "same side."
     ),
     # Translators: tooltip of the "Damage dealt" column header of a sortie's damage table
     "damage_dealt": _(

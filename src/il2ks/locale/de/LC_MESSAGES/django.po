@@ -3751,11 +3751,12 @@ msgstr "Brennpunkte der Abschüsse"
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
 msgid ""
-"Kill: the attacker did the most damage. Assist: the attacker damaged it but someone else destroyed it. Friendly fire:"
-" both were on the same side."
+"Kill: the game log named this attacker as the killer or, when it named nobody, this attacker did the most damage. "
+"Assist: the attacker damaged it but someone else got the kill. Friendly fire: both were on the same side."
 msgstr ""
-"Abschuss: Der Angreifer hat den meisten Schaden verursacht. Assist: Der Angreifer hat es beschädigt, aber jemand "
-"anderes hat es zerstört. Eigenbeschuss: Beide waren auf derselben Seite."
+"Abschuss: Das Spielprotokoll nannte diesen Angreifer als Schützen oder, wenn es niemanden nannte, hat dieser "
+"Angreifer den meisten Schaden verursacht. Assist: Der Angreifer hat es beschädigt, aber den Abschuss bekam jemand "
+"anderes. Eigenbeschuss: Beide waren auf derselben Seite."
 
 # llm-draft
 msgid "Killboard"

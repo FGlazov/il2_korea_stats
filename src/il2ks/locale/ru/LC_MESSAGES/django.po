@@ -3739,11 +3739,12 @@ msgstr "Горячие точки побед"
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
 msgid ""
-"Kill: the attacker did the most damage. Assist: the attacker damaged it but someone else destroyed it. Friendly fire:"
-" both were on the same side."
+"Kill: the game log named this attacker as the killer or, when it named nobody, this attacker did the most damage. "
+"Assist: the attacker damaged it but someone else got the kill. Friendly fire: both were on the same side."
 msgstr ""
-"Победа: атакующий нанёс больше всего урона. Содействие: атакующий повредил цель, но уничтожил её кто-то другой. Огонь"
-" по своим: оба были на одной стороне."
+"Победа: журнал игры записал уничтожение на этого атакующего, а если не назвал никого, этот атакующий нанёс больше "
+"всего урона. Содействие: атакующий повредил цель, но победу засчитали другому. Огонь по своим: оба были на одной "
+"стороне."
 
 # llm-draft
 msgid "Killboard"

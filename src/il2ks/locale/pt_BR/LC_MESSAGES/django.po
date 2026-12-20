@@ -3721,11 +3721,12 @@ msgstr "Pontos quentes dos abates"
 # llm-draft
 #. Translators: tooltip of the "Credit" column header of a table of kills (who gets the kill)
 msgid ""
-"Kill: the attacker did the most damage. Assist: the attacker damaged it but someone else destroyed it. Friendly fire:"
-" both were on the same side."
+"Kill: the game log named this attacker as the killer or, when it named nobody, this attacker did the most damage. "
+"Assist: the attacker damaged it but someone else got the kill. Friendly fire: both were on the same side."
 msgstr ""
-"Abate: o atacante causou mais dano. Assistência: o atacante o danificou, mas outra pessoa o destruiu. Fogo amigo: "
-"ambos eram do mesmo lado."
+"Abate: o log do jogo apontou este atacante como autor do abate ou, quando não apontou ninguém, este atacante causou "
+"mais dano. Assistência: o atacante o danificou, mas o abate ficou com outra pessoa. Fogo amigo: ambos eram do mesmo "
+"lado."
 
 # llm-draft
 msgid "Killboard"
