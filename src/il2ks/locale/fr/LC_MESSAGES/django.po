@@ -1185,6 +1185,10 @@ msgid "Aircraft, meet meadow. Meadow, aircraft. It was short, but the introducti
 msgstr "Avion, voici la prairie. Prairie, voici l'avion. Présentations brèves, mais poignée de main ferme."
 
 # llm-draft
+msgid "Airfield, coloured by owner"
+msgstr "Aérodrome, coloré selon son propriétaire"
+
+# llm-draft
 msgid "All"
 msgstr "Tous"
 
@@ -1536,6 +1540,10 @@ msgid "BLUFOR"
 msgstr "BLUFOR"
 
 # llm-draft
+msgid "BLUFOR area"
+msgstr "Zone BLUFOR"
+
+# llm-draft
 msgid "BLUFOR labels"
 msgstr "étiquettes BLUFOR"
 
@@ -1582,6 +1590,10 @@ msgstr "Pas du mauvais pilotage, juste de la malchance : l'appareil n'a jamais 
 # llm-draft
 msgid "Bailed out"
 msgstr "A sauté en parachute"
+
+# llm-draft
+msgid "Bailout"
+msgstr "Saut en parachute"
 
 # llm-draft
 msgid "Bailouts"
@@ -2525,6 +2537,10 @@ msgstr ""
 " victime."
 
 # llm-draft
+msgid "End of sortie"
+msgstr "Fin de la sortie"
+
+# llm-draft
 msgid "Ended"
 msgstr "Fin"
 
@@ -3390,6 +3406,14 @@ msgid "Hit (taken)"
 msgstr "Touche (subie)"
 
 # llm-draft
+msgid "Hit given"
+msgstr "Touche infligée"
+
+# llm-draft
+msgid "Hit taken"
+msgstr "Touche subie"
+
+# llm-draft
 msgid "Hits dealt"
 msgstr "Impacts infligés"
 
@@ -3783,6 +3807,10 @@ msgid "Landed by parachute, collected by the other side. The war goes on without
 msgstr "Posé en parachute, cueilli par l'autre camp. La guerre continue sans ce pilote, pour l'instant."
 
 # llm-draft
+msgid "Landing"
+msgstr "Atterrissage"
+
+# llm-draft
 msgid "Landing was the easy part. The taxiway had a visitor with other plans."
 msgstr "L'atterrissage était la partie facile. Sur le taxiway, un visiteur avait d'autres projets."
 
@@ -3901,6 +3929,10 @@ msgid "Left the server"
 msgstr "A quitté le serveur"
 
 # llm-draft
+msgid "Legend"
+msgstr "Légende"
+
+# llm-draft
 msgid "Legend has it the tower flinches whenever this callsign comes over the radio."
 msgstr "Selon la rumeur, le contrôleur a un tic à l'œil dès que cet indicatif crépite à la radio."
 
@@ -3950,6 +3982,10 @@ msgstr "En cours"
 #. Translators: ammunition table columns, rounds loaded at take-off / rounds still left at the end / rounds fired (used)
 msgid "Loaded"
 msgstr "Emporté"
+
+# llm-draft
+msgid "Loading the map…"
+msgstr "Chargement de la carte…"
 
 # llm-draft
 msgid "Loadout"
@@ -4133,6 +4169,10 @@ msgstr "Chasse fixe"
 # llm-draft
 msgid "More hole than airplane, and still back on the ground. Hats off."
 msgstr "Plus de trous que d'avion, et pourtant de retour au sol. Chapeau."
+
+# llm-draft
+msgid "More kills"
+msgstr "Plus de victoires"
 
 # llm-draft
 msgid "Most dangerous part of the mission: the first hundred meters."
@@ -5395,6 +5435,10 @@ msgid "REDFOR"
 msgstr "REDFOR"
 
 # llm-draft
+msgid "REDFOR area"
+msgstr "Zone REDFOR"
+
+# llm-draft
 msgid "REDFOR labels"
 msgstr "étiquettes REDFOR"
 
@@ -5844,6 +5888,10 @@ msgid "Shot down most"
 msgstr "Le plus souvent abattu"
 
 # llm-draft
+msgid "Shot down or died"
+msgstr "Abattu ou mort"
+
+# llm-draft
 msgid "Show assists in their own column of the killboard"
 msgstr "Afficher les assistances dans leur propre colonne du tableau de chasse"
 
@@ -6220,6 +6268,10 @@ msgstr "Apparu"
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
 msgstr "Impeccable. Les mécanos en deviennent presque méfiants."
+
+# llm-draft
+msgid "Start"
+msgstr "Départ"
 
 # llm-draft
 msgid "Start a new tour now"
@@ -6640,6 +6692,10 @@ msgid "The crew chief will have opinions about this one."
 msgstr "Le chef mécano aura son mot à dire sur celui-ci."
 
 # llm-draft
+msgid "The dashed line joins the key events in order. It is not the flight path."
+msgstr "La ligne en pointillés relie les événements clés dans l’ordre. Ce n’est pas la trajectoire de vol."
+
+# llm-draft
 msgid "The database is busy. Nothing was saved; try again in a moment."
 msgstr "La base de données est occupée. Rien n'a été enregistré ; réessayez dans un instant."
 
@@ -6904,6 +6960,10 @@ msgid ""
 msgstr ""
 "Les munitions restantes enregistrées ne correspondent pas à ce qui était chargé, par exemple parce qu'une charge est "
 "comptée dans des unités différentes au chargement et à la fin (bombes à sous-munitions)."
+
+# llm-draft
+msgid "The map could not be loaded."
+msgstr "La carte n’a pas pu être chargée."
 
 # llm-draft
 msgid "The map has two sides for a reason. The tents down there were on ours."
@@ -7400,6 +7460,10 @@ msgid "This location is not a regular file."
 msgstr "Cet emplacement n'est pas un fichier ordinaire."
 
 # llm-draft
+msgid "This map is based on work done by the Combat Box team."
+msgstr "Cette carte repose sur le travail de l’équipe Combat Box."
+
+# llm-draft
 msgid "This mission is still running."
 msgstr "Cette mission est toujours en cours."
 
@@ -7457,7 +7521,7 @@ msgstr[1] ""
 
 # llm-draft
 msgid "This tour"
-msgstr "Cette campagne"
+msgstr "Ce tour"
 
 # llm-draft
 msgid "This tour has no missions."
@@ -7912,12 +7976,24 @@ msgid "Uploaded fonts"
 msgstr "Polices importées"
 
 # llm-draft
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Utilisez Ctrl + molette pour zoomer sur la carte"
+
+# llm-draft
 msgid "Use it anyway if it does not exist yet"
 msgstr "L'utiliser quand même s'il n'existe pas encore"
 
 # llm-draft
 msgid "Use the uploaded font for"
 msgstr "Utiliser la police importée pour"
+
+# llm-draft
+msgid "Use two fingers to move the map"
+msgstr "Utilisez deux doigts pour déplacer la carte"
+
+# llm-draft
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "Utilisez ⌘ + molette pour zoomer sur la carte"
 
 # llm-draft
 msgid "Used"
@@ -8239,6 +8315,18 @@ msgstr ""
 # llm-draft
 msgid "Zero scrapes, zero misfires at friends. Wingmen sleep well around this one."
 msgstr "Zéro accrochage, zéro tir sur les copains. Voler à côté de ce pilote, c'est le calme absolu."
+
+# llm-draft
+msgid "Zoom in"
+msgstr "Zoom avant"
+
+# llm-draft
+msgid "Zoom in to see single kills."
+msgstr "Zoomez pour voir chaque victoire."
+
+# llm-draft
+msgid "Zoom out"
+msgstr "Zoom arrière"
 
 # llm-draft
 msgid "after the pilot bailed out"

@@ -1,4 +1,74 @@
-/* il2ks-template: static/il2ks/map.css v1.0 - copy this line along when you override */
-/* Maps (doc 18): filled in by the map frontend work. */
-.map { min-height: 420px; }
-.map--big { min-height: 60vh; }
+/* il2ks-template: static/il2ks/map.css v3.0 - copy this line along when you override */
+/* Maps (doc 18): the placeholder sizes, legend, popups and note. The map's own colours are the --map-* tokens in site.css.
+ * map.js reads the --map-* and --il2-* colours through getComputedStyle (the light-dark() pairs resolve there), so
+ * changing a colour here changes the map. MapLibre's own stylesheet is loaded by map.js; this file only themes it. */
+.map {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: var(--map-sea);
+  border: 1px solid var(--il2-border);
+  border-radius: var(--il2-radius);
+  overflow: hidden;
+  color: var(--il2-text);
+}
+.map--normal { height: 420px; }
+.map--big { height: 60vh; min-height: 360px; }
+@media (max-width: 640px) {
+  .map--normal { height: 340px; }
+  .map--big { height: 55vh; min-height: 320px; }
+}
+.map__status { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; margin: 0; padding: 1rem; text-align: center; color: var(--il2-muted); background: var(--map-sea); font-size: 0.9rem; }
+.map__status[hidden] { display: none; }
+.map__note { margin: 0.4rem 0 1rem; font-size: 0.85rem; color: var(--il2-muted); }
+
+/* MapLibre controls, themed (its stylesheet gives white buttons and an invisible-in-dark icon set) */
+.map .maplibregl-ctrl-group { background: var(--il2-surface); border: 1px solid var(--il2-border-strong); box-shadow: none; border-radius: var(--il2-radius); }
+.map .maplibregl-ctrl-group button { background-color: transparent; border-color: var(--il2-border); }
+.map .maplibregl-ctrl-group button:hover { background-color: var(--il2-surface-hover); }
+.map .maplibregl-ctrl-group button:focus-visible { outline: 2px solid var(--il2-accent); outline-offset: -2px; box-shadow: none; }
+:root[data-theme="dark"] .map .maplibregl-ctrl-icon { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map .maplibregl-ctrl-icon { filter: invert(1); } }
+.map .maplibregl-ctrl-scale { background: color-mix(in srgb, var(--il2-surface) 80%, transparent); border-color: var(--il2-muted); color: var(--il2-text); font-size: 0.7rem; }
+.map .maplibregl-ctrl.maplibregl-ctrl-attrib { background: color-mix(in srgb, var(--il2-surface) 85%, transparent); color: var(--il2-muted); font-size: 0.7rem; padding: 0 0.5rem; }
+.map .maplibregl-ctrl-attrib a { color: inherit; }
+.map .maplibregl-cooperative-gesture-screen { font-family: inherit; }
+
+/* Legend: a control in the top-left corner; a <details>, closed on small screens by map.js */
+.map .map-legend { margin: 0.6rem 0 0 0.6rem; max-width: min(18rem, 70vw); font-size: 0.78rem; line-height: 1.3; background: color-mix(in srgb, var(--il2-surface) 90%, transparent); color: var(--il2-text); border: 1px solid var(--il2-border-strong); border-radius: var(--il2-radius); box-shadow: none; pointer-events: auto; }
+.map .map-legend summary { cursor: pointer; padding: 0.3rem 0.6rem; font-weight: 600; list-style: none; user-select: none; }
+.map .map-legend summary::-webkit-details-marker { display: none; }
+.map .map-legend summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--il2-muted); }
+.map .map-legend[open] summary::before { content: "▾"; }
+.map .map-legend summary:focus-visible { outline: 2px solid var(--il2-accent); outline-offset: 1px; }
+.map .map-legend ul { margin: 0; padding: 0 0.6rem 0.4rem; list-style: none; }
+.map .map-legend li { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; padding: 0; }
+.map .map-legend p { margin: 0; padding: 0 0.6rem 0.4rem; color: var(--il2-muted); }
+.map .map-legend__swatch { flex: none; width: 14px; height: 14px; display: inline-block; }
+.map .map-legend__swatch--area { border-width: 1.5px; border-style: solid; }
+.map .map-legend__swatch--redfor { background: color-mix(in srgb, var(--il2-redfor) 28%, transparent); border-color: var(--il2-redfor); }
+.map .map-legend__swatch--blufor { background: color-mix(in srgb, var(--il2-blufor) 28%, transparent); border-color: var(--il2-blufor); }
+.map .map-legend__swatch--heat { width: 48px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, transparent, var(--il2-amber), var(--il2-orange), var(--il2-red)); border: 1px solid var(--il2-border); }
+.map .map-legend__swatch--line { height: 0; border-top: 2px dashed var(--il2-muted); width: 18px; }
+@media (max-width: 640px) { .map .map-legend { max-width: 12rem; } }
+
+/* Popups */
+.map .maplibregl-popup-content { padding: 0.5rem 1.6rem 0.5rem 0.7rem; background: var(--il2-surface); color: var(--il2-text); border: 1px solid var(--il2-border-strong); border-radius: var(--il2-radius); box-shadow: 0 2px 8px var(--il2-shadow-color); font-size: 0.85rem; line-height: 1.35; }
+.map .maplibregl-popup-close-button { color: var(--il2-muted); font-size: 1.2rem; padding: 0 0.4rem; }
+.map .maplibregl-popup-close-button:hover { background: transparent; color: var(--il2-text); }
+.map .maplibregl-popup-anchor-top .maplibregl-popup-tip, .map .maplibregl-popup-anchor-top-left .maplibregl-popup-tip, .map .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--il2-surface); }
+.map .maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .map .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, .map .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--il2-surface); }
+.map .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--il2-surface); }
+.map .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--il2-surface); }
+.map-popup__time { display: block; color: var(--il2-muted); font-variant-numeric: tabular-nums; }
+/* Pico styles <details>/<summary> (arrow, margins, border): undo it for the legend */
+.map details.map-legend { margin: 0.6rem 0 0 0.6rem; padding: 0; border-bottom: 1px solid var(--il2-border-strong); }
+.map .map-legend summary { margin: 0; line-height: 1.3; }
+.map .map-legend summary::after { display: none; }
+.map .map-legend[open] > summary { margin-bottom: 0; }
+.map .map-legend[open] > summary:not([role]) { color: var(--il2-text); }
+.map .map-legend:has(.map-legend__list--wide) { max-width: min(25rem, 80vw); }
+.map .map-legend__list--wide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.8rem; }
+@media (max-width: 640px) { .map .map-legend:has(.map-legend__list--wide) { max-width: 16rem; } .map .map-legend__list--wide { grid-template-columns: 1fr; } }
+.map .maplibregl-popup-close-button { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; line-height: 1.4; }
+.map .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--il2-accent); outline-offset: -2px; }

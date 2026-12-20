@@ -194,7 +194,8 @@ def write_source(src: Path) -> Path:
     for rel in mappack_build.VECTORS.values():
         (maps / rel).parent.mkdir(parents=True, exist_ok=True)
         (maps / rel).write_text(json.dumps({"type": "FeatureCollection", "features": []}))
-    columns = [[[124.0 + 2 * c, 39.0], [124.0 + 2 * c, 37.0]] for c in range(2)]
+    # the Korea grid shape the builder insists on: 45 lines west to east, 89 points north to south
+    columns = [[[124.0 + 0.1 * c, 40.8 - 0.045 * i] for i in range(89)] for c in range(45)]
     features = [
         {
             "type": "Feature",

@@ -1192,6 +1192,10 @@ msgid "Aircraft, meet meadow. Meadow, aircraft. It was short, but the introducti
 msgstr "Луг, это самолёт. Самолёт, это луг. Знакомство вышло недолгим, зато запоминающимся."
 
 # llm-draft
+msgid "Airfield, coloured by owner"
+msgstr "Аэродром, цвет по владельцу"
+
+# llm-draft
 msgid "All"
 msgstr "Все"
 
@@ -1542,6 +1546,10 @@ msgid "BLUFOR"
 msgstr "BLUFOR"
 
 # llm-draft
+msgid "BLUFOR area"
+msgstr "Зона BLUFOR"
+
+# llm-draft
 msgid "BLUFOR labels"
 msgstr "подписи BLUFOR"
 
@@ -1588,6 +1596,10 @@ msgstr "Не промах пилота, а невезение: машине не
 # llm-draft
 msgid "Bailed out"
 msgstr "Выпрыгнул с парашютом"
+
+# llm-draft
+msgid "Bailout"
+msgstr "Прыжок с парашютом"
 
 # llm-draft
 msgid "Bailouts"
@@ -2525,6 +2537,10 @@ msgid "Encounters: kills between two players in air superiority sorties, counted
 msgstr "Встречи: победы одного игрока над другим в вылетах на господство в воздухе; считаются и победителю, и жертве."
 
 # llm-draft
+msgid "End of sortie"
+msgstr "Конец вылета"
+
+# llm-draft
 msgid "Ended"
 msgstr "Окончание"
 
@@ -3386,6 +3402,14 @@ msgid "Hit (taken)"
 msgstr "Попадание (получено)"
 
 # llm-draft
+msgid "Hit given"
+msgstr "Попадание по цели"
+
+# llm-draft
+msgid "Hit taken"
+msgstr "Попадание по вам"
+
+# llm-draft
 msgid "Hits dealt"
 msgstr "Нанесено попаданий"
 
@@ -3777,6 +3801,10 @@ msgid "Landed by parachute, collected by the other side. The war goes on without
 msgstr "Приземлился на парашюте, подобрали с той стороны. Война пока идёт без этого пилота."
 
 # llm-draft
+msgid "Landing"
+msgstr "Посадка"
+
+# llm-draft
 msgid "Landing was the easy part. The taxiway had a visitor with other plans."
 msgstr "Посадка была самой лёгкой частью. На рулёжке ждал гость со своими планами."
 
@@ -3891,6 +3919,10 @@ msgid "Left the server"
 msgstr "Покинул сервер"
 
 # llm-draft
+msgid "Legend"
+msgstr "Легенда"
+
+# llm-draft
 msgid "Legend has it the tower flinches whenever this callsign comes over the radio."
 msgstr "По слухам, у диспетчера дёргается глаз, когда в эфире слышится этот позывной."
 
@@ -3940,6 +3972,10 @@ msgstr "Идёт"
 #. Translators: ammunition table columns, rounds loaded at take-off / rounds still left at the end / rounds fired (used)
 msgid "Loaded"
 msgstr "Взято"
+
+# llm-draft
+msgid "Loading the map…"
+msgstr "Загрузка карты…"
 
 # llm-draft
 msgid "Loadout"
@@ -4123,6 +4159,10 @@ msgstr "Моноширинный"
 # llm-draft
 msgid "More hole than airplane, and still back on the ground. Hats off."
 msgstr "Дырок больше, чем самолёта, а на земле. Шапки долой."
+
+# llm-draft
+msgid "More kills"
+msgstr "Больше побед"
 
 # llm-draft
 msgid "Most dangerous part of the mission: the first hundred meters."
@@ -5367,6 +5407,10 @@ msgid "REDFOR"
 msgstr "REDFOR"
 
 # llm-draft
+msgid "REDFOR area"
+msgstr "Зона REDFOR"
+
+# llm-draft
 msgid "REDFOR labels"
 msgstr "подписи REDFOR"
 
@@ -5815,6 +5859,10 @@ msgid "Shot down most"
 msgstr "Чаще всего сбивал"
 
 # llm-draft
+msgid "Shot down or died"
+msgstr "Сбит или погиб"
+
+# llm-draft
 msgid "Show assists in their own column of the killboard"
 msgstr "Показывать содействия в отдельном столбце журнала побед"
 
@@ -6190,6 +6238,10 @@ msgstr "Появился"
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
 msgstr "Ни пятнышка. Техники даже слегка насторожились."
+
+# llm-draft
+msgid "Start"
+msgstr "Старт"
 
 # llm-draft
 msgid "Start a new tour now"
@@ -6608,6 +6660,10 @@ msgid "The crew chief will have opinions about this one."
 msgstr "У бригадира на этот счёт будет своё мнение."
 
 # llm-draft
+msgid "The dashed line joins the key events in order. It is not the flight path."
+msgstr "Пунктир соединяет ключевые события по порядку. Это не траектория полёта."
+
+# llm-draft
 msgid "The database is busy. Nothing was saved; try again in a moment."
 msgstr "База данных занята. Ничего не сохранено; попробуйте ещё раз через минуту."
 
@@ -6870,6 +6926,10 @@ msgid ""
 msgstr ""
 "Записанный в журнале остаток боекомплекта не сходится с загруженным, например потому, что боевая нагрузка при "
 "загрузке и в конце считается в разных единицах (кассетные боеприпасы)."
+
+# llm-draft
+msgid "The map could not be loaded."
+msgstr "Не удалось загрузить карту."
 
 # llm-draft
 msgid "The map has two sides for a reason. The tents down there were on ours."
@@ -7336,6 +7396,10 @@ msgstr "Это папка; укажите путь к самому файлу и
 # llm-draft
 msgid "This location is not a regular file."
 msgstr "Это не обычный файл."
+
+# llm-draft
+msgid "This map is based on work done by the Combat Box team."
+msgstr "Эта карта основана на работе команды Combat Box."
 
 # llm-draft
 msgid "This mission is still running."
@@ -7838,12 +7902,24 @@ msgid "Uploaded fonts"
 msgstr "Загруженные шрифты"
 
 # llm-draft
+msgid "Use Ctrl + scroll to zoom the map"
+msgstr "Ctrl + прокрутка колёсика — масштаб карты"
+
+# llm-draft
 msgid "Use it anyway if it does not exist yet"
 msgstr "Всё равно использовать, если её ещё нет"
 
 # llm-draft
 msgid "Use the uploaded font for"
 msgstr "Использовать загруженный шрифт для"
+
+# llm-draft
+msgid "Use two fingers to move the map"
+msgstr "Двигайте карту двумя пальцами"
+
+# llm-draft
+msgid "Use ⌘ + scroll to zoom the map"
+msgstr "⌘ + прокрутка — масштаб карты"
 
 # llm-draft
 msgid "Used"
@@ -8163,6 +8239,18 @@ msgstr ""
 # llm-draft
 msgid "Zero scrapes, zero misfires at friends. Wingmen sleep well around this one."
 msgstr "Ни одной вмятины, ни одного залпа по своим. Ведомые с этим пилотом летают без нервов."
+
+# llm-draft
+msgid "Zoom in"
+msgstr "Приблизить"
+
+# llm-draft
+msgid "Zoom in to see single kills."
+msgstr "Приблизьте карту, чтобы увидеть отдельные победы."
+
+# llm-draft
+msgid "Zoom out"
+msgstr "Отдалить"
 
 # llm-draft
 msgid "after the pilot bailed out"
