@@ -1,6 +1,7 @@
-/* il2ks-template: static/il2ks/map.js v2.2 - copy this line along when you override */
+/* il2ks-template: static/il2ks/map.js v3.0 - copy this line along when you override */
 /* Maps (doc 18, TD-29): turns every `.map` placeholder into a MapLibre map when it nears the viewport.
  * Plain JS, no build step. MapLibre itself is vendored (static/il2ks/vendor/maplibre/) and loaded once, lazily.
+ * Sortie maps: when the overlay has >= 2 events with `s`, setupReplay() runs the replay controls that follow the map (FR-WEB-35).
  * Placeholder data attributes (map.html): data-map-mode (front | sortie | hotspots), data-map-pack (pack URL prefix),
  * data-map-overlay (the page's overlay GeoJSON), data-map-lib-js/-css and data-map-glyphs-regular/-bold (static URLs).
  * Every visible text comes from the placeholder's <template class="map__i18n"> (translated by the server).
@@ -162,6 +163,23 @@
     ctx.beginPath(); ctx.moveTo(c - h * 0.7, c - h); ctx.lineTo(c + h * 0.7, c); ctx.lineTo(c - h * 0.7, c + h);
     ctx.strokeStyle = halo; ctx.lineWidth = px * 0.26; ctx.stroke();
     ctx.strokeStyle = color; ctx.lineWidth = px * 0.12; ctx.stroke();
+    return cv;
+  }
+
+  /** The replay's plane: a top view with the nose up (rotation 0 = north), in the side's colour with a halo. */
+  function planeIcon(color, halo, px) {
+    var cv = document.createElement("canvas");
+    cv.width = cv.height = px;
+    var ctx = cv.getContext("2d");
+    var c = px / 2, r = px * 0.42;
+    var half = [[0, -1], [0.13, -0.6], [0.13, -0.22], [0.95, 0.22], [0.95, 0.4], [0.13, 0.18], [0.11, 0.6], [0.42, 0.84], [0.42, 0.98], [0, 0.86]];
+    var pts = half.concat(half.slice(1, -1).reverse().map(function (p) { return [-p[0], p[1]]; }));
+    ctx.beginPath();
+    pts.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](c + p[0] * r, c + p[1] * r); });
+    ctx.closePath();
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = halo; ctx.lineWidth = px * 0.14; ctx.stroke();
+    ctx.fillStyle = color; ctx.fill();
     return cv;
   }
 
@@ -527,7 +545,8 @@
     map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 110 }), "bottom-left");
     map.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: escapeHtml(i18n.credit || "") }), "bottom-right");
 
-    var state = { map: map, el: el, colors: colors, dark: dark, themed: themed, images: [] };
+    var replayEl = mode === "sortie" && el.nextElementSibling && el.nextElementSibling.classList.contains("map-replay") ? el.nextElementSibling : null;
+    var state = { map: map, el: el, colors: colors, dark: dark, themed: themed, images: [], replayEl: replayEl };
     var legend = legendControl(i18n, mode, function () { return state.colors; });
     map.addControl(legend, "top-left");
     state.legend = legend;
@@ -553,6 +572,7 @@
       ["redfor", "blufor", "none"].forEach(function (s) {
         put("af-" + s, squareIcon(c[s], c.halo, 24));
         put("arrow-" + s, arrowIcon(c[s], c.halo, 40));
+        put("plane-" + s, planeIcon(c[s], c.halo, 56));
       });
       Object.keys(EVENT_ICONS).forEach(function (g) { put("ev-" + g, drawIcon(EVENT_ICONS[g][0], c[EVENT_ICONS[g][1]], c.halo, 28)); });
     }
@@ -574,6 +594,7 @@
         map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
         map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
       });
+      if (replayEl) { state.stopReplay = setupReplay(map, replayEl, overlay); }
       loadLazy();
       o.status.hidden = true;
       el.removeAttribute("aria-busy");
@@ -582,7 +603,7 @@
         var p = document.createElement("p");
         p.className = "map__note";
         p.textContent = note;
-        el.insertAdjacentElement("afterend", p);
+        (replayEl || el).insertAdjacentElement("afterend", p);
         state.note = p;
       }
       el.setAttribute("data-map-ready", "true");
@@ -591,13 +612,147 @@
     map.on("moveend", loadLazy);
   }
 
+  // ----------------------------------------------------------------- replay (FR-WEB-35)
+
+  var SPEED_KEY = "il2ks.replay.speed", SPEED_DEFAULT = 100, SPEED_MIN = 1, SPEED_MAX = 2000;
+  var SPEED_PRESETS = [30, 100, 500];
+
+  function readSpeed() {
+    try {
+      var v = Math.round(Number(window.localStorage.getItem(SPEED_KEY)));
+      if (v >= SPEED_MIN && v <= SPEED_MAX) { return v; }
+    } catch (e) { /* storage blocked: the default */ }
+    return SPEED_DEFAULT;
+  }
+
+  function saveSpeed(v) {
+    try { window.localStorage.setItem(SPEED_KEY, String(v)); } catch (e) { /* not remembered */ }
+  }
+
+  function clock(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    return h ? h + ":" + two(m) + ":" + two(r) : m + ":" + two(r);
+  }
+
+  /** The plane flies a straight line (in lon/lat) from each logged event to the next: positions exist only at key events.
+   * Returns a function that stops the animation (for a map that left the page). Hidden controls stay hidden below 2 events. */
+  function setupReplay(map, root, overlay) {
+    var evs = [];
+    ((overlay && overlay.features) || []).forEach(function (f, i) {
+      var p = f.properties || {};
+      if (p.layer === "event" && typeof p.s === "number" && f.geometry && f.geometry.type === "Point") {
+        evs.push({ s: p.s, i: i, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], t: p.t || clock(p.s), title: p.title || "", side: p.side || "none" });
+      }
+    });
+    evs.sort(function (a, b) { return a.s - b.s || a.i - b.i; });
+    if (evs.length < 2) { return function () {}; }
+    var total = evs[evs.length - 1].s;
+    var side = evs[0].side;
+    var q = function (cls) { return root.querySelector(cls); };
+    var playBtn = q(".map-replay__play"), slider = q(".map-replay__slider"), clockEl = q(".map-replay__clock");
+    var caption = q(".map-replay__caption"), custom = q(".map-replay__custom");
+    var presets = Array.prototype.slice.call(root.querySelectorAll(".map-replay__preset"));
+    var playLabel = playBtn.getAttribute("data-play"), pauseLabel = playBtn.getAttribute("data-pause");
+
+    map.addSource("replay-plane", { type: "geojson", data: EMPTY });
+    map.addLayer({ id: "ov-plane", type: "symbol", source: "replay-plane", layout: {
+      "icon-image": ["concat", "plane-", ["get", "side"]], "icon-rotate": ["get", "bearing"], "icon-rotation-alignment": "map",
+      "icon-pitch-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": 0.9 } });
+
+    var t = 0, playing = false, last = 0, raf = 0, bearing = 0, speed = readSpeed(), shown = -1, stopped = false;
+    slider.min = "0"; slider.max = String(total); slider.step = "1"; slider.value = "0";
+
+    function bearingOf(a, b) { // degrees clockwise from north; lon is shortened by the latitude so it matches the screen
+      var dx = (b.lon - a.lon) * Math.cos(((a.lat + b.lat) / 2) * Math.PI / 180), dy = b.lat - a.lat;
+      return dx === 0 && dy === 0 ? null : Math.atan2(dx, dy) * 180 / Math.PI;
+    }
+
+    function render() {
+      var k = 0;
+      while (k + 1 < evs.length && evs[k + 1].s <= t) { k++; } // the last event passed
+      var a = evs[k], lon = a.lon, lat = a.lat;
+      if (k + 1 < evs.length) {
+        var b = evs[k + 1], f = (t - a.s) / (b.s - a.s); // b.s > t >= a.s: never zero
+        lon = a.lon + (b.lon - a.lon) * f; lat = a.lat + (b.lat - a.lat) * f;
+        var br = bearingOf(a, b);
+        if (br !== null) { bearing = br; }
+      }
+      var src = map.getSource("replay-plane");
+      if (src) {
+        src.setData({ type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] },
+          properties: { side: side, bearing: bearing } }] });
+      }
+      var text = clock(t);
+      clockEl.textContent = text;
+      slider.value = String(Math.floor(t));
+      slider.setAttribute("aria-valuetext", text);
+      if (k !== shown) { shown = k; caption.textContent = a.t + " \u00b7 " + a.title; }
+      root.setAttribute("data-replay-t", String(Math.floor(t)));
+      root.setAttribute("data-replay-lon", lon.toFixed(6));
+      root.setAttribute("data-replay-lat", lat.toFixed(6));
+      root.setAttribute("data-replay-bearing", String(Math.round(bearing)));
+    }
+
+    function setPlaying(on) {
+      playing = on;
+      playBtn.textContent = on ? pauseLabel : playLabel;
+      playBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      root.setAttribute("data-replay-playing", on ? "true" : "false");
+      if (on) { last = performance.now(); raf = requestAnimationFrame(frame); } else { cancelAnimationFrame(raf); }
+    }
+
+    function frame(now) {
+      if (stopped || !root.isConnected) { return; }
+      t = Math.min(total, t + (now - last) / 1000 * speed);
+      last = now;
+      render();
+      if (t >= total) { setPlaying(false); } else { raf = requestAnimationFrame(frame); }
+    }
+
+    function showSpeed() {
+      presets.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.getAttribute("data-speed")) === speed ? "true" : "false"); });
+      if (SPEED_PRESETS.indexOf(speed) >= 0) { custom.value = ""; } else { custom.value = String(speed); }
+    }
+
+    function setSpeed(v) { speed = v; saveSpeed(v); showSpeed(); }
+
+    playBtn.addEventListener("click", function () {
+      if (playing) { setPlaying(false); return; }
+      if (t >= total) { t = 0; render(); } // at the end: again from the beginning
+      setPlaying(true);
+    });
+    slider.addEventListener("input", function () { t = Math.min(total, Number(slider.value) || 0); last = performance.now(); render(); });
+    presets.forEach(function (b) { b.addEventListener("click", function () { setSpeed(Number(b.getAttribute("data-speed"))); }); });
+    custom.addEventListener("input", function () {
+      var v = Math.round(Number(custom.value));
+      if (custom.value !== "" && v >= SPEED_MIN && v <= SPEED_MAX) {
+        speed = v; saveSpeed(v);
+        presets.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.getAttribute("data-speed")) === v ? "true" : "false"); });
+      }
+    });
+    custom.addEventListener("change", function () { // leaving the field: clamp what was typed
+      var v = Math.round(Number(custom.value));
+      setSpeed(custom.value === "" || isNaN(v) ? speed : Math.min(SPEED_MAX, Math.max(SPEED_MIN, v)));
+    });
+
+    showSpeed();
+    setPlaying(false);
+    render();
+    root.hidden = false;
+    return function () { stopped = true; cancelAnimationFrame(raf); };
+  }
+
   /** A placeholder replaced by htmx (the hot spots range picker swaps a new one in) leaves a map behind: remove it, so the
    * WebGL context is released (browsers allow only a handful), together with the note it put under the map. */
   function pruneMaps() {
     maps = maps.filter(function (s) {
       if (s.el.isConnected) { return true; }
+      if (s.stopReplay) { s.stopReplay(); }
       s.map.remove();
       if (s.note) { s.note.remove(); }
+      if (s.replayEl) { s.replayEl.remove(); }
       return false;
     });
   }

@@ -31,7 +31,7 @@ def main() -> None:
             setattr(row, name, value)
         row.save()
         bump_data_version()
-    print(json.dumps(before))
+    print(json.dumps(before, default=str))  # a datetime goes back as its text, which Django parses
 
 
 if __name__ == "__main__":

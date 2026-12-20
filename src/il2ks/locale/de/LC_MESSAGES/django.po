@@ -2121,9 +2121,17 @@ msgid "Current tour"
 msgstr "Aktuelle Tour"
 
 # llm-draft
+msgid "Custom"
+msgstr "Eigene"
+
+# llm-draft
 #. Translators: the name shown for an uploaded font whose file name gave nothing usable (a noun phrase)
 msgid "Custom font"
 msgstr "Eigene Schrift"
+
+# llm-draft
+msgid "Custom speed, 1 to 2000 times"
+msgstr "Eigene Geschwindigkeit, 1- bis 2000-fach"
 
 # llm-draft
 msgid "Damage"
@@ -4976,6 +4984,10 @@ msgid "Password"
 msgstr "Passwort"
 
 # llm-draft
+msgid "Pause"
+msgstr "Pause"
+
+# llm-draft
 msgid "Payload"
 msgstr "Zuladung"
 
@@ -5218,6 +5230,10 @@ msgid "Platinum medal"
 msgstr "Platinmedaille"
 
 # llm-draft
+msgid "Play"
+msgstr "Abspielen"
+
+# llm-draft
 msgid "Player"
 msgstr "Spieler"
 
@@ -5297,6 +5313,10 @@ msgstr ""
 # llm-draft
 msgid "Points per hour of flight"
 msgstr "Punkte pro Flugstunde"
+
+# llm-draft
+msgid "Position in the sortie"
+msgstr "Position im Einsatz"
 
 # llm-draft
 msgid "Possible structural failure"
@@ -5574,6 +5594,14 @@ msgstr "Nach der Landung repariert"
 # llm-draft
 msgid "Replaces the colors below with that scheme when you save. You can then adjust single colors."
 msgstr "Ersetzt beim Speichern die Farben unten durch dieses Schema. Danach lassen sich einzelne Farben anpassen."
+
+# llm-draft
+msgid "Replay of the sortie"
+msgstr "Wiedergabe des Einsatzes"
+
+# llm-draft
+msgid "Replay speed"
+msgstr "Wiedergabegeschwindigkeit"
 
 # llm-draft
 msgid "Reprocess a time span"
@@ -6236,6 +6264,10 @@ msgstr "Start"
 # llm-draft
 msgid "Spawned"
 msgstr "Gespawnt"
+
+# llm-draft
+msgid "Speed"
+msgstr "Tempo"
 
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
@@ -7039,6 +7071,10 @@ msgstr ""
 "Tod)."
 
 # llm-draft
+msgid "The plane moves in a straight line between events."
+msgstr "Das Flugzeug fliegt zwischen den Ereignissen auf einer geraden Linie."
+
+# llm-draft
 #, python-format
 msgid "The points per hour must be a number from 0 to %(max)s."
 msgstr "Die Punkte pro Stunde müssen eine Zahl von 0 bis %(max)s sein."
@@ -7551,6 +7587,10 @@ msgstr "Zeit in der Luft. Rollen zählt nicht."
 # llm-draft
 msgid "Time on target"
 msgstr "Zeit über dem Ziel"
+
+# llm-draft
+msgid "Time since spawn"
+msgstr "Zeit seit dem Spawn"
 
 # llm-draft
 #. Translators: tooltip of the "Time on target" column header

@@ -128,6 +128,7 @@ class Event:
     kind: str
     group: str
     t: str
+    s: int  # whole seconds since spawn, for the replay (FR-WEB-35)
     title: str
 
 
@@ -147,6 +148,7 @@ def event_features(
                 "kind": e.kind,
                 "group": e.group,
                 "t": e.t,
+                "s": e.s,
                 "title": e.title,
                 "side": side,
             },

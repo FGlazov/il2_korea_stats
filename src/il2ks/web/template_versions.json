@@ -81,8 +81,8 @@
       }
     },
     "static/il2ks/map.css": {
-      "version": "3.0",
-      "sha256": "4a461d848c40dd986962b410769faebfb9fcca361dc5db3dfdf276d6242a0dc7",
+      "version": "5.0",
+      "sha256": "06fa201c6c6a1c415305e8888ae517771c34b7c1e99bf8e51fb99d70d77bff46",
       "contract": {
         "defines": [
           ".map",
@@ -97,6 +97,19 @@
           ".map-legend__swatch--line",
           ".map-legend__swatch--redfor",
           ".map-popup__time",
+          ".map-replay",
+          ".map-replay__caption",
+          ".map-replay__clock",
+          ".map-replay__custom",
+          ".map-replay__customlabel",
+          ".map-replay__hint",
+          ".map-replay__label",
+          ".map-replay__legend",
+          ".map-replay__play",
+          ".map-replay__preset",
+          ".map-replay__row",
+          ".map-replay__slider",
+          ".map-replay__speeds",
           ".map__note",
           ".map__status",
           ".maplibregl-cooperative-gesture-screen",
@@ -121,11 +134,13 @@
       }
     },
     "static/il2ks/map.js": {
-      "version": "2.2",
-      "sha256": "f2ea61f93a841ddf9b300b36de76fd1f5cfa9aff0b6d64e88f951163c45ca3a6",
+      "version": "3.0",
+      "sha256": "d1be15b140eed394ed6f9627dc3e28fe378899efa1cda601281ead5da2f2aa5e",
       "contract": {
         "selectors": [
           ".map",
+          ".map-replay",
+          ".map-replay__preset",
           ".map__i18n",
           "[data-k]",
           "[data-map-glyphs-bold]",
@@ -137,6 +152,14 @@
           "[data-map-pack]",
           "[data-map-ready]",
           "[data-map-started]",
+          "[data-pause]",
+          "[data-play]",
+          "[data-replay-bearing]",
+          "[data-replay-lat]",
+          "[data-replay-lon]",
+          "[data-replay-playing]",
+          "[data-replay-t]",
+          "[data-speed]",
           "[data-theme]"
         ]
       }
@@ -2292,11 +2315,24 @@
       }
     },
     "templates/il2ks/components/map.html": {
-      "version": "2.0",
-      "sha256": "d6bafd153ee508956344667de31e56639f27f4f19a05bf1c530f425078cf1c93",
+      "version": "4.0",
+      "sha256": "02864816a9f7be5f3a61286f084b5676a1d19999c8584a3bc9474cc1ca813836",
       "contract": {
         "markers": [
           ".map",
+          ".map-replay",
+          ".map-replay__caption",
+          ".map-replay__clock",
+          ".map-replay__custom",
+          ".map-replay__customlabel",
+          ".map-replay__hint",
+          ".map-replay__label",
+          ".map-replay__legend",
+          ".map-replay__play",
+          ".map-replay__preset",
+          ".map-replay__row",
+          ".map-replay__slider",
+          ".map-replay__speeds",
           ".map__i18n",
           "[data-k]",
           "[data-map-glyphs-bold]",
@@ -2305,7 +2341,10 @@
           "[data-map-lib-js]",
           "[data-map-mode]",
           "[data-map-overlay]",
-          "[data-map-pack]"
+          "[data-map-pack]",
+          "[data-pause]",
+          "[data-play]",
+          "[data-speed]"
         ],
         "static": [
           "il2ks/vendor/fonts/open-sans/OpenSans-Bold-0-255.pbf",
