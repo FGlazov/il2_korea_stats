@@ -12,6 +12,7 @@ from il2ks.web.views import (
     language,
     leaderboards,
     live,
+    maps,
     missions,
     pages,
     players,
@@ -27,6 +28,12 @@ urlpatterns: list[URLPattern] = [
     path("", missions.home, name="home"),
     path("missions/", missions.mission_list, name="mission-list"),
     path("missions/<int:pk>/", missions.mission_detail, name="mission-detail"),
+    path(
+        "missions/<int:pk>/map.geojson", maps.mission_map, name="mission-map"
+    ),  # overlays of the map pack's maps (doc 18)
+    path("sorties/<int:pk>/map.geojson", maps.sortie_map, name="sortie-map"),
+    path("hotspots/", maps.hotspots, name="hotspots"),  # ?range=yesterday|7d|30d|tour; 404 without a map pack
+    path("hotspots/map.geojson", maps.hotspots_map, name="hotspots-map"),
     path("leaderboards/", leaderboards.leaderboard, name="leaderboards"),  # the air score board
     path("leaderboards/<slug:board>/", leaderboards.leaderboard, name="leaderboard"),  # ?tour= &aircraft= &sort=
     path("players/", players.player_search, name="player-search"),  # ?q=<name>

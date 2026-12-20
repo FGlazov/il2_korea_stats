@@ -14,13 +14,14 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from il2ks.core.catalog.loader import Side
-from il2ks.db.models import PlayerMission, PlayerSortie, SiteSettings, Tour
+from il2ks.db.models import Mission, PlayerMission, PlayerSortie, SiteSettings, Tour
 from il2ks.queries import activity as activity_reads
 from il2ks.queries import leaderboards as board_reads
+from il2ks.queries import maps as maps_reads
 from il2ks.queries import missions as reads
 from il2ks.queries.paging import MISSION_PAGE_SIZE, ROW_PAGE_SIZE
 from il2ks.queries.tours import is_quiet_tour, tour_choice_from, tour_query
-from il2ks.web import columns, display
+from il2ks.web import columns, display, mappack
 from il2ks.web.chart_data import activity_chart
 from il2ks.web.context_processors import site_row
 from il2ks.web.views.leaderboards import BOARD_TITLES
@@ -85,6 +86,8 @@ def home(request: HttpRequest) -> HttpResponse:
         "boards": _home_boards(choice.selected, site_row(request)),
         "tour_query": tour_query(choice.selected),
         "side_share": reads.side_share(choice.selected) if last is not None else None,
+        # FR-WEB-30: the front of the same mission, only with a map pack and once the mission has its areas (doc 18)
+        "show_front_map": mappack.active_pack() is not None and last is not None and bool(last.map_areas),
         **choice.context,
     }
     return render(request, "il2ks/home.html", context)
@@ -124,6 +127,14 @@ def mission_list(request: HttpRequest) -> HttpResponse:
     return render(request, "il2ks/missions/list.html", context)
 
 
+def _has_map(mission: Mission) -> bool:
+    """FR-WEB-32: the mission's hot spot map shows with a map pack, when the mission has its areas or airfields, else
+    when it has kill spots (one read, only for a mission that has neither)."""
+    if mappack.active_pack() is None:
+        return False
+    return bool(mission.map_areas or mission.map_airfields) or maps_reads.mission_has_spots(mission)
+
+
 def mission_detail(request: HttpRequest, pk: int) -> HttpResponse:
     """`/missions/<pk>/`. Query parameters: `sort` (one of `reads.SORTIE_SORT_FIELDS`, '-' = descending) orders the
     sortie tables, all three alike, before they are paginated; `cols` adds optional sortie columns
@@ -157,5 +168,6 @@ def mission_detail(request: HttpRequest, pk: int) -> HttpResponse:
         "columns": shown,
         "colspan": 11 + len(shown),
         "sorties_per_pilot": display.ratio(mission.sorties_total, mission.players_total, 1),
+        "show_map": _has_map(mission),
     }
     return render(request, "il2ks/missions/detail.html", context)

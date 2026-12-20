@@ -1,11 +1,11 @@
-{# il2ks-template: templates/il2ks/base.html v2.3 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/base.html v2.4 - copy this line along when you override #}
 {% load i18n static il2ks %}{% comment %}
   The site layout. Server owners may override this file or any block through <data dir>/custom/templates (TD-25).
   Blocks (keep this list short and stable):
     title    the <title> text; default: "<page_title> · <site title>". Views can set `page_title` in the context.
     head     extra <head> content (meta tags, a page's own stylesheet).
     nav      the <ul> of header navigation links (Players, Aircraft, the "History" dropdown with Missions, Sorties and
-             Leaderboards, then `nav_links` from the admin).
+             Leaderboards, "Hot spots" (only with a map pack, `map_pack`), then `nav_links` from the admin).
     content  the page itself, inside <main>.
     footer   the footer's inner content (it holds the language menu, `{% language_menu %}`).
     scripts  extra scripts, after htmx, il2ks.js and localtime.js (real-world times in the viewer's time zone, FR-WEB-17).
@@ -54,6 +54,7 @@
                 <li><a href="{% url 'web:leaderboards' %}"{% if route == 'leaderboards' or route == 'leaderboard' %} aria-current="page"{% endif %}>{% translate "Leaderboards" %}</a></li>
               </ul>
             </details></li>
+            {% if map_pack %}<li><a href="{% url 'web:hotspots' %}"{% if route == 'hotspots' %} aria-current="page"{% endif %}>{% translate "Hot spots" %}</a></li>{% endif %}
             {% for link in nav_links %}<li>{% if link.internal %}<a href="{{ link.url }}"{% if request.path == link.url %} aria-current="page"{% endif %}>{% if link.icon %}{% icon link.icon %}{% endif %}{{ link.label }}</a>{% else %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{% if link.icon %}{% icon link.icon %}{% endif %}{{ link.label }}<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a>{% endif %}</li>
             {% endfor %}
           </ul>

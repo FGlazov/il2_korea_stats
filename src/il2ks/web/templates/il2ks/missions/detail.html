@@ -1,12 +1,14 @@
-{# il2ks-template: templates/il2ks/missions/detail.html v1.4 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/missions/detail.html v2.0 - copy this line along when you override #}
 {% extends "il2ks/base.html" %}{% load i18n static il2ks %}{% comment %}
   Mission page (FR-WEB-2). Context: mission (Mission), groups (SideSorties: .side 'redfor'/'blufor'/None, .rows = this page's
   PlayerSortie rows with .player and .aircraft; .page and .page_param for the pagination; 20 per side, OQ-96), kills (a Page of
   Kill rows with both sorties' player and aircraft; kills_param its query parameter), sortie_count, sort (the resolved ?sort=, orders all the sortie tables, not the kills), optional_columns / columns
-  (the optional sortie columns and the chosen ones, ?cols=), colspan, sorties_per_pilot (the text of that figure).
+  (the optional sortie columns and the chosen ones, ?cols=), colspan, sorties_per_pilot (the text of that figure),
+  show_map (a map pack is installed and the mission has areas, airfields or kill spots: the hot spot map after the tiles, doc 18).
   Crumbs: breadcrumbs. Blocks: head (page stylesheet), content. Hidden players are anonymised through missions/_player.html (FR-ADM-3).
 {% endcomment %}
-{% block head %}<link rel="stylesheet" href="{% static 'il2ks/missions.css' %}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'il2ks/missions.css' %}">{% if show_map %}<link rel="stylesheet" href="{% static 'il2ks/map.css' %}">{% endif %}{% endblock %}
+{% block scripts %}{% if show_map %}<script src="{% static 'il2ks/map.js' %}" defer></script>{% endif %}{% endblock %}
 {% block content %}
   {% breadcrumbs crumbs %}
 
@@ -32,6 +34,12 @@
     {% stat_tile mission.kills_air|num _("Air kills") icon="stat/air-kills" %}
     {% stat_tile mission.kills_ground|num _("Ground kills") icon="stat/ground-kills" %}
   </div>
+
+  {% if show_map %}
+    <h2 id="map">{% translate "Kill hot spots" %}</h2>
+    {% translate "Map of where the kills of this mission happened" as hotspots_label %}{% url 'web:mission-map' mission.pk as hotspots_url %}
+    {% include "il2ks/components/map.html" with map_mode="hotspots" map_overlay_url=hotspots_url map_label=hotspots_label %}
+  {% endif %}
 
   {% include "il2ks/missions/detail_secondary.html" %}
 

@@ -781,6 +781,20 @@ def _timeline_row(sortie: PlayerSortie, entry: Json, lookup: Lookup) -> Timeline
     )
 
 
+def timeline_row(sortie: PlayerSortie, entry: Json, lookup: Lookup) -> TimelineRow:
+    """The row the timeline shows for one stored entry (label, text, counterpart), ungrouped: the sortie map's titles
+    read the same wording (doc 18)."""
+    return _timeline_row(sortie, entry, lookup)
+
+
+def timeline_position(entry: Json) -> tuple[float, float] | None:
+    """(x, z) of a stored entry's position, or None without one (null) or at the origin (0, 0 is "unknown")."""
+    coords = _coords(entry.get("pos"))
+    if coords is None or (coords[0] == 0 and coords[2] == 0):
+        return None
+    return coords[0], coords[2]
+
+
 def _group(rows: Sequence[TimelineRow]) -> TimelineRow:
     """A run of consecutive ground kills or fences as one row: a count and the commonest victims, the single rows
     folded."""

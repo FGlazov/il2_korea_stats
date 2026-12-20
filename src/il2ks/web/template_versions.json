@@ -1894,8 +1894,8 @@
       }
     },
     "templates/il2ks/base.html": {
-      "version": "2.3",
-      "sha256": "6757dad944321ed366635ed4563333b80c6eadcb2fd67ba54762266a618e9267",
+      "version": "2.4",
+      "sha256": "2f5d10af5d57398fc1ee3b1dd20103ae660a2eb7a91a4067cf99d4e4c0d94710",
       "contract": {
         "blocks": [
           "content",
@@ -1956,6 +1956,7 @@
         "url_args": [
           "web:aircraft-list/0",
           "web:home/0",
+          "web:hotspots/0",
           "web:leaderboards/0",
           "web:mission-list/0",
           "web:player-search/0",
@@ -1964,6 +1965,7 @@
         "urls": [
           "web:aircraft-list",
           "web:home",
+          "web:hotspots",
           "web:leaderboards",
           "web:mission-list",
           "web:player-search",
@@ -1977,6 +1979,7 @@
           "icon_url",
           "il2ks_version",
           "logo_url",
+          "map_pack",
           "nav_links",
           "page_title",
           "request",
@@ -2606,12 +2609,13 @@
       }
     },
     "templates/il2ks/home.html": {
-      "version": "3.2",
-      "sha256": "81f4259cfc2baffbaf88f119350d915860d015c8159e6cf3a7518e56ff3191b1",
+      "version": "4.0",
+      "sha256": "0e9c8fa361511ccd119d007c9dc38bcc8c087924cc66c8d6d2d44ab529e42dfb",
       "contract": {
         "blocks": [
           "content",
-          "head"
+          "head",
+          "scripts"
         ],
         "extends": [
           "il2ks/base.html"
@@ -2624,6 +2628,7 @@
         ],
         "includes": [
           "il2ks/achievements/home_feed.html",
+          "il2ks/components/map.html",
           "il2ks/home_activity.html",
           "il2ks/home_feature.html",
           "il2ks/leaderboards/home_block.html",
@@ -2631,12 +2636,15 @@
           "il2ks/missions/_rows.html"
         ],
         "markers": [
+          "#front-map-heading",
           "#last-heading",
           "#latest-heading",
           ".button-row",
           ".data-table",
           ".data-table--compact",
           ".flavor",
+          ".front-map",
+          ".front-map__caption",
           ".hero",
           ".hero--image",
           ".hero__tools",
@@ -2654,10 +2662,13 @@
           ".sides-head",
           ".sides__sep",
           ".stat-tiles",
-          ".table-wrap"
+          ".table-wrap",
+          ".visually-hidden"
         ],
         "static": [
           "il2ks/leaderboards.css",
+          "il2ks/map.css",
+          "il2ks/map.js",
           "il2ks/missions.css"
         ],
         "tags": [
@@ -2675,11 +2686,13 @@
         "url_args": [
           "web:mission-detail/1",
           "web:mission-list/0",
+          "web:mission-map/1",
           "web:player-search/0"
         ],
         "urls": [
           "web:mission-detail",
           "web:mission-list",
+          "web:mission-map",
           "web:player-search"
         ],
         "variables": [
@@ -2687,6 +2700,7 @@
           "last_mission",
           "latest",
           "pilots",
+          "show_front_map",
           "site",
           "tour",
           "tour_query",
@@ -2729,6 +2743,40 @@
         ],
         "variables": [
           "home_feature"
+        ]
+      }
+    },
+    "templates/il2ks/hotspots.html": {
+      "version": "1.0",
+      "sha256": "650fb0dbe94eab94835a5665d7da22a40ace4d25fce9faf919b4952c8ec69893",
+      "contract": {
+        "blocks": [
+          "content",
+          "head",
+          "scripts"
+        ],
+        "extends": [
+          "il2ks/base.html"
+        ],
+        "includes": [
+          "il2ks/components/map.html"
+        ],
+        "markers": [
+          ".page-head"
+        ],
+        "static": [
+          "il2ks/map.css",
+          "il2ks/map.js"
+        ],
+        "tags": [
+          "filter_bar",
+          "filter_select",
+          "results_region"
+        ],
+        "variables": [
+          "default_range_label",
+          "range",
+          "range_options"
         ]
       }
     },
@@ -2956,12 +3004,13 @@
       }
     },
     "templates/il2ks/missions/detail.html": {
-      "version": "1.4",
-      "sha256": "1378f0c036430e1ebd33dde5e3439d5f25f7db029a188b8936d2d16e029f9af4",
+      "version": "2.0",
+      "sha256": "432a2824024891f92e3c58979fbe856e4d67a6a58c039f8e03e93d1cd579ff07",
       "contract": {
         "blocks": [
           "content",
-          "head"
+          "head",
+          "scripts"
         ],
         "extends": [
           "il2ks/base.html"
@@ -2979,11 +3028,13 @@
           "utc"
         ],
         "includes": [
+          "il2ks/components/map.html",
           "il2ks/missions/_player.html",
           "il2ks/missions/detail_secondary.html"
         ],
         "markers": [
           "#kills",
+          "#map",
           ".aircraft-cell",
           ".data-table",
           ".data-table--compact",
@@ -3005,6 +3056,8 @@
           ".visually-hidden"
         ],
         "static": [
+          "il2ks/map.css",
+          "il2ks/map.js",
           "il2ks/missions.css"
         ],
         "tags": [
@@ -3028,9 +3081,11 @@
           "winner_badge"
         ],
         "url_args": [
+          "web:mission-map/1",
           "web:sortie-detail/1"
         ],
         "urls": [
+          "web:mission-map",
           "web:sortie-detail"
         ],
         "variables": [
@@ -3041,7 +3096,8 @@
           "kills",
           "kills_param",
           "mission",
-          "optional_columns"
+          "optional_columns",
+          "show_map"
         ]
       }
     },
@@ -4420,8 +4476,8 @@
       }
     },
     "templates/il2ks/sorties/detail.html": {
-      "version": "1.1",
-      "sha256": "7babab565b8cdc1121cc531d4ed98182d4f88b02b7e35450597ff53cc5ad9033",
+      "version": "1.2",
+      "sha256": "f1d54d544ba9b0cc0745566db50b260d3c85394d8592c24261408debc451801b",
       "contract": {
         "blocks": [
           "content",
@@ -4432,6 +4488,7 @@
           "il2ks/base.html"
         ],
         "includes": [
+          "il2ks/components/map.html",
           "il2ks/sorties/parts/ammo.html",
           "il2ks/sorties/parts/damage.html",
           "il2ks/sorties/parts/figures.html",
@@ -4445,10 +4502,13 @@
           "il2ks/sorties/parts/timeline.html"
         ],
         "markers": [
+          "#map",
           ".flavor",
           ".flavor--sortie"
         ],
         "static": [
+          "il2ks/map.css",
+          "il2ks/map.js",
           "il2ks/sortie.js",
           "il2ks/sorties.css"
         ],
@@ -4457,9 +4517,16 @@
           "results_region",
           "sortie_flavor"
         ],
+        "url_args": [
+          "web:sortie-map/1"
+        ],
+        "urls": [
+          "web:sortie-map"
+        ],
         "variables": [
           "crumbs",
           "detail",
+          "show_map",
           "sortie"
         ]
       }

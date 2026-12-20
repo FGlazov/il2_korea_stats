@@ -1,0 +1,21 @@
+{# il2ks-template: templates/il2ks/hotspots.html v1.0 - copy this line along when you override #}
+{% extends "il2ks/base.html" %}{% load i18n static il2ks %}{% comment %}
+  Hot spots (FR-WEB-34, doc 18): the kill heat map of many missions with a range picker. View: il2ks.web.views.maps.hotspots
+  (404 without a map pack). Context: range (the resolved ?range=), range_options ((value, label) pairs besides the default),
+  default_range_label ("Last 7 days", the empty choice), map_overlay_url (/hotspots/map.geojson?range=...), map_label, map_pack
+  (the site context). Blocks: head (map.css), content, scripts (map.js).
+{% endcomment %}
+{% block head %}<link rel="stylesheet" href="{% static 'il2ks/map.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'il2ks/map.js' %}" defer></script>{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>{% translate "Hot spots" %}</h1>
+    <p>{% translate "Where the kills happened over many missions. Zoom in to see single kills." %}</p>
+  </div>
+  {% results_region %}
+    {% filter_bar %}
+      {% filter_select "range" _("Period") range_options selected=range all_label=default_range_label %}
+    {% endfilter_bar %}
+    {% include "il2ks/components/map.html" with map_mode="hotspots" map_size="big" %}
+  {% endresults_region %}
+{% endblock %}
