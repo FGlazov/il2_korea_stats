@@ -114,6 +114,8 @@ def fill(
         if m % ANALYZE_EVERY == 0:
             _analyze_on_postgres()
 
+    _add_map_events(rng)
+
     # The player with the most sorties: the heaviest per-player pages.
     busiest = Player.objects.annotate(n=Count("sortie_rows")).order_by("-n", "pk").first()
     assert busiest is not None
@@ -141,6 +143,46 @@ def fill(
         aircraft_pks=aircraft_pks,
         player_names=list(Player.objects.order_by("pk").values_list("current_name", flat=True)[:50]),
     )
+
+
+MAP_EVENTS_PER_MISSION = (4, 40)
+"""A few to a few dozen kill spots per mission (the replay's own rows are the few at the start of each mission)."""
+MAP_EVENT_DAYS = 40
+"""The extra spots are spread over this many days back from now, so the hot spot ranges (yesterday, 7 and 30 days, the
+tour) all find rows: the seeded missions themselves are dated from `factories.STARTED_AT`, months before any run."""
+
+
+def _add_map_events(rng: random.Random) -> None:
+    """More `MissionMapEvent` rows than the replay makes (those are all air kills seconds after the mission start):
+    both kinds, spread over time, some with a killer sortie, so the hot spot plans are meaningful. Rows go to the seeded
+    missions round-robin with random counts; their `time` is synthetic (recent), only the shape matters."""
+    from django.utils import timezone
+
+    from il2ks.db.models import MapEventKind, Mission, MissionMapEvent, PlayerSortie
+
+    now = timezone.now()
+    sorties_of: dict[int, list[int]] = {}
+    for mission_pk, sortie_pk in PlayerSortie.objects.order_by("pk").values_list("mission_id", "pk"):
+        sorties_of.setdefault(mission_pk, []).append(sortie_pk)
+    rows: list[MissionMapEvent] = []
+    for mission_pk in Mission.objects.order_by("pk").values_list("pk", flat=True):
+        pool = sorties_of.get(mission_pk, [])
+        for tick in range(rng.randint(*MAP_EVENTS_PER_MISSION)):
+            air = rng.random() < 0.6
+            rows.append(
+                MissionMapEvent(
+                    mission_id=mission_pk,
+                    time=now - timedelta(seconds=rng.randrange(MAP_EVENT_DAYS * 86_400)),
+                    tick=100_000 + 50 * tick,
+                    kind=MapEventKind.AIR_KILL if air else MapEventKind.GROUND_KILL,
+                    x=float(rng.randrange(0, 300_000)),
+                    z=float(rng.randrange(0, 300_000)),
+                    killer_coalition=rng.choice((1, 2)),
+                    victim_coalition=rng.choice((1, 2, None)),
+                    killer_sortie_id=rng.choice(pool) if pool and rng.random() < 0.7 else None,
+                )
+            )
+    MissionMapEvent.objects.bulk_create(rows, batch_size=500)
 
 
 def main() -> None:
