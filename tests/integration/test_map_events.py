@@ -53,13 +53,29 @@ def test_the_killer_sortie_is_linked_for_players_and_null_for_ai() -> None:
     save(
         result(
             at(kill(100, 0, 1), Pos(1.0, 0.0, 1.0)),
-            at(kill(200, None, 1, killer_type=None), Pos(2.0, 0.0, 2.0)),
+            at(kill(200, None, 1, killer_type="MiG-15bis"), Pos(2.0, 0.0, 2.0)),
         )
     )
     first, second = events()
     killer = PlayerSortie.objects.get(player__account_uuid=sortie(0, 1).account_uuid)
     assert first.killer_sortie_id == killer.pk
     assert second.killer_sortie_id is None
+
+
+def test_crashes_without_a_killer_and_fences_are_no_hot_spots() -> None:
+    """Review 2026-12-20: a kill line with no credited party (AID -1, `killer_type` None: a crash) is no kill, and a
+    fence is on the timeline but never a ground kill (`victim_is_fence`); neither may heat up the map."""
+    save(
+        result(
+            at(kill(100, None, 1, killer_type=None), Pos(1.0, 0.0, 1.0)),
+            at(
+                replace(kill(200, 0, None, victim_kind="ground", victim_type="Fence"), victim_is_fence=True),
+                Pos(2.0, 0.0, 2.0),
+            ),
+            at(kill(300, 0, 1), Pos(3.0, 0.0, 3.0)),
+        )
+    )
+    assert [e.tick for e in events()] == [300]
 
 
 def test_a_second_save_rewrites_without_duplicates() -> None:
