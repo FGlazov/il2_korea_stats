@@ -180,8 +180,11 @@ def test_the_replay_works_by_keyboard(replay_page: Page) -> None:
     expect(box).to_have_attribute("data-replay-playing", "false")
     replay_page.keyboard.press("Tab")
     expect(box.get_by_role("slider")).to_be_focused()
+    # Wherever the pause left it: between Enter and Space a slow runner plays some seconds of the sortie
+    # (CI 2026-12-20: 16 s at 100x, so the arrow went to 17, not 1).
+    paused_at = int(box.get_attribute("data-replay-t") or "0")
     replay_page.keyboard.press("ArrowRight")
-    expect(box).to_have_attribute("data-replay-t", "1")
+    expect(box).to_have_attribute("data-replay-t", str(paused_at + 1))
 
 
 def test_the_page_stays_without_a_map_without_a_pack(page: Page, world: World) -> None:
