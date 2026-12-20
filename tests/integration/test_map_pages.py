@@ -188,7 +188,10 @@ def test_home_with_a_pack_costs_no_extra_query(client: Client, pack: mappack.Map
     assert_simple_reads(client, "/", max_queries=HOME_READS)
 
 
-def test_sortie_page_shows_the_sortie_map_before_the_timeline(client: Client, pack: mappack.MapPack) -> None:
+def test_sortie_page_shows_the_sortie_map_under_the_quip_and_before_the_summary(
+    client: Client, pack: mappack.MapPack
+) -> None:
+    """Maintainer 2026-12-20: the map sits over "Summary", below the (optional) quip."""
     sid = sortie_pk_of(seeded())
 
     html = client.get(f"/sorties/{sid}/").content.decode()
@@ -196,7 +199,9 @@ def test_sortie_page_shows_the_sortie_map_before_the_timeline(client: Client, pa
     assert 'data-map-mode="sortie"' in html
     assert f'data-map-overlay="/sorties/{sid}/map.geojson"' in html
     assert "il2ks/map.js" in html
-    assert html.index(PLACEHOLDER) < html.index('id="timeline"')
+    assert html.index(PLACEHOLDER) < html.index(">Summary</h2>") < html.index('id="timeline"')
+    if 'class="flavor flavor--sortie"' in html:
+        assert html.index('class="flavor flavor--sortie"') < html.index(PLACEHOLDER)
 
 
 def sortie_pk_of(saved: Mission) -> int:

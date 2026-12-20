@@ -121,8 +121,8 @@
       }
     },
     "static/il2ks/map.js": {
-      "version": "2.1",
-      "sha256": "5998a0229832876b5dccebd2258f3b554dd99d83d611b80d7b35b9f013c9d149",
+      "version": "2.2",
+      "sha256": "f2ea61f93a841ddf9b300b36de76fd1f5cfa9aff0b6d64e88f951163c45ca3a6",
       "contract": {
         "selectors": [
           ".map",
@@ -4548,8 +4548,8 @@
       }
     },
     "templates/il2ks/sorties/detail.html": {
-      "version": "1.2",
-      "sha256": "f1d54d544ba9b0cc0745566db50b260d3c85394d8592c24261408debc451801b",
+      "version": "1.3",
+      "sha256": "1c406276436534ba66d3d520712e2814d33635a8bb0774ed970429dcf551d3b5",
       "contract": {
         "blocks": [
           "content",

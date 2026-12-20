@@ -17,8 +17,8 @@ Rufus's rule checks the pilot's teardown height against a heightmap; il2ks has n
 
 **OQ-161 Maps: defaults applied** (doc 18, FR-WEB-30..34, 2026-12-20)
 Applied until you say otherwise: (1) without a map pack the pages show **no map at all** (no plain fallback); (2) the home map sits right
-under the hero, full width, about 60% of the screen high, showing areas and airfields only (no kills); (3) the sortie map comes before the
-timeline, the mission's hot spot map after its tiles; (4) the line joining a sortie's events is dashed and labelled "joined between events,
+under the hero, full width, about 60% of the screen high, showing areas and airfields only (no kills); (3) the sortie map sits under the quip, before the summary
+(decided 2026-12-20), the mission's hot spot map after its tiles; (4) the line joining a sortie's events is dashed and labelled "joined between events,
 not the flight path"; (5) hot spots count kill credits involving a player, AI victims included; assists, crashes nobody is credited for and fences not; (6) the hot spots page
 (its entry is in the History menu: decided 2026-12-20): ranges Yesterday / Last 7 days (default) / Last 30 days / This tour; (7) no layer switches in the first
 version (contours and the elevation readout stay unused); (8) scroll-zoom needs Ctrl or a click on the map first.

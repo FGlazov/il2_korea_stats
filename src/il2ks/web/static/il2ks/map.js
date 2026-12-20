@@ -1,4 +1,4 @@
-/* il2ks-template: static/il2ks/map.js v2.1 - copy this line along when you override */
+/* il2ks-template: static/il2ks/map.js v2.2 - copy this line along when you override */
 /* Maps (doc 18, TD-29): turns every `.map` placeholder into a MapLibre map when it nears the viewport.
  * Plain JS, no build step. MapLibre itself is vendored (static/il2ks/vendor/maplibre/) and loaded once, lazily.
  * Placeholder data attributes (map.html): data-map-mode (front | sortie | hotspots), data-map-pack (pack URL prefix),
@@ -153,6 +153,18 @@
     return cv;
   }
 
+  function arrowIcon(color, halo, px) { // a chevron pointing along +x: MapLibre turns it to the line's direction
+    var cv = document.createElement("canvas");
+    cv.width = cv.height = px;
+    var ctx = cv.getContext("2d");
+    var c = px / 2, h = px * 0.24;
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(c - h * 0.7, c - h); ctx.lineTo(c + h * 0.7, c); ctx.lineTo(c - h * 0.7, c + h);
+    ctx.strokeStyle = halo; ctx.lineWidth = px * 0.26; ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = px * 0.12; ctx.stroke();
+    return cv;
+  }
+
   function imageData(cv) { return cv.getContext("2d").getImageData(0, 0, cv.width, cv.height); }
 
   // ------------------------------------------------------------------ style
@@ -276,6 +288,15 @@
       layers.push({ id: "ov-track", type: "line", source: "overlay", filter: ["==", ["get", "layer"], "track"],
         layout: { "line-join": "round", "line-cap": "butt" },
         paint: function (c) { return { "line-color": sideColor(c), "line-width": 2.5, "line-dasharray": [2, 1.6] }; } });
+      // Which way the sortie went: chevrons along the line, pointing from one event to the next.
+      layers.push({ id: "ov-track-arrows", type: "symbol", source: "overlay", filter: ["==", ["get", "layer"], "track"],
+        layout: {
+          "symbol-placement": "line", "symbol-spacing": 90,
+          "icon-image": ["match", ["get", "side"], "redfor", "arrow-redfor", "blufor", "arrow-blufor", "arrow-none"],
+          "icon-rotation-alignment": "map", "icon-keep-upright": false,
+          "icon-allow-overlap": true, "icon-ignore-placement": true
+        },
+        paint: {} });
     }
     if (mode === "hotspots") {
       layers.push({ id: "ov-heat", type: "heatmap", source: "overlay", maxzoom: 10.6, filter: ["==", ["get", "layer"], "kill"],
@@ -529,7 +550,10 @@
         var data = imageData(cv);
         if (map.hasImage(id)) { map.updateImage(id, data); } else { map.addImage(id, data, { pixelRatio: 2 }); }
       };
-      ["redfor", "blufor", "none"].forEach(function (s) { put("af-" + s, squareIcon(c[s], c.halo, 24)); });
+      ["redfor", "blufor", "none"].forEach(function (s) {
+        put("af-" + s, squareIcon(c[s], c.halo, 24));
+        put("arrow-" + s, arrowIcon(c[s], c.halo, 40));
+      });
       Object.keys(EVENT_ICONS).forEach(function (g) { put("ev-" + g, drawIcon(EVENT_ICONS[g][0], c[EVENT_ICONS[g][1]], c.halo, 28)); });
     }
     state.registerImages = registerImages;
