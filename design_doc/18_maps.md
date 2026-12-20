@@ -112,6 +112,19 @@ The server converts positions (`il2ks.core.mapgeo`); the browser only sees lon/l
 - **Accessibility**: the map has a text alternative: the sortie's timeline table and the mission's kill list already carry the
   same facts. The map container gets `role="region"` and an `aria-label`.
 
+### Sortie replay (FR-WEB-35) `[PROPOSED]`
+
+- The controls are a block right after the sortie map (`.map-replay`, `role="region"`), hidden until the overlay has at least two
+  events with `s`: play/pause, a slider in whole seconds of sortie time (its `aria-valuetext` is the clock), the clock
+  (`m:ss`, `h:mm:ss` past an hour), the speed row (30x, 100x, 500x and a custom field 1..2000), a caption
+  (`aria-live="polite"`, "time · title" of the last event passed) and the line "The plane moves in a straight line between events."
+- Before play the plane sits on the first event. Play at the end starts again from 0; scrubbing while paused does not start it.
+- Position: linear in lon/lat between consecutive events; heading `atan2(dlon·cos(lat), dlat)`, the previous heading kept on a
+  zero-length segment; events at the same second are passed together.
+- The speed is stored in `localStorage` (`il2ks.replay.speed`, an integer); a custom value is clamped to 1..2000 when the field
+  is left, an empty field keeps the old speed.
+- The block mirrors its state in `data-replay-t`, `-lon`, `-lat`, `-bearing`, `-playing` for the e2e tests.
+
 ## Data model additions `[PROPOSED]` (doc 06)
 
 Written by the ingest (level 1, like `Kill`), live saves included; old missions get them from `il2ks reprocess --all`.
