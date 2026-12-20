@@ -59,7 +59,7 @@ WIPED_MODELS = frozenset(
         "AircraftAmmoStats", "StatThreshold", "SortieThreshold", "AircraftStats", "TourAircraftStats",
         "AircraftMatchup", "AircraftPayload", "AircraftMods", "PlayerKillboard", "PlayerTourKillboard",
         "PlayerTypeKillboard", "PlayerBestStreak", "PlayerStreakRun", "PlayerStreak", "PlayerAchievement",
-        "AchievementHolders", "ActivityDay", "AircraftAmmoMixStats", "Player",
+        "AchievementHolders", "ActivityDay", "AircraftAmmoMixStats", "Player", "MissionMapEvent",
     }
 )  # fmt: skip
 """Every model that is ingested or derived data. A new model must be added here (wiped) or to `wipe.KEEP_MODELS`."""
