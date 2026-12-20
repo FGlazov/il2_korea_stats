@@ -899,8 +899,9 @@ def _replace_kills(
 def _replace_map_events(
     mission: Mission, kills: Iterable[KillResult], clock: _Clock, sorties: dict[int, PlayerSortie]
 ) -> None:
-    """`MissionMapEvent` (doc 18): one row per kill credit with a position, assists left out. The mission's rows are
-    deleted and written again, so a re-save never duplicates."""
+    """`MissionMapEvent` (doc 18): one row per kill credit with a position, assists left out, and so are kill lines
+    nobody is credited for (AID -1, a crash) and fences (no ground kill). The mission's rows are deleted and written
+    again, so a re-save never duplicates."""
     rows = [
         MissionMapEvent(
             mission=mission,
@@ -914,7 +915,7 @@ def _replace_map_events(
             killer_sortie=None if k.killer_sortie_index is None else sorties.get(k.killer_sortie_index),
         )
         for k in kills
-        if k.credit == "kill" and k.pos is not None
+        if k.credit == "kill" and k.pos is not None and k.killer_type is not None and not k.victim_is_fence
     ]
     MissionMapEvent.objects.filter(mission=mission).delete()
     MissionMapEvent.objects.bulk_create(rows)
