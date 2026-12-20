@@ -17,12 +17,14 @@ from il2ks.config import Config, ConfigError, load_config
 from il2ks.exitcodes import EXIT_FAILED, EXIT_LOCKED, EXIT_OK, EXIT_USAGE
 from il2ks.ingest.lock import LockBusyError, WriterLock
 from il2ks.ops import admin, backup, migrate, report
+from il2ks.ops import mappack as mappack_ops
 from il2ks.ops.checks import raw_config
 from il2ks.ops.doctor import Finding, Level, run_checks
 from il2ks.ops.prompt import Cancelled, ConsolePrompter, Prompter, interactive_terminal
 from il2ks.ops.setup import HTTPS_MODES, SetupOptions, config_target, run_setup
 from il2ks.serving import procutil
 from il2ks.serving.setup_token import discard_token
+from il2ks.web.mappack import MapPackError
 
 DEFAULT_WEB_PORT = 8000
 
@@ -335,3 +337,71 @@ def cmd_restore(ns: argparse.Namespace, env: Mapping[str, str] | None = None, io
         io.say("Note: the restored config names another data folder than the one restored into. Check data_dir.")
     io.say("Start il2ks again. If the backup is from an older il2ks, the database is updated automatically.")
     return EXIT_OK
+
+
+# --- map pack (FR-OPS-8) ---------------------------------------------------------------------------------------------
+
+
+def _bump_pages(cfg: Config) -> None:
+    """The pages must notice the pack change (TD-28): bump the data version. A site without a database yet has no page
+    ETags to invalidate, so a database problem is only a note."""
+    _prepare_django(cfg)
+    from django.db import DatabaseError, transaction
+
+    from il2ks.db.site import bump_data_version
+
+    try:
+        with transaction.atomic():
+            bump_data_version()
+    except DatabaseError as exc:
+        print(f"Note: the page cache version could not be bumped ({exc}); pages may show the old map for a while.")
+
+
+def cmd_map(ns: argparse.Namespace) -> int:
+    """`il2ks map install <zip> | status | remove`."""
+    command = f"map {ns.map_command}"
+    cfg = _load(ns, command)
+    if cfg is None:
+        return EXIT_USAGE
+    data_dir = cfg.data_dir
+    if ns.map_command == "install":
+        try:
+            result = mappack_ops.install(ns.zip, data_dir)
+        except MapPackError as exc:
+            _say_error(command, f"{ns.zip}: {exc}")
+            return EXIT_USAGE
+        except OSError as exc:
+            _say_error(command, f"could not install: {exc}")
+            return EXIT_FAILED
+        pack = result.pack
+        print(
+            f"Installed map pack {pack.name} {pack.version}: {result.files} files, {result.unpacked_bytes / 1e6:.1f} MB"
+        )
+        print(f"Folder: {pack.root}")
+        for stuck in result.leftovers:
+            print(f"Could not delete the old pack folder {stuck} (a file is in use). Delete it by hand later.")
+        _bump_pages(cfg)
+        print("The pages use the new map from the next request on; no restart is needed.")
+        return EXIT_OK
+    if ns.map_command == "status":
+        try:
+            info = mappack_ops.status(data_dir)
+        except MapPackError as exc:
+            _say_error(command, f"the installed pack is broken: {exc}. Reinstall it or run 'il2ks map remove'.")
+            return EXIT_FAILED
+        if info is None:
+            print("No map pack installed. Get one from the il2ks maintainer: il2ks map install <zip>.")
+            return EXIT_OK
+        print(f"Map pack: {info.pack.name} {info.pack.version} (credit: {info.pack.credit})")
+        print(f"Folder: {info.pack.root}")
+        print(f"Size: {info.size_bytes / 1e6:.1f} MB; {info.vectors} vector layers, {info.tiles} tiles")
+        return EXIT_OK
+    had, stuck = mappack_ops.remove(data_dir)
+    if not had:
+        print("No map pack installed; nothing to remove.")
+        return EXIT_OK
+    for path in stuck:
+        print(f"Could not delete {path} (a file is in use). Delete it by hand later.")
+    print("Map pack removed: the pages show no map.")
+    _bump_pages(cfg)
+    return EXIT_FAILED if stuck else EXIT_OK

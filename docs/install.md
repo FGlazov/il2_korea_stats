@@ -269,6 +269,10 @@ refuses while `il2ks run`, the website or the log watcher is running, unless you
 `il2ks backup --help`. The original game logs are archived in the data folder as well and are not part of the zip: keep that
 folder safe, and copy the backups to another disk now and then.
 
+## Maps
+
+The map pages need a map pack, a separate zip from the il2ks maintainer: `il2ks map install <zip>`. See [maps.md](maps.md).
+
 ## Linux, DServer under Wine
 
 DServer's logs live inside the Wine prefix, for example

@@ -104,6 +104,10 @@ container that path is **inside the container**: mount the file (or its folder) 
 read-only is enough, and enter the container's path in the admin. The container user (1000:1000, see above) must be able
 to read it. See [customizing.md](customizing.md#a-large-image-on-the-front-page).
 
+## Maps
+
+The map pages need a map pack from the il2ks maintainer: `docker compose -f docker/compose.yaml exec il2ks il2ks map install /data/<zip>` (copy the zip in first with `docker compose cp`). See [maps.md](maps.md).
+
 ## Windows hosts (Docker Desktop)
 
 Tested with Docker Desktop for Windows (WSL 2 backend, Linux containers), from PowerShell and Git Bash:
