@@ -82,6 +82,16 @@ def grid_nodes(grid_major: dict[str, object]) -> list[list[list[float]]]:
     nodes = [columns[c] for c in sorted(columns)]
     if len({len(column) for column in nodes}) != 1:
         raise MapPackBuildError("grid_major's north-south lines have different point counts")
+    rows = len(nodes[0])
+    if (rows - 1) * GRID["x_step_m"] != GRID["x_top_m"] or (len(nodes) - 1) * GRID["z_step_m"] != GRID["x_top_m"]:
+        raise MapPackBuildError(
+            f"grid_major has {len(nodes)} lines of {rows} points; the Korea grid needs "
+            f"{GRID['x_top_m'] // GRID['z_step_m'] + 1} lines of {GRID['x_top_m'] // GRID['x_step_m'] + 1}"
+        )
+    if any(column[0][1] <= column[-1][1] for column in nodes):
+        raise MapPackBuildError("grid_major's north-south lines must run north to south")
+    if any(nodes[c][0][0] >= nodes[c + 1][0][0] for c in range(len(nodes) - 1)):
+        raise MapPackBuildError("grid_major's columns must run west to east")
     return nodes
 
 
@@ -91,7 +101,27 @@ def bounds_of(nodes: list[list[list[float]]]) -> list[float]:
     return [round(min(lons), 6), round(min(lats), 6), round(max(lons), 6), round(max(lats), 6)]
 
 
+def _work_tree() -> Path | None:
+    """The source checkout this module runs from (the folder with pyproject.toml and .git), or None when installed."""
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "pyproject.toml").is_file() and (parent / ".git").exists():
+            return parent
+    return None
+
+
+def refuse_inside_repo(path: Path, work_tree: Path | None) -> None:
+    """The map data must never be committed (doc 18): no source or pack inside the checkout, except under the
+    gitignored `.il2ks-data/`."""
+    if work_tree is None:
+        return
+    resolved = path.resolve()
+    if resolved.is_relative_to(work_tree) and not resolved.is_relative_to(work_tree / ".il2ks-data"):
+        raise MapPackBuildError(f"{path} is inside the repo: keep map data outside it (or under .il2ks-data/)")
+
+
 def build(source: Path, calibration_file: Path, version: str, out: Path, name: str = "korea") -> BuildSummary:
+    for path in (source, out):
+        refuse_inside_repo(path, _work_tree())
     maps = source / "map"
     missing = [f for f in VECTORS.values() if not (maps / f).is_file()]
     if missing:

@@ -772,8 +772,8 @@ class MapEventKind(models.TextChoices):
 
 class MissionMapEvent(models.Model):
     """A kill credit with its position, for the hot spot maps (doc 18, FR-WEB-32/34): every kill in
-    `MissionResult.kills` that has a position, AI victims included, assists not. Level 1: rewritten with the mission's
-    other rows."""
+    `MissionResult.kills` that has a position, AI victims included; not assists, crashes nobody is credited for (AID -1)
+    or fences. Level 1: rewritten with the mission's other rows."""
 
     mission_id: int
     killer_sortie_id: int | None

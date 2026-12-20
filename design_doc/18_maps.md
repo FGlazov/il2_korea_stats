@@ -10,7 +10,7 @@ pack** that the server owner installs. il2ks never ships the map data itself.
 |---|---|---|
 | FR-WEB-30 | **Home page front map**: a big map of the latest mission (the running one while live) with its areas coloured by side (the borders between them are the front) and its airfields coloured by owner. A caption names the mission and links to it. | `[DECIDED]` (maintainer 2026-12-20), layout `[PROPOSED]` |
 | FR-WEB-31 | **Sortie map**: the sortie's key events from its timeline (spawn, takeoff, hits given and taken, kills, assists, damage, shot down, bailout, landing, end) as markers at their positions, with the time since spawn; a line joins them in order. The line is **not a flight path** (TD-08: positions only on key events) and is drawn dashed; the legend says so. Clicking a marker shows its time and what happened. The mission's areas are drawn faintly behind. | `[DECIDED]` (maintainer 2026-12-20), details `[PROPOSED]` |
-| FR-WEB-32 | **Mission hot spots**: where the mission's kills happened, as a heat map that turns into one dot per kill when zoomed in (air and ground kills told apart). Kills = every kill credit that `MissionResult.kills` holds (at least one side a player; AI victims included; assists not). The mission's areas are drawn faintly behind. | `[DECIDED]` (maintainer 2026-12-20), details `[PROPOSED]` |
+| FR-WEB-32 | **Mission hot spots**: where the mission's kills happened, as a heat map that turns into one dot per kill when zoomed in (air and ground kills told apart). Kills = the kill credits that `MissionResult.kills` holds (at least one side a player; AI victims included), without assists, kill lines nobody is credited for (AID -1: a crash) and fences. The mission's areas are drawn faintly behind. | `[DECIDED]` (maintainer 2026-12-20), details `[PROPOSED]` |
 | FR-WEB-34 | **Hot spots page** (maintainer 2026-12-20: "Yesterday's hot spots", "Last week's hot spots", "a new tab for hot spots"): `/hotspots/` shows the kill heat map of many missions at once, with a range picker: **Yesterday**, **Last 7 days** (default), **Last 30 days**, **This tour** (calendar days in the site's time zone). The latest mission's front is drawn faintly behind. A top-level navigation entry "Hot spots", shown only when a map pack is installed. | `[DECIDED]` (maintainer 2026-12-20), ranges, default and placement `[PROPOSED]` (OQ-161) |
 | FR-WEB-33 | **Credit on every map**: a small line in a corner of every map: "This map is based on work done by the Combat Box team." (translated). | `[DECIDED]` (maintainer 2026-12-20) |
 | FR-OPS-8 | **Map pack install**: `il2ks map install <pack.zip>` installs a pack straight from the zip the maintainer hands out; `il2ks map status` shows what is installed; `il2ks map remove` takes it out. Without a pack the pages show no map at all and are otherwise unchanged. | `[DECIDED]` (maintainer 2026-12-20: "install the map data directly using the zip"), no-pack behaviour `[PROPOSED]` |
@@ -41,7 +41,7 @@ A zip with `manifest.json` at its root:
     "hillshade": {"tiles": "tiles/hillshade/{z}/{x}/{y}.webp", "tile_size": 512, "minzoom": 5, "maxzoom": 11},
     "forest": {"tiles": "tiles/forest/{z}/{x}/{y}.webp", "tile_size": 512, "minzoom": 5, "maxzoom": 9}
   },
-  "elevation": {"file": "extras/elevation.png", "bounds": [...], "encoding": "grey value x 10 = metres, 255 = sea"},
+  "elevation": {"file": "extras/elevation.png", "bounds": [...], "encoding": "grey value x 10 = metres, 255 = sea"},  (bounds assumed = the grid's; unverified until OQ-39 uses it)
   "calibration": { ... see below ... }
 }
 ```
@@ -64,7 +64,7 @@ Fitted 2026-12-20 against 1,154 takeoffs and landings (Yalu, 1-5 Dec) and the ga
    shift -29 245.1 / -29 953.7, scale 0.9993741, rotation -0.00097877). Log x points north, z east.
 2. **Grid metres to lon/lat**: the pack's 10 km grid as a table of nodes, `nodes[c][i] = [lon, lat]` for column `c` at
    `gz = c * z_step_m` and row `i` at `gx = x_top_m - i * x_step_m` (Korea: 45 columns, 89 rows, `z_step_m` 10 000,
-   `x_step_m` 5 000, `x_top_m` 440 000); bilinear between nodes, clamped to the table.
+   `x_step_m` 5 000, `x_top_m` 440 000); bilinear between nodes; past the table's edge the nearest cell is extended (extrapolated), so a position just off the grid still lands off it.
 
 ```json
 "calibration": {"center_m": [220000, 220000], "shift_m": [-29245.1, -29953.7], "scale": 0.9993741, "rotation_rad": -0.00097877,
@@ -119,8 +119,8 @@ Written by the ingest (level 1, like `Kill`), live saves included; old missions 
   end of the log (areas never change mid-mission in our logs: AType 14 is written once at T:1).
 - `Mission.map_airfields` (JSON, default `[]`): `[{"coalition": 1|2|null, "x": ..., "z": ...}]`.
 - **`MissionMapEvent`** (new table, the "mission map events", maintainer 2026-12-20): one row per kill credit in
-  `MissionResult.kills` that has a position (assists not): `mission` (FK, cascade), `time` (UTC), `tick`, `kind`
-  (`air_kill` / `ground_kill`; the column leaves room for other kinds later), `x`, `z` (float), `killer_coalition`,
+  `MissionResult.kills` that has a position (not: assists, crashes nobody is credited for, fences): `mission` (FK, cascade), `time` (UTC), `tick`, `kind`
+  (`air_kill` / `ground_kill`; the column leaves room for other kinds later), `x`, `z` (float, whole metres), `killer_coalition`,
   `victim_coalition` (nullable int), `killer_sortie` (FK to `PlayerSortie`, nullable, `SET_NULL`). Rewritten with the mission's
   other level-1 rows. Index `(time, kind)` for the hot spots ranges; the mission page reads by `mission`. Hidden missions'
   rows are left out of the hot spots page.
