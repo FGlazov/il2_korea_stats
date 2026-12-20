@@ -247,8 +247,17 @@ def test_the_navigation_lists_hot_spots_only_with_a_pack(client: Client, pack: m
     html = client.get("/").content.decode()
     nav = html[html.index('class="site-nav"') : html.index("</nav>")]
 
-    assert '<a href="/hotspots/">Hot spots</a>' in nav
-    assert nav.index(">History<") < nav.index(">Hot spots<")
+    history = nav[nav.index('class="dropdown nav-history"') : nav.index("</details>")]
+    assert '<a href="/hotspots/">Hot spots</a>' in history  # under History (maintainer 2026-12-20)
+    assert history.index(">Leaderboards<") < history.index(">Hot spots<")
+    assert nav.count(">Hot spots<") == 1
+
+
+def test_the_history_menu_is_current_on_the_hot_spots_page(client: Client, pack: mappack.MapPack) -> None:
+    html = client.get("/hotspots/").content.decode()
+
+    assert '<summary aria-current="page">History</summary>' in html
+    assert '<a href="/hotspots/" aria-current="page">Hot spots</a>' in html
 
 
 # --- the overlays -------------------------------------------------------------------------------------------------

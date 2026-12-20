@@ -1954,8 +1954,8 @@
       }
     },
     "templates/il2ks/base.html": {
-      "version": "2.4",
-      "sha256": "2f5d10af5d57398fc1ee3b1dd20103ae660a2eb7a91a4067cf99d4e4c0d94710",
+      "version": "2.5",
+      "sha256": "257b49a8c553b683ab2b32712f3b4e27fd9aef829e1146b782c31b8489807e01",
       "contract": {
         "blocks": [
           "content",
