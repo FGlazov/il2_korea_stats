@@ -340,3 +340,7 @@ _.has_remove_permission  # MissionAdmin: found by name for @admin.action(permiss
 _.remove_selected  # MissionAdmin.actions, by name
 _.delete_link  # TourAdmin.get_list_display, by name
 RemovedMissionAdmin  # @admin.register: Django finds it through the admin site
+_.to_lonlat  # map contract (doc 18), used by the map pages being built: remove this line once they land
+CREDIT_COMBATBOX  # map contract (doc 18): remove once the map pages use it
+_.calibration  # map contract (doc 18): remove once the map pages use it
+active_pack  # map contract (doc 18): remove once the map pages use it

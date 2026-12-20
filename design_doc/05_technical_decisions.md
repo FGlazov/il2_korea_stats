@@ -449,3 +449,14 @@ To keep "switch SQLite ↔ Postgres" cheap and *proven*:
   and pages are already simple reads (TD-22), so step 2 may never be needed.
 - **Live data later** (online now, FR-ING-12; live sorties, FR-ING-15): those fragments change every few seconds or minutes. They're HTMX
   partials with their own short `max-age`, outside the data-version scheme.
+
+### TD-29 Maps: MapLibre GL JS and an owner-installed map pack — `[PROPOSED]` (2026-12-20)
+- **Context:** three maps (doc 18, FR-WEB-30..34) need a zoomable Korea map. The only good data (Combat Box's, decoded from the game) may
+  be used but not redistributed with il2ks.
+- **Decision:** MapLibre GL JS, vendored (NFR-OFF-1), loaded lazily only where a map is shown; the base layers come from a **map pack zip**
+  the owner installs with `il2ks map install` and il2ks serves with immutable caching; overlays are GeoJSON endpoints converted from log
+  x/z to lon/lat on the server (`core.mapgeo`, a fitted calibration in the pack).
+- **Alternatives:** Leaflet (smaller, but the styled vector layers and relief need pre-rendered raster tiles); vector tiles (PMTiles,
+  smaller first load, but needs tippecanoe to build; later if the GeoJSON proves too heavy); shipping open data (OpenStreetMap, SRTM)
+  instead of the game's map (no permission question, but today's coastline and roads, not 1950's).
+- **Why:** no map data in the project, owners opt in, pages without a map pay nothing.

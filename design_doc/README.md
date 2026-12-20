@@ -40,6 +40,7 @@ Every requirement and decision carries one of these tags (they're easy to grep):
 | [14_ingest_internals.md](14_ingest_internals.md) | Parser, catalog, ingest jobs (config, discovery, archive, lock, CLI) and persistence as implemented |
 | [15_visual_assets.md](15_visual_assets.md) | **Designer brief**: icons, images and textures the site uses (placeholders until a designer makes them), with file names, sizes and priorities |
 | [16_web_and_operations.md](16_web_and_operations.md) | Web foundation, admin, caching, serving (settings, `web`/`run`, Caddy), `custom/` overrides, setup/doctor/backup, packaging: **as built** |
+| [18_maps.md](18_maps.md) | **Maps** (FR-WEB-30..34, FR-OPS-8): the front, sortie and hot spot maps, the map pack format, its install and calibration |
 | [17_achievements.md](17_achievements.md) | **Achievements / medals** (FR-WEB-26): how they are computed and shown, the first set of 12 with tiers and sample counts, edge cases, ideas; for the maintainer's review |
 
 Real sample logs live in `../sample_data/`. They're gitignored and contain player data: **never commit them**.
@@ -157,3 +158,4 @@ Real sample logs live in `../sample_data/`. They're gitignored and contain playe
   2026-12-19 (Yalu sortie 5744: a mission's parts are read in header-tick order, and an archive rebuilt for late parts is written in part order (12, 02 FR-ING-18)).
   2026-12-19 (0.9.0 released: ditching = loss + kill (FR-ING-26), parts in header-tick order, escaped-capture depth on the sortie page).
   2026-12-19 (0.9.1: a pilot out of his aircraft ends the timeline at his AType 16 position, not at the zero position of AType 4 `PLID:0` (12, 13); Windows Python build 20261215).
+  2026-12-20 (maps: doc 18, FR-WEB-30..34, FR-OPS-8, TD-29, OQ-161; `Mission.map_areas`/`map_airfields`, the `MissionMapEvent` table; map data from Combat Box, never shipped).

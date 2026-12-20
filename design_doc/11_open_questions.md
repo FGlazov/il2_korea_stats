@@ -15,6 +15,14 @@ Rufus's rule checks the pilot's teardown height against a heightmap; il2ks has n
 
 ## Needs the maintainer's review
 
+**OQ-161 Maps: defaults applied** (doc 18, FR-WEB-30..34, 2026-12-20)
+Applied until you say otherwise: (1) without a map pack the pages show **no map at all** (no plain fallback); (2) the home map sits right
+under the hero, full width, about 60% of the screen high, showing areas and airfields only (no kills); (3) the sortie map comes before the
+timeline, the mission's hot spot map after its tiles; (4) the line joining a sortie's events is dashed and labelled "joined between events,
+not the flight path"; (5) hot spots count kill credits involving a player, AI victims included, assists not; (6) the hot spots page:
+top-level "Hot spots" entry, ranges Yesterday / Last 7 days (default) / Last 30 days / This tour; (7) no layer switches in the first
+version (contours and the elevation readout stay unused); (8) scroll-zoom needs Ctrl or a click on the map first.
+
 **OQ-160 Post-attack air-to-air: the threshold and two defaults** (doc 13 "Post-attack air-to-air", FR-WEB-19, 2026-12-13)
 A fighter-type attack sortie plays Elo games once it spent `post_attack_extra_min` past a direct flight home between its last ground attack and
 a fight. (1) **3 or 4 minutes?** On the Combat Box sample 3 adds 179 games and wrongly rates 4% of IL-10 engagements (the stand-in for bombers that never meant to fight); 4 adds

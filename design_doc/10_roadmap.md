@@ -475,13 +475,18 @@ image and illustrations with finished ones. Moved here (maintainer, 2026-10-03):
 finished site and wants to release quickly. The site ships with placeholders under the final file names, so this is a drop-in change.
 
 
+## Maps (maintainer, 2026-12-20; doc 18)
+- 🔧 Map pack: format, `il2ks map install|status|remove`, serving (FR-OPS-8, TD-29); the pack zip itself is built outside the repo.
+- 🔧 Home page front map (FR-WEB-30), sortie map (FR-WEB-31), mission hot spots (FR-WEB-32), hot spots page (FR-WEB-34), credit line (FR-WEB-33).
+- ⏳ Later: layer switches, contours, the elevation readout and the bailout height test from the pack's elevation (OQ-39), vector tiles.
+
 ## Later / stretch
 - Mobile-friendly layout.
 - Player accounts, if people ask for them.
 - `il2ks ship` helper for remote log mode.
 - Optional self-hosted monitoring and error tracking (TD-27).
 - Continuous flight tracks from a separate live telemetry source, if the game offers one (TD-08, OQ-26).
-- Sortie map: **benched until after the release** (maintainer, 2026-10-03, doc 02 decisions); the grid version stays on its branch, unmerged.
+- Sortie map: superseded by the maps section above (2026-12-20).
 - Stretch: **gunner stats** with the gunner credit rule (FR-WEB-14; needs telling a gunner's fire apart, likely by ammo type).
 
 ## Iteration 3: Global stats (multi-server)

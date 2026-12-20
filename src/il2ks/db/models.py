@@ -527,6 +527,11 @@ class Mission(models.Model):
     taxi_accidents = models.PositiveIntegerField(default=0)
     botched_landings = models.PositiveIntegerField(default=0)
     strafed_on_ground = models.PositiveIntegerField(default=0)
+    # Maps (doc 18): the enabled influence areas and the airfields as at the end of the log, in log metres; `[]` until
+    # the mission is reprocessed. Areas: [{"coalition": 1|2|null, "points": [[x, z], ...]}];
+    # airfields: [{"coalition": 1|2|null, "x": ..., "z": ...}].
+    map_areas: models.JSONField[list[dict[str, object]]] = models.JSONField(default=list)
+    map_airfields: models.JSONField[list[dict[str, object]]] = models.JSONField(default=list)
 
     objects: ClassVar[HideableManager[Mission]] = HideableManager()  # pyright: ignore[reportIncompatibleVariableOverride]
 
@@ -758,6 +763,39 @@ class Kill(models.Model):
 
     def __str__(self) -> str:
         return f"{self.killer_sortie_id} -> {self.victim_sortie_id}"
+
+
+class MapEventKind(models.TextChoices):
+    AIR_KILL = "air_kill"
+    GROUND_KILL = "ground_kill"
+
+
+class MissionMapEvent(models.Model):
+    """A kill credit with its position, for the hot spot maps (doc 18, FR-WEB-32/34): every kill in
+    `MissionResult.kills` that has a position, AI victims included, assists not. Level 1: rewritten with the mission's
+    other rows."""
+
+    mission_id: int
+    killer_sortie_id: int | None
+
+    mission = models.ForeignKey(Mission, on_delete=models.CASCADE, related_name="map_events")
+    time = models.DateTimeField()
+    tick = models.IntegerField()
+    kind = models.CharField(max_length=16, choices=MapEventKind.choices)
+    x = models.FloatField()
+    z = models.FloatField()
+    killer_coalition = models.IntegerField(null=True)
+    victim_coalition = models.IntegerField(null=True)
+    killer_sortie = models.ForeignKey(PlayerSortie, on_delete=models.SET_NULL, null=True, related_name="+")
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(kind__in=MapEventKind.values), name="map_event_kind_valid"),
+        ]
+        indexes = [models.Index(fields=["time", "kind"], name="map_event_time_kind")]
+
+    def __str__(self) -> str:
+        return f"{self.kind} @ {self.x:.0f}, {self.z:.0f}"
 
 
 class PlayerMission(Counters):

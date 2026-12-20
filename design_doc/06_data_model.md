@@ -301,3 +301,8 @@ treats NULLs as distinct (`scoped_unique` in the models).
 | Streaks | `PlayerBestStreak` of the selected tour or all time (best list) and `PlayerStreak` (running streaks, not on a past tour), `/streaks/`; a player's best streaks: `PlayerBestStreak` (`/players/<id>/streaks/`); all of a player's runs: `PlayerStreakRun` (`/players/<id>/streaks/history/`) |
 | Profile extras | `StatThreshold` (highlights), `PlayerStreak`, `PlayerKillboard` and `PlayerTypeKillboard` top rows, `PlayerAchievement`, `PlayerTour` (charts) |
 | Every page | `SiteSettings` (incl. `links`, `theme`) and `DataVersion` (context processor, caching middleware) |
+
+## Maps (2026-12-20) `[PROPOSED]`
+
+`Mission.map_areas`, `Mission.map_airfields` and the `MissionMapEvent` table (kill spots for the hot spot maps): see doc 18
+"Data model additions". The sortie map reads `PlayerSortie.timeline` and has no table of its own.
