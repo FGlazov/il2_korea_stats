@@ -346,6 +346,13 @@ def _build_parser() -> argparse.ArgumentParser:
     bench.add_argument("--data-dir", type=Path, metavar="DIR", help="keep the resulting data dir here (for dump-db)")
     bench.add_argument("--cpu", action="store_true", help="time process CPU instead of wall clock (noisy machines)")
     bench.add_argument("--per-mission", action="store_true", help="level 2 after every mission, never batched")
+    mp = dev.add_parser(
+        "map-pack", help="build a map pack zip from the Combat Box map files (maintainer; doc 18, never in the repo)"
+    )
+    mp.add_argument("source", type=Path, help="folder with map/korea_*.geojson, map/hillshade/, map/forest/")
+    mp.add_argument("--calibration", type=Path, required=True, help="JSON: center_m, shift_m, scale, rotation_rad")
+    mp.add_argument("--version", required=True, help="pack version, like 2026.12.20")
+    mp.add_argument("--out", type=Path, required=True, help="the zip to write (outside the repo)")
     dump = dev.add_parser(
         "dump-db", help="write every table of a data dir's database as sorted JSON lines, to compare runs"
     )
@@ -432,6 +439,12 @@ def _main(argv: Sequence[str] | None) -> int:
         return bench_ingest(
             ns.source, limit=ns.limit, profile=ns.profile, data_dir=ns.data_dir, cpu=ns.cpu, per_mission=ns.per_mission
         )
+    if command == "dev" and ns.dev_command == "map-pack":
+        from il2ks.devtools.mappack_build import build
+
+        summary = build(ns.source, ns.calibration, ns.version, ns.out)
+        print(f"{ns.out}: {summary.vectors} vector layers, tiles {summary.tiles}, {summary.bytes_written / 1e6:.1f} MB")
+        return 0
     if command == "dev" and ns.dev_command == "dump-db":
         from il2ks.devtools.dbdump import dump_db
 

@@ -1,0 +1,8 @@
+{# il2ks-template: templates/il2ks/components/map.html v1.0 - copy this line along when you override #}
+{% load i18n %}{% comment %}
+  map.html: a map (doc 18). Include it only when `map_pack` is set (an installed pack, web.mappack.active_pack()).
+  Context: map_pack (MapPack), map_mode ("front", "sortie" or "hotspots"), map_overlay_url (the page's overlay GeoJSON),
+  map_label (the region's accessible name), map_size ("big" or "normal", default "normal").
+  The page sends only this placeholder; static/il2ks/map.js loads MapLibre, the pack and the overlay when it scrolls into view.
+{% endcomment %}<div class="map map--{{ map_size|default:'normal' }}" role="region" aria-label="{{ map_label }}"
+  data-map-mode="{{ map_mode }}" data-map-pack="{{ map_pack.base_url }}" data-map-overlay="{{ map_overlay_url }}"></div>

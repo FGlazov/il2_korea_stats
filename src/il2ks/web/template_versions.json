@@ -2213,6 +2213,25 @@
         ]
       }
     },
+    "templates/il2ks/components/map.html": {
+      "version": "1.0",
+      "sha256": "01ceaa32d7dab52c03e4bd78e5217fde6a7a728f59ab6217cb21ec82ed3c728b",
+      "contract": {
+        "markers": [
+          ".map",
+          "[data-map-mode]",
+          "[data-map-overlay]",
+          "[data-map-pack]"
+        ],
+        "variables": [
+          "map_label",
+          "map_mode",
+          "map_overlay_url",
+          "map_pack",
+          "map_size"
+        ]
+      }
+    },
     "templates/il2ks/components/mod_filter.html": {
       "version": "1.0",
       "sha256": "68b13a93a969fbce2daf622332728ac5ff401f35258deca1f2cf645b405ec112",
