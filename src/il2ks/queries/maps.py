@@ -36,21 +36,26 @@ def mission_has_spots(mission: Mission) -> bool:
 
 def range_spots(since: datetime | None, until: datetime | None, tour: Tour | None, limit: int) -> list[KillSpot]:
     """The newest `limit` kill spots of the visible missions with `since <= time < until` (a bound may be None); with
-    `tour` only that tour's missions. The caller asks for one more than it shows to learn whether it cut."""
+    `tour` only that tour's period. The caller asks for one more than it shows to learn whether it cut."""
     rows = MissionMapEvent.objects.filter(mission__is_hidden=False)
     if since is not None:
         rows = rows.filter(time__gte=since)
     if until is not None:
         rows = rows.filter(time__lt=until)
     if tour is not None:
-        rows = rows.filter(mission__tour=tour)
+        # The tour's own period, not `mission__tour`: a join through the mission cannot ride the (time, kind) index and
+        # sorted the tour's whole table. An event happens after its mission started, so it lies in the mission's tour.
+        rows = rows.filter(time__gte=tour.started_at)
+        if tour.ended_at is not None:
+            rows = rows.filter(time__lt=tour.ended_at)
     ordered = rows.order_by("-time", "-pk").values_list("kind", "x", "z", "killer_coalition")[:limit]
     return [_spot(row) for row in ordered]
 
 
 def latest_visible_mission() -> Mission | None:
     """The newest visible mission (any, live or finished): the front drawn behind the hot spots."""
-    return Mission.objects.visible().order_by("-started_at", "-pk").first()
+    # No `-pk` tie-break: with it SQLite cannot walk `mission_started_list` and sorts the whole table.
+    return Mission.objects.visible().order_by("-started_at").first()
 
 
 def current_tour() -> Tour | None:
