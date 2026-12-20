@@ -2122,9 +2122,17 @@ msgid "Current tour"
 msgstr "Текущий тур"
 
 # llm-draft
+msgid "Custom"
+msgstr "Своя"
+
+# llm-draft
 #. Translators: the name shown for an uploaded font whose file name gave nothing usable (a noun phrase)
 msgid "Custom font"
 msgstr "Свой шрифт"
+
+# llm-draft
+msgid "Custom speed, 1 to 2000 times"
+msgstr "Своя скорость: от 1 до 2000 раз"
 
 # llm-draft
 msgid "Damage"
@@ -4961,6 +4969,10 @@ msgid "Password"
 msgstr "Пароль"
 
 # llm-draft
+msgid "Pause"
+msgstr "Пауза"
+
+# llm-draft
 msgid "Payload"
 msgstr "Боевая нагрузка"
 
@@ -5215,6 +5227,10 @@ msgid "Platinum medal"
 msgstr "Платиновая медаль"
 
 # llm-draft
+msgid "Play"
+msgstr "Играть"
+
+# llm-draft
 msgid "Player"
 msgstr "Игрок"
 
@@ -5294,6 +5310,10 @@ msgstr ""
 # llm-draft
 msgid "Points per hour of flight"
 msgstr "Очков за час полёта"
+
+# llm-draft
+msgid "Position in the sortie"
+msgstr "Позиция в вылете"
 
 # llm-draft
 msgid "Possible structural failure"
@@ -5572,6 +5592,14 @@ msgstr "Починен после посадки"
 # llm-draft
 msgid "Replaces the colors below with that scheme when you save. You can then adjust single colors."
 msgstr "При сохранении заменяет цвета ниже этой схемой. Затем можно подправить отдельные цвета."
+
+# llm-draft
+msgid "Replay of the sortie"
+msgstr "Повтор вылета"
+
+# llm-draft
+msgid "Replay speed"
+msgstr "Скорость повтора"
 
 # llm-draft
 msgid "Reprocess a time span"
@@ -6235,6 +6263,10 @@ msgstr "Старт"
 # llm-draft
 msgid "Spawned"
 msgstr "Появился"
+
+# llm-draft
+msgid "Speed"
+msgstr "Скорость"
 
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
@@ -7035,6 +7067,10 @@ msgstr ""
 "в вылете одного вида не прерывает серию другого вида, а первую серию прерывает любая гибель)."
 
 # llm-draft
+msgid "The plane moves in a straight line between events."
+msgstr "Между событиями самолёт летит по прямой."
+
+# llm-draft
 #, python-format
 msgid "The points per hour must be a number from 0 to %(max)s."
 msgstr "Очков за час должно быть числом от 0 до %(max)s."
@@ -7524,6 +7560,10 @@ msgstr "Время в воздухе. Руление не считается."
 # llm-draft
 msgid "Time on target"
 msgstr "Время над целью"
+
+# llm-draft
+msgid "Time since spawn"
+msgstr "Время с момента появления"
 
 # llm-draft
 #. Translators: tooltip of the "Time on target" column header

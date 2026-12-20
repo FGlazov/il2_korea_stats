@@ -152,6 +152,7 @@ def _sortie_map(pk: int) -> SortieMap:
                 kind=row.kind,
                 group=group,
                 t=since(sortie.spawned_at, row.at).removeprefix("+"),
+                s=max(0, round((row.at - sortie.spawned_at).total_seconds())),
                 title=" \N{MIDDLE DOT} ".join(part for part in (row.label, row.text, who) if part),
             )
         )

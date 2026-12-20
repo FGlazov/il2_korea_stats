@@ -2115,9 +2115,17 @@ msgid "Current tour"
 msgstr "Temporada actual"
 
 # llm-draft
+msgid "Custom"
+msgstr "Personalizada"
+
+# llm-draft
 #. Translators: the name shown for an uploaded font whose file name gave nothing usable (a noun phrase)
 msgid "Custom font"
 msgstr "Fuente personalizada"
+
+# llm-draft
+msgid "Custom speed, 1 to 2000 times"
+msgstr "Velocidad personalizada, de 1 a 2000 veces"
 
 # llm-draft
 msgid "Damage"
@@ -4968,6 +4976,10 @@ msgid "Password"
 msgstr "Contraseña"
 
 # llm-draft
+msgid "Pause"
+msgstr "Pausa"
+
+# llm-draft
 msgid "Payload"
 msgstr "Carga"
 
@@ -5238,6 +5250,10 @@ msgid "Platinum medal"
 msgstr "Medalla de platino"
 
 # llm-draft
+msgid "Play"
+msgstr "Reproducir"
+
+# llm-draft
 msgid "Player"
 msgstr "Jugador"
 
@@ -5317,6 +5333,10 @@ msgstr ""
 # llm-draft
 msgid "Points per hour of flight"
 msgstr "Puntos por hora de vuelo"
+
+# llm-draft
+msgid "Position in the sortie"
+msgstr "Posición en la salida"
 
 # llm-draft
 msgid "Possible structural failure"
@@ -5594,6 +5614,14 @@ msgstr "Reparado tras aterrizar"
 # llm-draft
 msgid "Replaces the colors below with that scheme when you save. You can then adjust single colors."
 msgstr "Al guardar, sustituye los colores de abajo por este esquema. Después puedes ajustar colores sueltos."
+
+# llm-draft
+msgid "Replay of the sortie"
+msgstr "Reproducción de la salida"
+
+# llm-draft
+msgid "Replay speed"
+msgstr "Velocidad de reproducción"
 
 # llm-draft
 msgid "Reprocess a time span"
@@ -6256,6 +6284,10 @@ msgstr "Inicio"
 # llm-draft
 msgid "Spawned"
 msgstr "Apareció"
+
+# llm-draft
+msgid "Speed"
+msgstr "Velocidad"
 
 # llm-draft
 msgid "Spotless. The ground crew is almost suspicious."
@@ -7062,6 +7094,10 @@ msgstr ""
 "muerte)."
 
 # llm-draft
+msgid "The plane moves in a straight line between events."
+msgstr "El avión se mueve en línea recta entre un evento y el siguiente."
+
+# llm-draft
 #, python-format
 msgid "The points per hour must be a number from 0 to %(max)s."
 msgstr "Los puntos por hora deben ser un número de 0 a %(max)s."
@@ -7572,6 +7608,10 @@ msgstr "Tiempo en el aire. El rodaje no cuenta."
 # llm-draft
 msgid "Time on target"
 msgstr "Tiempo sobre el objetivo"
+
+# llm-draft
+msgid "Time since spawn"
+msgstr "Tiempo desde el spawn"
 
 # llm-draft
 #. Translators: tooltip of the "Time on target" column header

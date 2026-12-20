@@ -1,4 +1,4 @@
-/* il2ks-template: static/il2ks/map.css v3.0 - copy this line along when you override */
+/* il2ks-template: static/il2ks/map.css v5.0 - copy this line along when you override */
 /* Maps (doc 18): the placeholder sizes, legend, popups and note. The map's own colours are the --map-* tokens in site.css.
  * map.js reads the --map-* and --il2-* colours through getComputedStyle (the light-dark() pairs resolve there), so
  * changing a colour here changes the map. MapLibre's own stylesheet is loaded by map.js; this file only themes it. */
@@ -72,3 +72,23 @@
 @media (max-width: 640px) { .map .map-legend:has(.map-legend__list--wide) { max-width: 16rem; } .map .map-legend__list--wide { grid-template-columns: 1fr; } }
 .map .maplibregl-popup-close-button { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; line-height: 1.4; }
 .map .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--il2-accent); outline-offset: -2px; }
+
+/* Sortie replay controls (FR-WEB-35), under the map */
+.map-replay { margin: 0.5rem 0 1rem; font-size: 0.9rem; color: var(--il2-text); }
+.map-replay[hidden] { display: none; }
+.map-replay__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.4rem; }
+.map-replay button, .map-replay input[type="number"] { margin: 0; width: auto; }
+.map-replay button { padding: 0.25rem 0.8rem; font-size: 0.85rem; line-height: 1.4; }
+.map-replay__play { min-width: 5.5rem; }
+.map-replay__preset { min-width: 3.6rem; }
+.map-replay__preset[aria-pressed="false"] { background: transparent; color: var(--il2-text); border-color: var(--il2-border-strong); }
+.map-replay__slider { flex: 1 1 12rem; margin: 0; accent-color: var(--il2-accent); }
+.map-replay__clock { min-width: 4.2rem; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.map-replay__speeds { border: 0; padding: 0; }
+.map-replay__legend { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.map-replay__label, .map-replay__customlabel { color: var(--il2-muted); }
+.map-replay__customlabel { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+.map-replay input[type="number"].map-replay__custom { width: 5.5rem; padding: 0.2rem 0.5rem; height: auto; font-size: 0.85rem; }
+.map-replay__caption { margin: 0 0 0.2rem; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+.map-replay__hint { margin: 0; font-size: 0.8rem; color: var(--il2-muted); }
+.map-replay button:focus-visible, .map-replay input:focus-visible { outline: 2px solid var(--il2-accent); outline-offset: 2px; }

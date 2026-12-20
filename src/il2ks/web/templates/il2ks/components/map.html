@@ -1,4 +1,4 @@
-{# il2ks-template: templates/il2ks/components/map.html v2.0 - copy this line along when you override #}
+{# il2ks-template: templates/il2ks/components/map.html v4.0 - copy this line along when you override #}
 {% load i18n static %}{% comment %}
   map.html: a map (doc 18). Include it only when `map_pack` is set (an installed pack, web.mappack.active_pack()).
   Context: map_pack (MapPack), map_mode ("front", "sortie" or "hotspots"), map_overlay_url (the page's overlay GeoJSON),
@@ -7,6 +7,11 @@
   The data-map-lib-* / data-map-glyphs-* attributes are the concrete static URLs (hashed names in production), so a CDN-free
   and hash-safe setup works: map.js never builds a static path itself. The <template> holds every text map.js shows
   (legend, credit, control labels): map.js hard-codes no English. Keys are the data-k values.
+  Sortie maps (map_mode "sortie") are followed by the replay controls (FR-WEB-35): a `.map-replay` block, hidden until map.js
+  has the overlay and it holds at least two `event` features with a numeric `s` (seconds since spawn). map.js finds it as the
+  map's next sibling and takes the Play/Pause texts from its data-play / data-pause attributes. Hooks: .map-replay__play,
+  __slider, __clock, __caption (aria-live), __preset (data-speed), __custom (1 to 2000). The chosen speed is kept in
+  localStorage ("il2ks.replay.speed"); map.js mirrors the state in data-replay-* attributes of the block.
 {% endcomment %}<div class="map map--{{ map_size|default:'normal' }}" role="region" aria-label="{{ map_label }}"
   data-map-mode="{{ map_mode }}" data-map-pack="{{ map_pack.base_url }}" data-map-overlay="{{ map_overlay_url }}"
   data-map-lib-js="{% static 'il2ks/vendor/maplibre/maplibre-gl.js' %}" data-map-lib-css="{% static 'il2ks/vendor/maplibre/maplibre-gl.css' %}"
@@ -43,3 +48,21 @@
   <span data-k="zoom_hint">{% translate "Zoom in to see single kills." %}</span>
   {% endif %}
 </template></div>
+{% if map_mode == "sortie" %}<div class="map-replay" hidden role="region" aria-label="{% translate "Replay of the sortie" %}">
+  <div class="map-replay__row">
+    <button type="button" class="map-replay__play" aria-pressed="false" data-play="{% translate "Play" %}" data-pause="{% translate "Pause" %}">{% translate "Play" %}</button>
+    <input type="range" class="map-replay__slider" min="0" max="1" step="1" value="0" aria-label="{% translate "Position in the sortie" %}">
+    <span class="map-replay__clock" title="{% translate "Time since spawn" %}">0:00</span>
+  </div>
+  <fieldset class="map-replay__row map-replay__speeds">
+    <legend class="map-replay__legend">{% translate "Replay speed" %}</legend>
+    <span class="map-replay__label" aria-hidden="true">{% translate "Speed" %}</span>
+    <button type="button" class="map-replay__preset" data-speed="30" aria-pressed="false">30×</button>
+    <button type="button" class="map-replay__preset" data-speed="100" aria-pressed="true">100×</button>
+    <button type="button" class="map-replay__preset" data-speed="500" aria-pressed="false">500×</button>
+    <label class="map-replay__customlabel"><span>{% translate "Custom" %}</span>
+      <input type="number" class="map-replay__custom" min="1" max="2000" step="1" inputmode="numeric" aria-label="{% translate "Custom speed, 1 to 2000 times" %}"><span aria-hidden="true">×</span></label>
+  </fieldset>
+  <p class="map-replay__caption" aria-live="polite"></p>
+  <p class="map-replay__hint">{% translate "The plane moves in a straight line between events." %}</p>
+</div>{% endif %}

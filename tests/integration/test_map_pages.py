@@ -204,6 +204,26 @@ def test_sortie_page_shows_the_sortie_map_under_the_quip_and_before_the_summary(
         assert html.index('class="flavor flavor--sortie"') < html.index(PLACEHOLDER)
 
 
+def test_sortie_page_has_the_replay_controls_and_other_maps_do_not(client: Client, pack: mappack.MapPack) -> None:
+    """FR-WEB-35: play/pause, slider, clock, speeds and the straight-line note follow the sortie map, hidden until
+    map.js has the events; the front and hot spot maps have none."""
+    saved = seeded()
+
+    html = client.get(f"/sorties/{sortie_pk_of(saved)}/").content.decode()
+
+    assert html.count('class="map-replay"') == 1
+    block = html[html.index('class="map-replay"') :]
+    assert block.index("hidden") < block.index("map-replay__play")
+    for speed in ("30", "100", "500"):
+        assert f'data-speed="{speed}"' in block
+    assert 'max="2000"' in block
+    assert 'aria-live="polite"' in block
+    assert "The plane moves in a straight line between events." in block
+    assert html.index(PLACEHOLDER) < html.index('class="map-replay"') < html.index(">Summary</h2>")
+    assert "map-replay" not in client.get("/").content.decode()
+    assert "map-replay" not in client.get("/hotspots/").content.decode()
+
+
 def sortie_pk_of(saved: Mission) -> int:
     return PlayerSortie.objects.get(mission=saved, name_at_time="Maverick").pk
 
@@ -313,6 +333,7 @@ def test_sortie_overlay_has_events_with_groups_times_track_and_fit(client: Clien
     assert [props(e)["kind"] for e in events] == ["spawn", "takeoff", "kill", "kill", "bailout", "sortie_end"]
     assert [props(e)["group"] for e in events] == ["start", "start", "air_kill", "ground_kill", "bailout", "end"]
     assert [props(e)["t"] for e in events] == ["0:00", "0:30", "2:05", "2:20", "1:02:05", "1:03:20"]
+    assert [props(e)["s"] for e in events] == [0, 30, 125, 140, 3725, 3800]  # FR-WEB-35: the replay's clock
     assert all(props(e)["side"] == "redfor" for e in events)
     assert title_of(events[0]).startswith("Spawned")  # the timeline's own wording
     assert "Kill" in title_of(events[2])
