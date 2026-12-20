@@ -20,6 +20,8 @@ from il2ks.core.replay.result import (
     AmmoCounts,
     CombatRole,
     KillResult,
+    MapAirfield,
+    MapArea,
     MissionInfo,
     MissionOutcome,
     MissionResult,
@@ -241,6 +243,10 @@ def resolve_mission(facts: MissionFacts, rules: ReplayRules, *, final: bool) -> 
         object_types_seen=seen,
         unknown_object_types=unknown,
         single_attacker_kills=ammo.single_attacker_kills,
+        map_areas=tuple(
+            MapArea(a.coalition, a.boundary) for a in facts.areas.values() if a.enabled and len(a.boundary) >= 3
+        ),
+        map_airfields=tuple(MapAirfield(a.coalition, a.pos.x, a.pos.z) for a in facts.airfields.values()),
     )
 
 

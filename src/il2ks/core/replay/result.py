@@ -319,6 +319,23 @@ class MissionInfo:
 
 
 @dataclass(frozen=True, slots=True)
+class MapArea:
+    """An enabled influence area as at the end of the log (doc 18): its owner and 2D boundary in log metres."""
+
+    coalition: int | None
+    points: tuple[tuple[float, float], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class MapAirfield:
+    """An airfield as at the end of the log (doc 18), position in log metres."""
+
+    coalition: int | None
+    x: float
+    z: float
+
+
+@dataclass(frozen=True, slots=True)
 class MissionResult:
     """Everything `ingest` needs to write the level-1 rows of one mission."""
 
@@ -330,3 +347,5 @@ class MissionResult:
     )  # for auto-registering unknowns (FR-ING-7)
     unknown_object_types: frozenset[str] = field(default_factory=frozenset[str])  # not in the catalog
     single_attacker_kills: tuple[SingleAttackerKill, ...] = ()  # FR-WEB-18: aircraft kills, any victim and attacker
+    map_areas: tuple[MapArea, ...] = ()  # enabled areas with a boundary, final owners (doc 18)
+    map_airfields: tuple[MapAirfield, ...] = ()

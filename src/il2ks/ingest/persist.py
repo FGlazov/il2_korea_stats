@@ -6,7 +6,8 @@ Order inside `save_mission` (the caller holds the transaction):
 2. register game objects and countries, upsert players
 3. upsert sorties by `(mission, account_uuid, spawn_tick)` (PKs kept), delete sorties that no longer exist
 4. upsert PvP `Kill` rows by `(victim_sortie, killer_sortie)`, `PlayerMission` rows (pilots only), mission counters
-5. rewrite the mission's `MissionAircraftAmmo` rows (gun hits per destroyed aircraft type, FR-WEB-18)
+5. rewrite the mission's `MissionAircraftAmmo` rows (gun hits per destroyed aircraft type, FR-WEB-18) and its
+   `MissionMapEvent` rows (kills with a position, doc 18; `Mission.map_areas` / `map_airfields` are mission fields)
 6. level 2 for the mission's old and new tour (`aggregates.refresh_tours`, doc 14): per tour the rows from level 1 for
    every player, type, pair and day of it, the tour's Elo replay (`ratings.recompute_ratings`), the tour's streaks and
    medals, the all-time roll-ups; then the medal holder counts and the stat thresholds
@@ -44,9 +45,11 @@ from il2ks.db.models import (
     Country,
     GameObject,
     Kill,
+    MapEventKind,
     Mission,
     MissionAircraftAmmo,
     MissionAircraftAmmoMix,
+    MissionMapEvent,
     Player,
     PlayerMission,
     PlayerSortie,
@@ -201,6 +204,7 @@ def save_level1(
     players = _upsert_players(result.sorties, clock)
     sorties = _upsert_sorties(mission, result, clock, catalog, objects, players, score)
     _replace_kills(mission, result.kills, clock, sorties)
+    _replace_map_events(mission, result.kills, clock, sorties)
     _upsert_player_missions(mission, result.sorties, players)
     _update_mission_counters(mission)
     _replace_aircraft_ammo(mission, result.single_attacker_kills, objects, sorties)
@@ -331,9 +335,21 @@ def _mission_fields(result: MissionResult, meta: MissionMeta, clock: _Clock) -> 
         "result": info.result,
         "redfor_players": info.redfor_players,
         "blufor_players": info.blufor_players,
+        "map_areas": [
+            {"coalition": _side(a.coalition), "points": [[round(x, 1), round(z, 1)] for x, z in a.points]}
+            for a in result.map_areas
+        ],
+        "map_airfields": [
+            {"coalition": _side(f.coalition), "x": round(f.x, 1), "z": round(f.z, 1)} for f in result.map_airfields
+        ],
         "is_live": meta.live,
         "live_delayed": meta.live_delayed,
     }
+
+
+def _side(coalition: int | None) -> int | None:
+    """1 / 2, or None for neutral (coalition 0) and unknown."""
+    return coalition or None
 
 
 def _update_mission_counters(mission: Mission) -> None:
@@ -878,6 +894,30 @@ def _replace_kills(
     delete_pks(Kill.objects, [k.pk for k in existing.values()])
     update_rows(Kill, changed, ["tick", "time", "credit", "is_friendly", "is_ram", "via", "pos_x", "pos_y", "pos_z"])
     Kill.objects.bulk_create(new)
+
+
+def _replace_map_events(
+    mission: Mission, kills: Iterable[KillResult], clock: _Clock, sorties: dict[int, PlayerSortie]
+) -> None:
+    """`MissionMapEvent` (doc 18): one row per kill credit with a position, assists left out. The mission's rows are
+    deleted and written again, so a re-save never duplicates."""
+    rows = [
+        MissionMapEvent(
+            mission=mission,
+            time=clock.at(k.tick),
+            tick=k.tick,
+            kind=MapEventKind.AIR_KILL if k.victim_kind == "air" else MapEventKind.GROUND_KILL,
+            x=round(k.pos.x),
+            z=round(k.pos.z),
+            killer_coalition=k.killer_coalition,
+            victim_coalition=k.victim_coalition,
+            killer_sortie=None if k.killer_sortie_index is None else sorties.get(k.killer_sortie_index),
+        )
+        for k in kills
+        if k.credit == "kill" and k.pos is not None
+    ]
+    MissionMapEvent.objects.filter(mission=mission).delete()
+    MissionMapEvent.objects.bulk_create(rows)
 
 
 # --- hits to destroy (FR-WEB-18) ---
